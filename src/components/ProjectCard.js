@@ -9,12 +9,14 @@ function ProjectCard({ title, description, image, url }) {
 
   return (
     <div className="project-card" onClick={handleClick}>
-      <div className="card-image">
-        <img src={image} alt={title} />
-      </div>
+      {image && (
+        <div className="card-image">
+          <img src={image} alt={title} />
+        </div>
+      )}
       <div className="card-content">
         <h3 className="card-title">{title}</h3>
-        <p className="card-description">{description}</p>
+        {description && <p className="card-description">{description}</p>}
       </div>
     </div>
   );

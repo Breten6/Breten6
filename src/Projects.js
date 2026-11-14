@@ -46,6 +46,13 @@ const projects = [
     image: process.env.PUBLIC_URL+"/projects/3dpc.png",
     url: "https://github.com/Breten6/3DViewer",
   },
+  {
+    id: 7,
+    title: "B2B Copilot",
+    description: "An AI copilot for industrial business-to-business workflows.",
+    image: process.env.PUBLIC_URL + "/projects/b2b-copilot.jpg",
+    url: "https://github.com/Breten6/industrial-b2b-ai-copilot",
+  },
 ];
 
 function Projects() {
