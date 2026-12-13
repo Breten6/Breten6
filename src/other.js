@@ -9,6 +9,11 @@ const others = [
     image: process.env.PUBLIC_URL + "/life/ottawa-the-fear-league-2026.jpg",
   },
   {
+    id: 3,
+    title: "225 lb Bench Press",
+    image: process.env.PUBLIC_URL + "/life/bench-press-225-lb.jpg",
+  },
+  {
     id: 1,
     title: "Intramural Champion!",
     description: "Best team ever in universe",
