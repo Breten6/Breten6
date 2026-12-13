@@ -53,6 +53,14 @@ const projects = [
     image: process.env.PUBLIC_URL + "/projects/b2b-copilot.jpg",
     url: "https://github.com/Breten6/industrial-b2b-ai-copilot",
   },
+  {
+    id: 8,
+    title: "DesktopScreen",
+    description:
+      "ESP32 firmware for a touch-enabled e-paper desk display with a Wi-Fi clock, cached weather, a Pomodoro timer, and French flashcards with CSV import.",
+    image: process.env.PUBLIC_URL + "/projects/desktopscreen.jpg",
+    url: "https://github.com/Breten6/DesktopScreen",
+  },
 ];
 
 function Projects() {
