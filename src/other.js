@@ -3,6 +3,12 @@ import ProjectCard from "./components/ProjectCard";
 
 const others = [
   {
+    id: 2,
+    title: "2026 Fall Champions",
+    description: "The Fear League · Ottawa",
+    image: process.env.PUBLIC_URL + "/life/ottawa-the-fear-league-2026.jpg",
+  },
+  {
     id: 1,
     title: "Intramural Champion!",
     description: "Best team ever in universe",
