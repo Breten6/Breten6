@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from "react";
-import { Routes, Route, NavLink } from "react-router-dom";
+import { Routes, Route, NavLink, useLocation } from "react-router-dom";
 import Home from "./Home";
 import Projects from "./Projects";
 import Other from "./other";
@@ -12,6 +12,19 @@ const targetTitle = "Bowen Shen";
 const targetTitleNoSpaces = targetTitle.slice(1).replace(/ /g, "");
 
 function App() {
+  const { pathname } = useLocation();
+  const previousPath = useRef(pathname);
+  const main = useRef(null);
+  useEffect(() => {
+    const page = { "/projects": "Projects", "/other": "Life", "/playlist": "Playlist" }[pathname.replace(/\/$/, "")];
+    document.title = page ? page + " | Bowen Shen" : "Bowen Shen | Software Developer";
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname;
+      main.current.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
+
   const animating = useRef(false);
   const animateTitle = useCallback(() => {
     const getRandomUppercaseLetter = () => {
@@ -50,6 +63,7 @@ function App() {
 
   return (
     <div className="app">
+      <a className="skip" href="#content">Skip to content</a>
       <header className="header">
         <h1 className="site-title" aria-label={targetTitle}>
           <span className="fixed-letter">B</span>
@@ -81,7 +95,7 @@ function App() {
           <NavLink to="/playlist">Playlist</NavLink>
         </nav>
       </header>
-      <main>
+      <main id="content" ref={main} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />

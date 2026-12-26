@@ -4,7 +4,8 @@
   width: min(86%, 1160px);
   margin: 0 auto;
   padding: clamp(36px, 7vw, 96px) 0 12rem;
-  gap: 6vw;
+  column-gap: 6vw;
+  grid-template-rows: auto 1fr;
   color: #c7d2df;
 }
 .life h2 { color: white; font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -.05em; margin: 0; }
@@ -13,7 +14,7 @@
 .life a:hover { color: white; }
 .life h3 { border-top: 1px solid #39475b; padding-top: 24px; margin-top: 32px; color: white; }
 .contacts { display: flex; gap: 20px; flex-wrap: wrap; }
-.life figure { margin: 0; min-width: 0; }
+.life figure { grid-column: 2; grid-row: 1 / 3; margin: 0; min-width: 0; }
 .photo { aspect-ratio: 1.6; background: #0b1420; border-radius: 8px; overflow: hidden; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .life figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 0; }
@@ -33,10 +34,8 @@
 .life button:hover { color: #101b29; background: #87e7cf; }
 @media (max-width: 800px) {
   .life { display: flex; flex-direction: column; gap: 20px; }
-  .life > div { display: contents; }
-  .life figure { order: 1; }
-  .life h3, .life h3 + p, .life .contacts { order: 2; margin: 0; }
-  .life p { margin: 0; }
+  .life h3 { margin: 0; }
+  .life p { margin: 12px 0; }
 }
 @media (max-width: 450px) {
   .life figcaption { flex-wrap: wrap; }

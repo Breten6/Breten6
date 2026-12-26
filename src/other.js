@@ -33,13 +33,6 @@ export default function Other() {
         <h2>Interests</h2>
         <p>Outside of engineering, I play guitar, lift weights and compete in team sports.</p>
         <Link to="/playlist">Listen to my playlist →</Link>
-        <h3>About me</h3>
-        <p>Bachelor of Applied Science<br />Computer Engineering<br />University of Waterloo</p>
-        <div className="contacts">
-          <a href="https://github.com/Breten6">GitHub</a>
-          <a href="https://www.linkedin.com/in/bowen-shen-41715b17a/">LinkedIn</a>
-          <a href="mailto:b8shen@uwaterloo.ca">Email</a>
-        </div>
       </div>
       <figure aria-label="Sports photos" onKeyDown={event => {
         if (event.key === "ArrowLeft") change(-1);
@@ -58,6 +51,15 @@ export default function Other() {
           </div>
         </figcaption>
       </figure>
+      <div className="profile">
+        <h3>About me</h3>
+        <p>Bachelor of Applied Science<br />Computer Engineering<br />University of Waterloo</p>
+        <div className="contacts">
+          <a href="https://github.com/Breten6">GitHub</a>
+          <a href="https://www.linkedin.com/in/bowen-shen-41715b17a/">LinkedIn</a>
+          <a href="mailto:b8shen@uwaterloo.ca">Email</a>
+        </div>
+      </div>
     </section>
   );
 }
