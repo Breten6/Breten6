@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Life.css";
 
-const others = [
+export const milestones = [
   {
     id: 2,
     title: "2026 Fall Champions",
@@ -24,8 +24,8 @@ const others = [
 
 export default function Other() {
   const [index, setIndex] = useState(0);
-  const photo = others[index];
-  const change = delta => setIndex(i => (i + delta + others.length) % others.length);
+  const photo = milestones[index];
+  const change = delta => setIndex(i => (i + delta + milestones.length) % milestones.length);
 
   return (
     <section className="life">
@@ -41,7 +41,7 @@ export default function Other() {
         <div className="photo"><img key={photo.id} alt={photo.title} src={photo.image} /></div>
         <figcaption>
           <div role="status">
-            <small>0{index + 1} / 0{others.length}</small>
+            <small>0{index + 1} / 0{milestones.length}</small>
             <strong>{photo.title}</strong>
             {photo.description}
           </div>

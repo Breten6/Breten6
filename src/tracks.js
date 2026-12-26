@@ -116,7 +116,7 @@ export const playlist = [
     title: "My little Wish",
     artist: "toe",
     cover: process.env.PUBLIC_URL+"/covers/Hear You.png",
-    audio: process.env.PUBLIC_URL+"/audios/My little Wish.mp3",
+    audio: process.env.PUBLIC_URL+"/audios/My Little Wish.mp3",
   },
   {
     id: 18,

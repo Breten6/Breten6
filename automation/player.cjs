@@ -79,4 +79,14 @@ module.exports = async function player(page, width) {
   assert(await focused(page.locator('main')));
   await page.getByRole('link',{name:'Playlist',exact:true}).click();
   await search.waitFor();
+  await search.fill("My little Wish");
+  assert.equal(await rows.count(), 1);
+  await rows.first().press('Enter');
+  await ready();
+  const track = new URL(await audio().evaluate(a => a.currentSrc));
+  assert.equal(track.pathname, "/Breten6/audios/My%20Little%20Wish.mp3");
+  await page.screenshot({path:"evidence/local-track-" + width + ".png"});
+  await button('Close player').click();
+  await dock.waitFor({state:'detached'});
+  await search.fill('');
 };
