@@ -11,3 +11,5 @@ Dec 25 overnight branch codex/portfolio-first-impression builds on open PR #1. M
 DesktopScreen experiment matches the README refresh cadence at 2a392bc. Manual input avoids animation and timers. Keep it explicitly illustrative. The Projects browser tests step through both cycles.
 
 Life retains the three public sports photos and original captions. The gallery never auto-advances. Preserve the existing degree wording without adding dates. The old ProjectCard component now has no callers.
+
+Playlist data is in src/tracks.js. Keep duplicate entries by id, never fetch or publish additional music. Player visibility follows currentSong. Use the range-aware local server for testing. The former About.css and card components are no longer imported.

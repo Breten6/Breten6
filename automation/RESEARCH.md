@@ -7,3 +7,5 @@
 - [React Three Fiber](https://github.com/pmndrs/react-three-fiber) provides a possible route to a future spatial demo. No 3D runtime is necessary for this display simulation.
 
 Reviewed public README files, recent history and the implementation files pinned in src/work.js for all eight projects. MapReduce covers the coordinator only. No assertion of benchmark results, production deployment, authorship of every lab component or physical hardware validation.
+
+[Linear search](https://linear.app/docs/search) separates finding items from the rest of the workspace. The playlist filters by artist or track without changing the playback queue. Awwwards gallery access failed during this review, so no award attribution was inferred.

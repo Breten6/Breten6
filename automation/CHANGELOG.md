@@ -37,3 +37,11 @@ Replaced cropped thumbnails with one photo at a time and a readable profile. The
 ## Dec 25 · Reusable evaluation · 820bbec
 
 Combined build, Jest, five-width Chrome checks and a chosen Lighthouse route into one command. Isolated install passed home 94/100/100 with 20 route checks and two tests. Local workspace dependency reads were slow, so use a fresh lockfile install for repeatability. Next work remains player accessibility.
+
+## Dec 26 · Playlist · 53e7df5 and df54e2b
+
+Retained 28 entries and 25 distinct audio files. Search by artist or title filters the view independently of playback. Track IDs disambiguate repeats. Cover art loads only for the current track. A native slider supports arrow keys, shuffle preserves the current entry and repeat uses the audio loop property. The local Python server timed out on a repeated track. Range-aware static serving resolved it.
+
+CI, three Jest tests, all four views at five sizes and playlist interactions passed twice with Chrome. Tested search, clearing, switching identical titles, play and pause, seeking, mode changes, next, previous, navigation during playback and close. No overflow or console errors. Mobile Lighthouse Playlist 99/100/100. Actual end-of-track transition, physical touch input, all audio durations and Safari remain untested.
+
+[Desktop before](evidence/night/baseline-1440-playlist.png) · [after](evidence/night/after-1440-playlist.png) · [Phone before](evidence/night/baseline-390-playlist.png) · [after](evidence/night/after-390-playlist.png) · [320px player](evidence/night/playing-320.png)
