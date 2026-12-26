@@ -9,22 +9,18 @@ export NODE_PATH="$tools/node_modules"
 node automation/check.cjs https://breten6.github.io/Breten6/ before
 ```
 
-Record baseline failures. Use a clean checkout with npm ci --legacy-peer-deps if dependencies are missing. After editing run the following.
+Record baseline failures. From a clean checkout run the following after exporting NODE_PATH above.
 
 ```sh
-CI=true npm test -- --watchman=false --watchAll=false --runInBand
-CI=true npm run build
-node automation/serve.cjs 4173 &
-server=$!
-trap 'kill "$server"' EXIT
-sleep 1
-node automation/check.cjs
-"$tools/node_modules/.bin/lighthouse" http://127.0.0.1:4173/Breten6/ --chrome-flags=--headless --only-categories=performance,accessibility,seo --output=json --output-path="$PWD/evidence/lighthouse.json"
+npm ci --legacy-peer-deps --ignore-scripts
+bash automation/verify.sh all
 ```
+
+The harness builds once and launches an isolated local preview. Use PORT=4186 if port 4173 is busy. With all four routes it prints a score table and rejects any missing score, route mismatch or score below 90 performance, 95 accessibility or 95 SEO. Read existing reports again with `node automation/scores.cjs home projects other playlist`. Report dates and scope matter because single-route audits only refresh the requested file.
 
 Compare evidence/ screenshots at 1440×900, 390×844 and 320×640. Review text readability, focus, image crops, navigation and clipping. Check modified interactions manually where the script lacks coverage. Require all views reachable, no overflow, no unexpected console errors, and contact visible without scrolling on Home. Aim above 90 performance and above 95 accessibility and SEO. Record measured scope and failures. Keep selected public comparisons under automation/evidence by date. Never publish raw reports or unrelated files.
 
-The local server tests client navigation only. Test real Pages redirects separately after routing changes. Jest 27 maps react-router-dom to react-router because the installed v7 DOM package uses exports that the older resolver cannot read. Browser checks exercise the production bundle.
+The preview exercises client navigation and a local simulation of the Pages fallback. After an authorized deployment, separately verify the real host. Jest 27 maps react-router-dom to react-router because the installed v7 DOM package uses exports that the older resolver cannot read. Browser checks exercise the production bundle.
 
 Overnight checks also cover 1280×800 and 768×1024. Use stage baseline on the PR build before changes, then stage after to include automation/projects.cjs. Serve /Breten6/?/projects for a cold Projects Lighthouse audit via the built-in Pages restoration script. Confirm finalDisplayedUrl. Compare the same route and device profile.
 
