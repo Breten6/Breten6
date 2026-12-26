@@ -13,3 +13,11 @@ Acceptance passed on the clean production build. Project and email actions fit a
 | Phone | [Projects](evidence/2026-12-25/before-390-projects.png) | [Projects](evidence/2026-12-25/after-390-projects.png) |
 
 Next verify project descriptions and keyboard access. Playback, every external destination, secondary-route Lighthouse scores and real-device testing remain outside this baseline. CRA reports stale browser data.
+
+## 2026-12-25 · Project explorer · 1f5ed12
+
+Replaced repeated course copy and unsupported performance language with eight source-linked descriptions. Added domain filters and native keyboard disclosures. Twenty route/viewport checks, four filters and all eight notes passed at each size, with no overflow or console errors. CI and Jest passed. Thumbnail-heavy prototype scored 79/100/100 on mobile Projects. Moving images into disclosures yielded 99/100/100. These are local prototype comparisons.
+
+[Desktop before](evidence/night/baseline-1440-projects.png) · [after](evidence/night/after-1440-projects.png) · [Phone before](evidence/night/baseline-390-projects.png) · [after](evidence/night/after-390-projects.png)
+
+Next demonstrate a real firmware decision visually. Browser tests check source hrefs. Public files were fetched via Git, not tested through GitHub’s rendered UI.

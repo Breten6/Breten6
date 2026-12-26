@@ -1,22 +1,81 @@
 {
-  "iterations": [{
-    "date": "2026-12-25",
-    "base": "25a5fbe",
-    "bundle": "main.a94781e8.js",
-    "productionBuild": "passed",
-    "jestPassed": 1,
-    "viewports": [[1440,900],[390,844],[320,640]],
-    "routes": ["/","/projects","/other","/playlist"],
-    "routeViewportChecksPassed": 12,
-    "maxOverflowPx": 0,
-    "consoleErrors": 0,
-    "lighthouse": {
-      "scope": "Local production Home, mobile, one final run",
-      "version": "12.8.2",
-      "performance": 95,
-      "accessibility": 100,
-      "seo": 100
+  "iterations": [
+    {
+      "date": "2026-12-25",
+      "base": "25a5fbe",
+      "bundle": "main.a94781e8.js",
+      "productionBuild": "passed",
+      "jestPassed": 1,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "routes": [
+        "/",
+        "/projects",
+        "/other",
+        "/playlist"
+      ],
+      "routeViewportChecksPassed": 12,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "Local production Home, mobile, one final run",
+        "version": "12.8.2",
+        "performance": 95,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "evidence": "evidence/2026-12-25/"
     },
-    "evidence": "evidence/2026-12-25/"
-  }]
+    {
+      "date": "2026-12-25",
+      "commit": "1f5ed12",
+      "route": "projects",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 1,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Projects",
+        "prototypePerformance": 79,
+        "performance": 99,
+        "accessibility": 100,
+        "seo": 100
+      }
+    }
+  ]
 }

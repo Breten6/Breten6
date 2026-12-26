@@ -1,0 +1,9 @@
+# References reviewed Dec 25
+
+- [Brittany Chiang](https://brittanychiang.com/) puts identity and links first. Keep work destinations one keyboard action away.
+- [Josh Comeau](https://www.joshwcomeau.com/) gives readers categories and descriptive headlines. Use a short project summary with optional technical detail.
+- [Bruno Simon](https://bruno-simon.com/) invites exploration through direct manipulation. Keep the main route usable without an immersive scene.
+- [Explorable Explanations](https://explorabl.es/) suggests an experiment visitors can control. Show when DesktopScreen switches between partial and full display refresh.
+- [React Three Fiber](https://github.com/pmndrs/react-three-fiber) provides a possible route to a future spatial demo. No 3D runtime is necessary for this display simulation.
+
+Reviewed public README files, recent history and the implementation files pinned in src/work.js for all eight projects. MapReduce covers the coordinator only. No assertion of benchmark results, production deployment, authorship of every lab component or physical hardware validation.
