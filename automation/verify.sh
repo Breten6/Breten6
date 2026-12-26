@@ -19,6 +19,7 @@ trap 'kill "$server" 2>/dev/null || true' EXIT
 sleep 1
 kill -0 "$server"
 node automation/check.cjs "http://127.0.0.1:$port/Breten6/"
+node automation/deep-links.cjs "http://127.0.0.1:$port/Breten6/"
 "$NODE_PATH/.bin/lighthouse" "http://127.0.0.1:$port/Breten6/$path" \
   --chrome-flags=--headless --quiet --only-categories=performance,accessibility,seo \
   --output=json --output-path="$PWD/evidence/$route.json"
