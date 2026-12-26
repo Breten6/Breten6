@@ -14,9 +14,7 @@ Record baseline failures. Use a clean checkout with npm ci --legacy-peer-deps if
 ```sh
 CI=true npm test -- --watchman=false --watchAll=false --runInBand
 CI=true npm run build
-site=$(mktemp -d)
-ln -s "$PWD/build" "$site/Breten6"
-python3 -m http.server 4173 --bind 127.0.0.1 --directory "$site" &
+node automation/serve.cjs 4173 &
 server=$!
 trap 'kill "$server"' EXIT
 sleep 1
@@ -31,3 +29,5 @@ The local server tests client navigation only. Test real Pages redirects separat
 Overnight checks also cover 1280×800 and 768×1024. Use stage baseline on the PR build before changes, then stage after to include automation/projects.cjs. Serve /Breten6/?/projects for a cold Projects Lighthouse audit via the built-in Pages restoration script. Confirm finalDisplayedUrl. Compare the same route and device profile.
 
 For one-command verification, set NODE_PATH as above and run `bash automation/verify.sh projects` from the root. Use home, other or playlist as the argument for another mobile Lighthouse route. The script always checks all four views at five widths. It exits nonzero below 90/95/95 or on route mismatch. Keep raw evidence local. Review screenshots manually before committing.
+
+The player test uses the repository’s existing local media in headless Chrome. Use automation/serve.cjs for byte range support via Express bundled with react-scripts. A simple Python server timed out on repeated media access. Playback checks include search, repeated entries, seek, mode transitions, track navigation and closing after a route change. Inspect the playing screenshots for clipped controls.

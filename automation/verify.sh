@@ -12,12 +12,10 @@ esac
 export CI=true
 npm test -- --watchman=false --watchAll=false --runInBand
 npm run build
-site=$(mktemp -d)
-ln -s "$PWD/build" "$site/Breten6"
 mkdir -p evidence
-python3 -m http.server "$port" --bind 127.0.0.1 --directory "$site" > evidence/server.log 2>&1 &
+node automation/serve.cjs "$port" > evidence/server.log 2>&1 &
 server=$!
-trap 'kill "$server" 2>/dev/null || true; unlink "$site/Breten6"; rmdir "$site"' EXIT
+trap 'kill "$server" 2>/dev/null || true' EXIT
 sleep 1
 kill -0 "$server"
 node automation/check.cjs "http://127.0.0.1:$port/Breten6/"
