@@ -1,7 +1,6 @@
 import RefreshLab from "./RefreshLab";
 import { useState } from "react";
 import { work } from "./work";
-import "./About.css";
 import "./Projects.css";
 
 function Project({ project, number }) {
