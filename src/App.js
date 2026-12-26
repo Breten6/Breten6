@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Routes, Route, Link, useLocation, useNavigationType } from "react-router-dom";
 import Home from "./Home";
 import Projects from "./Projects";
@@ -10,7 +10,52 @@ import "./App.css";
 
 const pages = { "/": "Home", "/projects": "Projects", "/other": "Life", "/playlist": "Playlist" };
 const targetTitle = "Bowen Shen";
-const targetTitleNoSpaces = targetTitle.slice(1).replace(/ /g, "");
+const wordmark = targetTitle.toUpperCase();
+const motionQuery = "(prefers-reduced-motion: reduce)";
+
+function Wordmark() {
+  const [text, setText] = useState(wordmark);
+  const timer = useRef(null);
+
+  const animate = useCallback(() => {
+    if (timer.current !== null || window.matchMedia(motionQuery).matches) return;
+    const started = performance.now();
+    timer.current = setInterval(() => {
+      const settled = Math.floor((performance.now() - started) / 100);
+      let position = 0;
+      const next = wordmark.replace(/[A-Z]/g, letter =>
+        position++ <= settled ? letter : String.fromCharCode(65 + Math.floor(Math.random() * 26))
+      );
+      setText(next);
+      if (settled >= position - 1) {
+        clearInterval(timer.current);
+        timer.current = null;
+      }
+    }, 50);
+  }, []);
+
+  useEffect(() => {
+    const preference = window.matchMedia(motionQuery);
+    function stop() {
+      clearInterval(timer.current);
+      timer.current = null;
+      setText(wordmark);
+    }
+    preference.addEventListener("change", stop);
+    animate();
+    return () => {
+      preference.removeEventListener("change", stop);
+      clearInterval(timer.current);
+      timer.current = null;
+    };
+  }, [animate]);
+
+  return (
+    <h1 className="site-title" aria-label={targetTitle}>
+      <Link to="/" aria-label="Bowen Shen home" onMouseEnter={animate}>{text}</Link>
+    </h1>
+  );
+}
 
 function MissingPage() {
   useEffect(() => {
@@ -59,71 +104,11 @@ function App() {
     }
   }, [pathname, path, hash, navigation]);
 
-  const animating = useRef(false);
-  const animateTitle = useCallback(() => {
-    const getRandomUppercaseLetter = () => {
-      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-      return letters.charAt(Math.floor(Math.random() * letters.length));
-    };
-    if (animating.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    animating.current = true;
-
-    const title = document.querySelector(".animated-title");
-    const letters = title.querySelectorAll("span.letter");
-    const totalLetters = letters.length;
-    const durationPerLetter = 100;
-    const interval = 50; 
-
-    letters.forEach((letter, index) => {
-      const intervalId = setInterval(() => {
-        letter.textContent = getRandomUppercaseLetter();
-      }, interval);
-
-      const stopDelay = durationPerLetter * (index + 1);
-
-      setTimeout(() => {
-        clearInterval(intervalId);
-        letter.textContent = targetTitleNoSpaces.charAt(index).toUpperCase();
-        if (index === totalLetters - 1) {
-          animating.current = false;
-        }
-      }, stopDelay);
-    });
-  }, []);
-
-  useEffect(() => {
-    animateTitle();
-  }, [animateTitle]);
-
   return (
     <div className="app">
       <a className="skip" href="#content">Skip to content</a>
       <header className="header">
-        <h1 className="site-title" aria-label={targetTitle}>
-          <Link to="/" aria-label="Bowen Shen home" onMouseEnter={animateTitle}>
-            <span className="fixed-letter">B</span>
-            <span className="animated-title">
-              {targetTitle
-                .slice(1)
-                .split("")
-                .map((char, index) => {
-                  if (char === " ") {
-                    return (
-                      <span key={index} className="space">
-                        &nbsp;
-                      </span>
-                    );
-                  } else {
-                    return (
-                      <span key={index} className="letter">
-                        {char.toUpperCase()}
-                      </span>
-                    );
-                  }
-                })}
-            </span>
-          </Link>
-        </h1>
+        <Wordmark />
         <nav className="navbar">
           {Object.entries(pages).map(([url, label]) => (
             <Link key={url} to={url} aria-current={url === path ? "page" : undefined}>

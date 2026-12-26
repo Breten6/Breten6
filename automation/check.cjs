@@ -13,6 +13,7 @@ async function check(browser, width, height) {
   await page.goto(base);
   await page.waitForSelector('main h2');
   if (stage === "after") await require("./keyboard.cjs")(page, width);
+  if (stage === "after") await require("./motion.cjs")(page, width);
   for (const route of ['', 'projects', 'other', 'playlist']) {
     if (route) {
       const selector = route === 'projects' && stage !== 'before' ? 'main' : 'nav';

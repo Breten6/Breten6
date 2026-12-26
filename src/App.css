@@ -7,17 +7,6 @@ body {
   color: white;
 }
 
-.animated-title .letter {
-  display: inline-block;
-  transition: all 0.05s ease-in-out;
-}
-
-.animated-title .space {
-  display: inline-block;
-  width: 0.5rem;
-  pointer-events: none;
-}
-
 .app {
   position: relative;
   min-height: 100vh;
