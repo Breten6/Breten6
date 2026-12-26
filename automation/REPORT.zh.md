@@ -15,7 +15,7 @@
 
 ## 验证结果
 
-同一份本地生产构建的移动版 Lighthouse 结果如下。分数会随环境波动，不能直接推算线上体验。
+多伦多时间 08:47 完成最终复核，八张桌面和手机截图与上表的改版后截图逐字节一致。同一份本地生产构建的移动版 Lighthouse 结果如下。分数会随环境波动，不能直接推算线上体验。
 
 | 页面 | 性能 | 无障碍 | SEO |
 | --- | ---: | ---: | ---: |
@@ -85,5 +85,6 @@
 - [501b51d](https://github.com/Breten6/Breten6/commit/501b51d616196f24ede4411a9a8f2eea01473752) docs: checkpoint the clean four-route release audit
 - [3693529](https://github.com/Breten6/Breten6/commit/36935295b7878f2cc089f7035af80385d68f228e) fix: match track 17 to the Pages filename and verify public asset paths
 - [a608c74](https://github.com/Breten6/Breten6/commit/a608c7463e85ede30f20a57de69e9e2f499d1201) docs: record exact asset checks and verified public source revisions
+- [8b79497](https://github.com/Breten6/Breten6/commit/8b79497e2f873d008192a27f928d4143e59c4bbb) docs: consolidate the Chinese review and four-page comparisons
 
 </details>
