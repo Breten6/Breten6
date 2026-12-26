@@ -36,6 +36,7 @@ async function check(browser, width, height) {
     if (overflow) errors.push('overflow on /' + route);
     await page.screenshot({path: 'evidence/' + stage + '-' + width + '-' + (route || 'home') + '.png'});
     if (route === "projects" && stage === "after") await require("./projects.cjs")(page, width);
+    if (route === "other" && stage === "after") await require("./life.cjs")(page, width);
   }
   await page.getByRole('link',{name:'Home', exact:true}).click();
   await page.waitForURL(url => url.pathname.replace(/\/$/, "") === new URL(base).pathname.slice(0,-1));
