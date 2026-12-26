@@ -31,3 +31,5 @@ App derives active links and title from the same normalized path. MissingPage ad
 Home links to /projects?project=DesktopScreen#refresh-lab and separately to the public repository. The fragment targets a focusable section nested inside an open disclosure. Keep both destinations accessible.
 
 Wordmark owns its timer and media query listener. Keep the accessible name stable and cancel in-progress animation on a preference change.
+
+Use bash automation/verify.sh all to generate fresh mobile reports for every route with one build. Raw reports in evidence are ignored. The README doubles as GitHub profile content, so keep the first paragraphs useful to a first-time visitor.

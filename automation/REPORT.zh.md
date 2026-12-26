@@ -1,8 +1,10 @@
 # 作品集夜间开发记录
 
-截至多伦多时间 12 月 26 日 06:26，已把十四项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
+截至多伦多时间 12 月 26 日 06:45，已把十五项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
 
 ## 可以直接体验的改动
+
+- **开发与验证** [README](../README.md) 新增本地启动方式。运行 `bash automation/verify.sh all` 可在一次构建后审查四个页面。更新前后 20 张页面截图逐字节一致。
 
 - **动效与横屏** 开启减少动态效果后，姓名动画立即停止。额外检查九种屏幕尺寸，横屏下项目与邮件入口可直接看到。对比 568×320 [之前](evidence/night/motion-before-568.png)和[之后](evidence/night/size-568.png)。
 
@@ -38,13 +40,13 @@
 
 ## 验证与取舍
 
-生产构建和三项单元测试通过。Chrome 在五种尺寸上检查了四个页面，未发现横向溢出或控制台错误。移动版 Lighthouse 本地测得 Home 94/100/100、Projects 98/100/100、Life 95/100/100、Playlist 99/100/100，依次为性能、无障碍和搜索优化。首版项目列表同时加载多张大图，性能只有 79 分。改为展开笔记时加载后达到 99 分。这个比较针对两个开发版本，线上站点未变。
+生产构建和三项单元测试通过。Chrome 在五种尺寸上检查了四个页面，未发现横向溢出或控制台错误。移动版 Lighthouse 本地测得 Home 94/100/100、Projects 99/100/100、Life 95/100/100、Playlist 99/100/100，依次为性能、无障碍和搜索优化。首版项目列表同时加载多张大图，性能只有 79 分。改为展开笔记时加载后达到 99 分。这个比较针对两个开发版本，线上站点未变。
 
 [调研笔记](RESEARCH.md) 记录了 Brittany Chiang 的直接导航、Josh Comeau 的分类阅读、Bruno Simon 的交互探索和 Explorable Explanations 的动手学习思路。保留了文字入口，没有引入三维渲染依赖。
 
 ## 已知限制与下一步
 
-尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。六种尺寸均通过模拟加载失败及重试检查。测试环境曾出现播放时钟停滞，串行运行无效，改用无硬件音频输出的 Chrome 后恢复。未测试扬声器音质。首版精确匹配遗漏了末尾带斜杠的地址，统一路径后通过检查。在 320×640 屏幕上需要滚动至演示入口。下一步完善开发验证说明。
+尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。六种尺寸均通过模拟加载失败及重试检查。测试环境曾出现播放时钟停滞，串行运行无效，改用无硬件音频输出的 Chrome 后恢复。未测试扬声器音质。首版精确匹配遗漏了末尾带斜杠的地址，统一路径后通过检查。在 320×640 屏幕上需要滚动至演示入口。下一步检查资源路径和项目链接。
 
 ## 提交记录
 
@@ -80,3 +82,6 @@
 - [ee73609](https://github.com/Breten6/Breten6/commit/ee7360904eff12974feb2176aa2a6dc5c52bf6ba) docs: record direct demo navigation and mobile comparisons
 - [4a52afd](https://github.com/Breten6/Breten6/commit/4a52afd1ec14c445e8ae8276ff14bda2b9a802d7) fix: stop the wordmark scramble when reduced motion is enabled
 - [ca5734d](https://github.com/Breten6/Breten6/commit/ca5734d8e778d05cecce6c21b28d9060f6ba1c5a) fix: keep work and email visible on short landscape screens
+- [5046387](https://github.com/Breten6/Breten6/commit/504638730899c1a0e3cd5b9cea835ca6d6501e57) docs: record live motion and landscape viewport checks
+- [030018f](https://github.com/Breten6/Breten6/commit/030018f4753a0ce187f13d7b63598fd8dba4b0f6) test: audit four Lighthouse routes in a single production build
+- [ffcacb9](https://github.com/Breten6/Breten6/commit/ffcacb95c310d052bb43741385dbd0d1cfc22956) docs: explain the firmware demo, local preview and repeatable checks

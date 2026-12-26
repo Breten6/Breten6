@@ -121,3 +121,7 @@ The baseline still showed scrambled letters 100ms after switching on reduced mot
 On 568×320 the initial email ended at y419 and the demo at y831. A two-column introduction, compact header and shorter crop now show work, contact and the experiment together. The first attempt lost a CSS cascade conflict with the mobile header. Moved the header rule into the shared stylesheet. Checked all nine additional screenshots, entry actions and overflow. CI, three Jest tests, five full browser scenarios and mobile Home 94/100/100 passed.
 
 [568 before](evidence/night/motion-before-568.png) · [after](evidence/night/size-568.png) · [844 before](evidence/night/motion-before-844.png) · [after](evidence/night/size-844.png)
+
+## Dec 26 · Reproducible release check · 030018f and ffcacb9
+
+Added a single-build audit of Home, Projects, Life and Playlist with explicit missing-score and route checks. Replaced the placeholder README with a public introduction, interactive example and verified setup instructions. A fresh offline lockfile installation, production build, three Jest tests and full Chrome checks passed. All 20 route screenshots matched the baseline byte for byte, so no duplicate images were committed. Local mobile performance was 94, 99, 95 and 99 respectively. All accessibility and SEO scores were 100. Synthetic report tests accepted the boundary and rejected low, missing and misrouted scores. No failed experiment. Legacy CRA warnings remain. Next check asset paths and public links.

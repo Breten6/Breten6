@@ -698,6 +698,46 @@
       "demoKeyboardRoundTrips": 5,
       "motionChecksPassed": 5,
       "additionalHomeScreensPassed": 9
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "ffcacb9",
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "identicalScreenshots": 20,
+      "additionalHomeScreensPassed": 9,
+      "consoleErrors": 0,
+      "maxOverflowPx": 0,
+      "lighthouse": {
+        "scope": "one local mobile audit per route on the same build",
+        "reports": {
+          "home": {
+            "time": "2026-12-26T11:44:15.801Z",
+            "performance": 94,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "projects": {
+            "time": "2026-12-26T11:44:26.613Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "other": {
+            "time": "2026-12-26T11:44:37.255Z",
+            "performance": 95,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "playlist": {
+            "time": "2026-12-26T11:44:48.145Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          }
+        }
+      }
     }
   ]
 }
