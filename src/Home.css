@@ -93,3 +93,36 @@
   .feature strong span { font-size: .875rem; }
   .demo-link { font-size: .94rem; margin-top: 0; }
 }
+
+.site-note {
+  width: min(86%, 1160px);
+  margin: auto;
+  border-top: 1px solid #324055;
+  padding: clamp(32px, 5vw, 72px) 0 88px;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 6vw;
+  color: #c7d2df;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.site-note h2 {
+  margin: 0;
+  color: white;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  max-width: 13ch;
+}
+.site-note p { margin: 0 0 1em; max-width: 62ch; }
+.site-note a {
+  display: inline-block;
+  padding: 8px 0;
+  color: #87e7cf;
+  text-underline-offset: 5px;
+}
+.site-note a:hover { color: white; }
+@media (max-width: 768px) {
+  .site-note { grid-template-columns: 100%; gap: 24px; }
+  .site-note h2 { max-width: none; }
+}
