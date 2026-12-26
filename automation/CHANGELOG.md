@@ -21,3 +21,9 @@ Replaced repeated course copy and unsupported performance language with eight so
 [Desktop before](evidence/night/baseline-1440-projects.png) · [after](evidence/night/after-1440-projects.png) · [Phone before](evidence/night/baseline-390-projects.png) · [after](evidence/night/after-390-projects.png)
 
 Next demonstrate a real firmware decision visually. Browser tests check source hrefs. Public files were fetched via Git, not tested through GitHub’s rendered UI.
+
+## Dec 25 · E-paper experiment · f063fc3
+
+Added manual countdown steps to the first project's notes so readers can try the firmware's refresh rule. CI build, two Jest tests, five viewport checks on four routes and twelve steps plus reset on each viewport passed. No errors or overflow observed. Mobile Projects stayed at 99/100/100. No failed experiment this round. Simplified boundaries illustrate the update policy and do not measure real panel timing or exact byte ranges.
+
+[Desktop](evidence/night/lab-3-1440.png) · [Phone partial](evidence/night/lab-3-390.png) · [Phone full](evidence/night/lab-6-390.png)

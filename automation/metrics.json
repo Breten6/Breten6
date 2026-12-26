@@ -76,6 +76,44 @@
         "accessibility": 100,
         "seo": 100
       }
+    },
+    {
+      "date": "2026-12-25",
+      "commit": "f063fc3",
+      "route": "projects",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 2,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Projects",
+        "performance": 99,
+        "accessibility": 100,
+        "seo": 100
+      }
     }
   ]
 }

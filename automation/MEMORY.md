@@ -7,3 +7,5 @@ Breten6/Breten6 hosts Bowen Shen’s portfolio at https://breten6.github.io/Bret
 Public assets occupy about 206 MB on disk, mostly audio and cover art. This is distinct from initial network transfer. Never include new audio or personal documents in evidence.
 
 Dec 25 overnight branch codex/portfolio-first-impression builds on open PR #1. Main remains 25a5fbe. The live page still uses main.8faa1349.js. Code for the project index is now in src/work.js. All project URLs use public repositories and revision-specific files. Avoid restoring thumbnail downloads on first paint.
+
+DesktopScreen experiment matches the README refresh cadence at 2a392bc. Manual input avoids animation and timers. Keep it explicitly illustrative. The Projects browser tests step through both cycles.
