@@ -27,3 +27,9 @@ Next demonstrate a real firmware decision visually. Browser tests check source h
 Added manual countdown steps to the first project's notes so readers can try the firmware's refresh rule. CI build, two Jest tests, five viewport checks on four routes and twelve steps plus reset on each viewport passed. No errors or overflow observed. Mobile Projects stayed at 99/100/100. No failed experiment this round. Simplified boundaries illustrate the update policy and do not measure real panel timing or exact byte ranges.
 
 [Desktop](evidence/night/lab-3-1440.png) · [Phone partial](evidence/night/lab-3-390.png) · [Phone full](evidence/night/lab-6-390.png)
+
+## Dec 25 · Life gallery · d320db6
+
+Replaced cropped thumbnails with one photo at a time and a readable profile. The first photo is 132 KB on disk and the 1.3 MB intramural image loads on selection. Tested both wrap directions, arrow keys, Enter, image decoding, and the playlist link at all five sizes. CI, two Jest tests and 20 route checks passed without overflow or console errors. Local mobile Life scored 95/100/100. No failed experiments. Original framing retained, including the partial face in the first photo. The next priority is the player.
+
+[Desktop before](evidence/night/baseline-1440-other.png) · [after](evidence/night/after-1440-other.png) · [Phone before](evidence/night/baseline-390-other.png) · [after](evidence/night/after-390-other.png)

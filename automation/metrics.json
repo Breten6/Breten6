@@ -114,6 +114,44 @@
         "accessibility": 100,
         "seo": 100
       }
+    },
+    {
+      "date": "2026-12-25",
+      "commit": "d320db6",
+      "route": "other",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 2,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Life",
+        "performance": 95,
+        "accessibility": 100,
+        "seo": 100
+      }
     }
   ]
 }
