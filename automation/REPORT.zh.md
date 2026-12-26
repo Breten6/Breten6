@@ -1,56 +1,51 @@
-# 作品集夜间开发记录
+# Bowen Shen 作品集 · 12 月 26 日晨报
 
-截至多伦多时间 12 月 26 日 07:21，已把十六项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
+[PR #1](https://github.com/Breten6/Breten6/pull/1) 已提交审核，**未合并、未部署**。本轮从开发分支 [79f75c4](https://github.com/Breten6/Breten6/commit/79f75c4) 开始。最值得先试的是首页的 **Try the e-paper demo**。点击六次 Next second，能看到五次局部刷新后切换到一次全屏刷新。它解释了固件策略，未测量真实硬件耗时。
 
-## 可以直接体验的改动
+## 主要变化与对比
 
-- **资源检查** 第 17 首歌的文件名大小写有误，已修复。新增测试覆盖 69 处资源引用，并在五种屏幕尺寸下验证[本地播放](evidence/night/local-track-390.png)。八个公开项目的引用版本和源码路径均已核对。
+| 页面 | 变化 | 桌面端 | 手机端 |
+| --- | --- | --- | --- |
+| 首页 | 直达演示，保留源码入口，统一字标与图标 | [之前](evidence/night/demobefore-1440-home.png) · [之后](evidence/night/review-1440-home.png) | [之前](evidence/night/demobefore-390-home.png) · [之后](evidence/night/review-390-home.png) |
+| 项目 | 领域筛选、可分享笔记、八个公开仓库的源码链接 | [之前](evidence/night/baseline-1440-projects.png) · [之后](evidence/night/review-1440-projects.png) | [之前](evidence/night/baseline-390-projects.png) · [之后](evidence/night/review-390-projects.png) |
+| 生活 | 运动照片逐张加载，左右键切换，保留原始说明 | [之前](evidence/night/baseline-1440-other.png) · [之后](evidence/night/review-1440-other.png) | [之前](evidence/night/baseline-390-other.png) · [之后](evidence/night/review-390-other.png) |
+| 音乐 | 保留 28 条曲目，支持搜索、键盘控制、跨页播放和失败重试 | [之前](evidence/night/baseline-1440-playlist.png) · [之后](evidence/night/review-1440-playlist.png) | [之前](evidence/night/baseline-390-playlist.png) · [之后](evidence/night/review-390-playlist.png) |
 
-- **开发与验证** [README](../README.md) 新增本地启动方式。运行 `bash automation/verify.sh all` 可在一次构建后审查四个页面。更新前后 20 张页面截图逐字节一致。
+项目页采用编号列表，展开笔记时才加载大图。电子纸模型可对比[局部刷新](evidence/night/lab-3-390.png)和[全屏刷新](evidence/night/lab-6-390.png)。修正 CPU、MapReduce 的课程描述，移除缺少实测依据的并发数字。另有[横屏布局](evidence/night/size-568.png)、[键盘跳转](evidence/night/skip-390.png)、[失效链接恢复](evidence/night/lost-after-390.png)和实时减少动效支持。
 
-- **动效与横屏** 开启减少动态效果后，姓名动画立即停止。额外检查九种屏幕尺寸，横屏下项目与邮件入口可直接看到。对比 568×320 [之前](evidence/night/motion-before-568.png)和[之后](evidence/night/size-568.png)。
+## 验证结果
 
-- **首页直达演示** 点击 Try the e-paper demo 即可操作电子纸模型。按浏览器后退，焦点回到原入口。保留 GitHub 源码链接。见[之前](evidence/night/demobefore-390-home.png)与[之后](evidence/night/demoafter-390-home.png)。
+同一份本地生产构建的移动版 Lighthouse 结果如下。分数会随环境波动，不能直接推算线上体验。
 
-- **失效链接** 原本空白的页面提供了返回主页或项目列表的入口，已验证浏览器后退以及跳转后的索引设置。见[之前](evidence/night/lost-before-390.png)与[之后](evidence/night/lost-after-390.png)。
+| 页面 | 性能 | 无障碍 | SEO |
+| --- | ---: | ---: | ---: |
+| Home | 94 | 100 | 100 |
+| Projects | 99 | 100 | 100 |
+| Life | 95 | 100 | 100 |
+| Playlist | 99 | 100 | 100 |
 
-- **工程维护** 移除五项未使用的依赖，干净安装的包数从 1,391 降至 1,338。构建后的 JS 和 CSS 文件字节完全一致。修正失效的旧选择器，在五种尺寸下共检查 190 个页面元素。
+- 生产构建、五项 Jest 测试、四页共 20 组 Chrome 检查通过。尺寸为 1440×900、1280×800、768×1024、390×844、320×640。额外检查九种首页尺寸及播放器横屏。未发现页面横向溢出或意外控制台错误。
+- 核对八个仓库的公开状态、版本与文件路径。新增 69 处资源引用检查，发现并修正第 17 首歌的文件名大小写。验证了本地播放和自然触发的曲终切换，未逐首完整试听。
+- 清理五项未使用的依赖，干净安装从 1,391 个包降至 1,338 个。清理前后生产 JS 和 CSS 字节一致。[复现步骤](../README.md) · [测量记录](metrics.json)
 
-- **网站标识** 点击页眉姓名可回到首页。浏览器和主屏幕图标统一为[原创字母标识](../public/bowen-192.png)。首版图标渲染断笔，已分尺寸生成并检查。
+## 取舍与参考
 
-- **音频重试** 播放失败后可重新加载。横屏播放器从三行压缩到两行，见[之前](evidence/night/recovery-before-640.png)与[之后](evidence/night/recovery-after-640.png)。
+首版项目列表同时加载多张大图，性能得分 79。改为按需加载后达到 99。两次都是开发版本测试。早期播放器预览不支持分段请求，切换重复曲目会超时，已改用支持分段请求的本地服务器。无硬件音频输出时 Chrome 时钟也曾停滞，测试现使用独立的无声输出。首版图标导出出现断笔，现分尺寸渲染并检查像素。
 
-- **播放焦点** 切歌后可连续使用键盘控制，关闭播放器时焦点返回当前曲目、搜索框或正文。对比手机端[修复前](evidence/night/transport-before-390.png)与[修复后](evidence/night/transport-after-390.png)。
+[Brittany Chiang](https://brittanychiang.com/) 的直接导航、[Josh Comeau](https://www.joshwcomeau.com/) 的分类阅读、[Bruno Simon](https://bruno-simon.com/) 与 [Explorable Explanations](https://explorabl.es/) 的互动探索启发了项目页和模拟器。[Linear](https://linear.app/docs/search) 的搜索设计启发了独立于播放队列的筛选。[完整调研](RESEARCH.md) · [各轮变更](CHANGELOG.md)
 
-- **项目分享** 展开工程笔记，点击 Share link 即可选中单个项目的网址。浏览器前进和后退可还原筛选条件。查看[桌面](evidence/night/share-1440.png)和[手机](evidence/night/share-390.png)截图。
+## 限制和下一步
 
-- **键盘导航** 首次按 Tab 即可跳至正文。切换页面后自动更新标题和焦点。对比[桌面端](evidence/night/skip-1440.png)与[手机端](evidence/night/skip-390.png)。
-
-- **Playlist** 按曲名或歌手查找歌曲。保留全部 28 条记录，重复曲目可独立选择。播放时可跨页面浏览。
-
-- **Projects** 按嵌入式、系统和应用筛选八个项目。每条工程笔记都能打开对应版本的源码。纠正了 CPU 和 MapReduce 的课程描述，去掉了缺少实测依据的服务器并发数字。
-- **DesktopScreen** 展开第一条工程笔记，点击 Next second。虚线框标出更新区域，每五次局部刷新后出现一次全屏刷新。模型展示固件逻辑，未实测硬件耗时。
-- **Life** 用左右键或按钮切换三张运动照片，保留原始说明。只在切换时加载下一张照片。
-
-| 页面 | 桌面端 | 手机端 |
-| --- | --- | --- |
-| Projects | [之前](evidence/night/baseline-1440-projects.png) · [之后](evidence/night/after-1440-projects.png) | [之前](evidence/night/baseline-390-projects.png) · [之后](evidence/night/after-390-projects.png) |
-| 电子纸 | [局部](evidence/night/lab-3-1440.png) · [全屏](evidence/night/lab-6-1440.png) | [局部](evidence/night/lab-3-390.png) · [全屏](evidence/night/lab-6-390.png) |
-| Life | [之前](evidence/night/baseline-1440-other.png) · [之后](evidence/night/after-1440-other.png) | [之前](evidence/night/baseline-390-other.png) · [之后](evidence/night/after-390-other.png) |
-
-| Playlist | [之前](evidence/night/baseline-1440-playlist.png) · [之后](evidence/night/playing-1440.png) | [之前](evidence/night/baseline-390-playlist.png) · [之后](evidence/night/playing-320.png) |
-
-## 验证与取舍
-
-生产构建和五项自动化测试通过。Chrome 在五种尺寸上检查了四个页面，未发现横向溢出或控制台错误。移动版 Lighthouse 本地测得 Home 94/100/100、Projects 99/100/100、Life 95/100/100、Playlist 99/100/100，依次为性能、无障碍和搜索优化。首版项目列表同时加载多张大图，性能只有 79 分。改为展开笔记时加载后达到 99 分。这个比较针对两个开发版本，线上站点未变。
-
-[调研笔记](RESEARCH.md) 记录了 Brittany Chiang 的直接导航、Josh Comeau 的分类阅读、Bruno Simon 的交互探索和 Explorable Explanations 的动手学习思路。保留了文字入口，没有引入三维渲染依赖。
-
-## 已知限制与下一步
-
-尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。六种尺寸均通过模拟加载失败及重试检查。测试环境曾出现播放时钟停滞，串行运行无效，改用无硬件音频输出的 Chrome 后恢复。未测试扬声器音质。首版精确匹配遗漏了末尾带斜杠的地址，统一路径后通过检查。在 320×640 屏幕上需要滚动至演示入口。下一步核对交付记录，建议后续补充 Safari 与真机体验验证。
+1. 建议先在 Safari、实体手机及屏幕阅读器中检查焦点顺序、安装图标和音频体验。320×640 下需滚动才能看到演示入口。
+2. 经授权发布后再核对线上 Pages 深链接、缓存和资源路径。当前检查使用本地模拟的 Pages 回退流程。
+3. CRA 存在旧浏览器数据与 Babel 依赖警告，建议单独评估构建工具迁移。
 
 ## 提交记录
+
+[PR 全部提交（含本报告）](https://github.com/Breten6/Breten6/pull/1/commits)
+
+<details>
+<summary>展开夜间开发提交链接</summary>
 
 - [1f5ed12](https://github.com/Breten6/Breten6/commit/1f5ed123e02397eaa319b11dd8db445d2234a29e) feat: explore eight verified engineering projects by domain and source
 - [5e91968](https://github.com/Breten6/Breten6/commit/5e91968475fee5ee28718b6cce3fcb33a52a12ca) docs: record project sources, performance experiment and overnight checkpoint
@@ -89,3 +84,6 @@
 - [ffcacb9](https://github.com/Breten6/Breten6/commit/ffcacb95c310d052bb43741385dbd0d1cfc22956) docs: explain the firmware demo, local preview and repeatable checks
 - [501b51d](https://github.com/Breten6/Breten6/commit/501b51d616196f24ede4411a9a8f2eea01473752) docs: checkpoint the clean four-route release audit
 - [3693529](https://github.com/Breten6/Breten6/commit/36935295b7878f2cc089f7035af80385d68f228e) fix: match track 17 to the Pages filename and verify public asset paths
+- [a608c74](https://github.com/Breten6/Breten6/commit/a608c7463e85ede30f20a57de69e9e2f499d1201) docs: record exact asset checks and verified public source revisions
+
+</details>
