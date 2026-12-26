@@ -33,3 +33,5 @@ For one-command verification, set NODE_PATH as above and run `bash automation/ve
 The player test uses the repository’s existing local media in headless Chrome. Use automation/serve.cjs for byte range support via Express bundled with react-scripts. A simple Python server timed out on repeated media access. Playback checks include search, repeated entries, seek, mode transitions, track navigation and closing after a route change. Inspect the playing screenshots for clipped controls.
 
 Keyboard checks run before the main route pass. Direct entry is evaluated separately with automation/deep-links.cjs using the same preview URL. The static host's initial 404 document is intentional. Require the restored route, query string, hash, page title and current navigation item to match.
+
+The direct-link suite opens a filtered MyReactor note, checks selection of the single-project share URL, hides the field, switches filters, goes back and forward, then loads that link through the Pages fallback. Wait for disclosure visibility changes after keyboard input because URL updates render asynchronously.

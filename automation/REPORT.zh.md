@@ -1,8 +1,10 @@
 # 作品集夜间开发记录
 
-截至多伦多时间 12 月 26 日 00:23，已把五项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
+截至多伦多时间 12 月 26 日 00:53，已把六项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
 
 ## 可以直接体验的改动
+
+- **项目分享** 展开工程笔记，点击 Share link 即可选中单个项目的网址。浏览器前进和后退可还原筛选条件。查看[桌面](evidence/night/share-1440.png)和[手机](evidence/night/share-390.png)截图。
 
 - **键盘导航** 首次按 Tab 即可跳至正文。切换页面后自动更新标题和焦点。对比[桌面端](evidence/night/skip-1440.png)与[手机端](evidence/night/skip-390.png)。
 
@@ -22,13 +24,13 @@
 
 ## 验证与取舍
 
-生产构建和三项单元测试通过。Chrome 在五种尺寸上检查了四个页面，未发现横向溢出或控制台错误。移动版 Lighthouse 本地测得 Home 94/100/100、Projects 99/100/100、Life 95/100/100、Playlist 99/100/100，依次为性能、无障碍和搜索优化。首版项目列表同时加载多张大图，性能只有 79 分。改为展开笔记时加载后达到 99 分。这个比较针对两个开发版本，线上站点未变。
+生产构建和三项单元测试通过。Chrome 在五种尺寸上检查了四个页面，未发现横向溢出或控制台错误。移动版 Lighthouse 本地测得 Home 94/100/100、Projects 98/100/100、Life 95/100/100、Playlist 99/100/100，依次为性能、无障碍和搜索优化。首版项目列表同时加载多张大图，性能只有 79 分。改为展开笔记时加载后达到 99 分。这个比较针对两个开发版本，线上站点未变。
 
 [调研笔记](RESEARCH.md) 记录了 Brittany Chiang 的直接导航、Josh Comeau 的分类阅读、Bruno Simon 的交互探索和 Explorable Explanations 的动手学习思路。保留了文字入口，没有引入三维渲染依赖。
 
 ## 已知限制与下一步
 
-尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。下一步为项目笔记增加可分享链接。
+尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。下一步检查切歌与关闭播放器时的焦点。
 
 ## 提交记录
 
@@ -45,3 +47,5 @@
 - [ec54111](https://github.com/Breten6/Breten6/commit/ec54111cf03194d9d4fbc7af5319fecdd4ec6765) docs: record playlist checks, performance and recovery steps
 - [7ae3c7d](https://github.com/Breten6/Breten6/commit/7ae3c7d14f918ab14ada157aace676c1a3a1389e) feat: add skip navigation, route titles and predictable keyboard focus
 - [ec66f6e](https://github.com/Breten6/Breten6/commit/ec66f6e23f1df8de6cfad81748c6f3985e6de4a6) test: check Pages fallback links at all five viewport sizes
+- [f7cb228](https://github.com/Breten6/Breten6/commit/f7cb2280d0f75492cf1bc7bdce5604a00c0dcff0) docs: record keyboard and Pages navigation evidence
+- [738bc47](https://github.com/Breten6/Breten6/commit/738bc47aa27e4d67bac33c9231f8d1a32b9d8031) feat: share individual project notes and navigate filters with browser history

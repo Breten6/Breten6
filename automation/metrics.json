@@ -267,6 +267,46 @@
         "seo": 100
       },
       "directLinksPassed": 15
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "738bc47",
+      "route": "projects",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Projects",
+        "performance": 98,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5
     }
   ]
 }

@@ -15,3 +15,5 @@ Life retains the three public sports photos and original captions. The gallery n
 Playlist data is in src/tracks.js. Keep duplicate entries by id, never fetch or publish additional music. Player visibility follows currentSong. Use the range-aware local server for testing. The former About.css and card components are no longer imported.
 
 App handles pathname changes, with a stable main target and page-specific titles. Preserve query-only transitions without resetting scroll or focus. The projects static asset directory may add a trailing slash on direct entry.
+
+Project notes use repeated project parameters with public repo names and an optional group parameter. Share fields produce a clean single-project link for the current origin. No clipboard permissions required.

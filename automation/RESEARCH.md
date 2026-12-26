@@ -11,3 +11,5 @@ Reviewed public README files, recent history and the implementation files pinned
 [Linear search](https://linear.app/docs/search) separates finding items from the rest of the workspace. The playlist filters by artist or track without changing the playback queue. Awwwards gallery access failed during this review, so no award attribution was inferred.
 
 [W3C G1](https://www.w3.org/WAI/WCAG22/Techniques/general/G1) describes a first-focus link to bypass repeated navigation. Verified that the next Tab reaches the first control inside main, including the project filters.
+
+[React Router search parameters](https://reactrouter.com/api/hooks/useSearchParams) provide navigation history for URL state. Sharing one project's URL omits unrelated filters, other open notes and tracking parameters. A selected read-only field avoids overwriting a visitor's clipboard.

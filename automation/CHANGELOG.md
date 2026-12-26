@@ -53,3 +53,11 @@ Added first-Tab skip access, route-specific document titles and focus on main af
 CI build, three Jest tests, 20 route checks and 15 local direct links passed. The latter preserved two query parameters and a fragment through the Pages fallback. No unexpected browser errors. Mobile Lighthouse on Home measured 94/100/100 and Life 95/100/100 in separate runs. The expected initial 404 on direct entry is handled by the existing Pages script. No deployed branch or physical screen reader test.
 
 [Desktop idle](evidence/night/focusbefore-1440-home.png) · [first Tab](evidence/night/skip-1440.png) · [Phone idle](evidence/night/focusbefore-390-home.png) · [first Tab](evidence/night/skip-390.png)
+
+## Dec 26 · Project note links · 738bc47
+
+Visitors can open several notes, share a single project via a preselected URL and use browser history to restore a filtered view. Filtering removes hidden notes from the address. The first test checked the old DOM before React Router finished switching. Waiting for the link to hide retained the original assertion.
+
+Production build, three Jest tests, 20 route checks, 15 direct routes and all five share/history scenarios passed. Reviewed five screenshots, no page overflow or unexpected browser errors. Local mobile Projects 98/100/100, previously 99/100/100. The selected field scrolls internally on narrow phones. Copying is manual. No public deployment was tested.
+
+[Desktop list](evidence/night/linkbefore-1440-projects.png) · [sharing](evidence/night/share-1440.png) · [Phone list](evidence/night/linkbefore-390-projects.png) · [sharing](evidence/night/share-390.png)
