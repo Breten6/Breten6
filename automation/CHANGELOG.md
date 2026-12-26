@@ -145,3 +145,7 @@ Replaced the long draft with a compact footer. The outer loop selects work throu
 [Desktop before](evidence/agent-note/agent-before-1440.png) · [After](evidence/agent-note/agent-after-1440.png) · [Mobile before](evidence/agent-note/agent-before-390.png) · [After](evidence/agent-note/agent-after-390.png)
 
 The build, Jest and five Chrome sizes passed. Tab reached the report after the demo and Enter opened the public report. Local mobile Lighthouse scored 94 performance, 100 accessibility and 100 SEO. Physical device checks remain open.
+
+## Browser tab icon
+
+Restored the original Vault Boy PNG at the owner’s request. The file matches 25a5fbe. The production build and six tests passed. All four routes in local Chrome referenced the same byte-identical icon. Install icons remain unchanged.

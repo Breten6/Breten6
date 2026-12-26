@@ -7,3 +7,5 @@ Keep the developer’s role, work and contact easy to scan on a phone. Use flexi
 Projects use a numbered list, plain-language headlines, visible repository links and native details. Keep previews inside the disclosure to protect initial load time.
 
 At widths of at least 560px and heights up to 500px, use a compact horizontal header and a two-column introduction. Keep the hero photograph’s clock readable.
+
+Keep the original Vault Boy browser tab favicon (icons8-fallout-vault-boy-16.png). The owner explicitly wants it preserved across redesigns. Treat install icons separately.
