@@ -1,51 +1,55 @@
-# Bowen Shen 作品集 · 12 月 26 日晨报
+# Bowen Shen’s portfolio · December 26, 2026
 
-[PR #1](https://github.com/Breten6/Breten6/pull/1) 已提交审核，**未合并、未部署**。本轮从开发分支 [79f75c4](https://github.com/Breten6/Breten6/commit/79f75c4) 开始。最值得先试的是首页的 **Try the e-paper demo**。点击六次 Next second，能看到五次局部刷新后切换到一次全屏刷新。它解释了固件策略，未测量真实硬件耗时。
+[PR #1](https://github.com/Breten6/Breten6/pull/1) is ready for review. It remains **unmerged and undeployed**. Overnight work started from [79f75c4](https://github.com/Breten6/Breten6/commit/79f75c4).
 
-## 主要变化与对比
+Start with **Try the e-paper demo** on the homepage. Press **Next second** six times to see five [partial refreshes](evidence/night/lab-3-390.png) followed by a [full refresh](evidence/night/lab-6-390.png). The simulation illustrates the firmware strategy. It does not measure hardware timing.
 
-| 页面 | 变化 | 桌面端 | 手机端 |
+## Changes and screenshots
+
+| Page | What changed | Desktop | Mobile |
 | --- | --- | --- | --- |
-| 首页 | 直达演示，保留源码入口，统一字标与图标 | [之前](evidence/night/demobefore-1440-home.png) · [之后](evidence/night/review-1440-home.png) | [之前](evidence/night/demobefore-390-home.png) · [之后](evidence/night/review-390-home.png) |
-| 项目 | 领域筛选、可分享笔记、八个公开仓库的源码链接 | [之前](evidence/night/baseline-1440-projects.png) · [之后](evidence/night/review-1440-projects.png) | [之前](evidence/night/baseline-390-projects.png) · [之后](evidence/night/review-390-projects.png) |
-| 生活 | 运动照片逐张加载，左右键切换，保留原始说明 | [之前](evidence/night/baseline-1440-other.png) · [之后](evidence/night/review-1440-other.png) | [之前](evidence/night/baseline-390-other.png) · [之后](evidence/night/review-390-other.png) |
-| 音乐 | 保留 28 条曲目，支持搜索、键盘控制、跨页播放和失败重试 | [之前](evidence/night/baseline-1440-playlist.png) · [之后](evidence/night/review-1440-playlist.png) | [之前](evidence/night/baseline-390-playlist.png) · [之后](evidence/night/review-390-playlist.png) |
+| Home | Direct links to the demo and source code, with a consistent wordmark and icons | [Before](evidence/night/demobefore-1440-home.png) · [After](evidence/night/review-1440-home.png) | [Before](evidence/night/demobefore-390-home.png) · [After](evidence/night/review-390-home.png) |
+| Projects | Category filters, shareable notes and source links for eight public repositories | [Before](evidence/night/baseline-1440-projects.png) · [After](evidence/night/review-1440-projects.png) | [Before](evidence/night/baseline-390-projects.png) · [After](evidence/night/review-390-projects.png) |
+| Life | Fitness photos load one at a time with original captions and arrow-key navigation | [Before](evidence/night/baseline-1440-other.png) · [After](evidence/night/review-1440-other.png) | [Before](evidence/night/baseline-390-other.png) · [After](evidence/night/review-390-other.png) |
+| Playlist | All 28 tracks, search, keyboard controls, continuous playback across pages and retry | [Before](evidence/night/baseline-1440-playlist.png) · [After](evidence/night/review-1440-playlist.png) | [Before](evidence/night/baseline-390-playlist.png) · [After](evidence/night/review-390-playlist.png) |
 
-项目页采用编号列表，展开笔记时才加载大图。电子纸模型可对比[局部刷新](evidence/night/lab-3-390.png)和[全屏刷新](evidence/night/lab-6-390.png)。修正 CPU、MapReduce 的课程描述，移除缺少实测依据的并发数字。另有[横屏布局](evidence/night/size-568.png)、[键盘跳转](evidence/night/skip-390.png)、[失效链接恢复](evidence/night/lost-after-390.png)和实时减少动效支持。
+The numbered project list loads large images only when visitors expand a note. The revised CPU and MapReduce descriptions clarify the coursework and omit an unverified concurrency figure. Other updates include a [landscape layout](evidence/night/size-568.png), a [keyboard skip link](evidence/night/skip-390.png), [recovery from broken links](evidence/night/lost-after-390.png) and immediate support for changes to reduced-motion preferences.
 
-## 验证结果
+## Verification
 
-多伦多时间 08:47 完成最终复核，八张桌面和手机截图与上表的改版后截图逐字节一致。同一份本地生产构建的移动版 Lighthouse 结果如下。分数会随环境波动，不能直接推算线上体验。
+At 08:47 Toronto time, all eight desktop and mobile screenshots matched the After images above byte for byte. These mobile Lighthouse scores come from one local production build. Live results may vary.
 
-| 页面 | 性能 | 无障碍 | SEO |
+| Page | Performance | Accessibility | SEO |
 | --- | ---: | ---: | ---: |
 | Home | 94 | 100 | 100 |
 | Projects | 99 | 100 | 100 |
 | Life | 95 | 100 | 100 |
 | Playlist | 99 | 100 | 100 |
 
-- 生产构建、五项 Jest 测试、四页共 20 组 Chrome 检查通过。尺寸为 1440×900、1280×800、768×1024、390×844、320×640。额外检查九种首页尺寸及播放器横屏。未发现页面横向溢出或意外控制台错误。
-- 核对八个仓库的公开状态、版本与文件路径。新增 69 处资源引用检查，发现并修正第 17 首歌的文件名大小写。验证了本地播放和自然触发的曲终切换，未逐首完整试听。
-- 清理五项未使用的依赖，干净安装从 1,391 个包降至 1,338 个。清理前后生产 JS 和 CSS 字节一致。[复现步骤](../README.md) · [测量记录](metrics.json)
+- The production build, five Jest tests and 20 Chrome checks passed across four pages at 1440×900, 1280×800, 768×1024, 390×844 and 320×640. Additional checks covered nine homepage sizes and landscape playback. No horizontal overflow or unexpected console errors appeared.
+- Checks covered visibility, revisions and file paths for eight public repositories. Testing 69 asset references caught a filename case mismatch on track 17, now fixed. Local playback and automatic advancement passed. Full listening tests for every track remain outstanding.
+- Removing five unused dependencies reduced a clean install from 1,391 packages to 1,338. Production JavaScript and CSS stayed byte-identical. [Reproduction steps](../README.md) · [Measurements](metrics.json)
 
-## 取舍与参考
+## Experiments and references
 
-首版项目列表同时加载多张大图，性能得分 79。改为按需加载后达到 99。两次都是开发版本测试。早期播放器预览不支持分段请求，切换重复曲目会超时，已改用支持分段请求的本地服务器。无硬件音频输出时 Chrome 时钟也曾停滞，测试现使用独立的无声输出。首版图标导出出现断笔，现分尺寸渲染并检查像素。
+Loading several large images at once gave the first Projects prototype a performance score of 79. Loading them on demand raised it to 99 in local testing.
 
-[Brittany Chiang](https://brittanychiang.com/) 的直接导航、[Josh Comeau](https://www.joshwcomeau.com/) 的分类阅读、[Bruno Simon](https://bruno-simon.com/) 与 [Explorable Explanations](https://explorabl.es/) 的互动探索启发了项目页和模拟器。[Linear](https://linear.app/docs/search) 的搜索设计启发了独立于播放队列的筛选。[完整调研](RESEARCH.md) · [各轮变更](CHANGELOG.md)
+The first preview server lacked range requests, causing timeouts when switching between duplicate tracks. The replacement supports byte ranges. Chrome’s playback clock also stalled without audio hardware, so tests now use an isolated silent output. Early icon exports lost strokes. Rendering each size separately and checking pixels resolved that issue.
 
-## 限制和下一步
+[Brittany Chiang](https://brittanychiang.com/) inspired the direct navigation and [Josh Comeau](https://www.joshwcomeau.com/) the project categories. [Bruno Simon](https://bruno-simon.com/) and [Explorable Explanations](https://explorabl.es/) informed the interactive demo. [Linear](https://linear.app/docs/search) inspired search that filters results without changing the playback queue. [Research notes](RESEARCH.md) · [Changelog](CHANGELOG.md)
 
-1. 建议先在 Safari、实体手机及屏幕阅读器中检查焦点顺序、安装图标和音频体验。320×640 下需滚动才能看到演示入口。
-2. 经授权发布后再核对线上 Pages 深链接、缓存和资源路径。当前检查使用本地模拟的 Pages 回退流程。
-3. CRA 存在旧浏览器数据与 Babel 依赖警告，建议单独评估构建工具迁移。
+## Limitations and next steps
 
-## 提交记录
+1. Check focus order, installed icons and audio on physical phones, in Safari and with screen readers. At 320×640, visitors need to scroll to reach the demo.
+2. After an authorized deployment, verify deep links, caching and asset paths on GitHub Pages. Current tests simulate the Pages fallback locally.
+3. Evaluate a separate migration from Create React App to address stale browser data and Babel dependency warnings.
 
-[PR 全部提交（含本报告）](https://github.com/Breten6/Breten6/pull/1/commits)
+## Commit history
+
+[All PR commits, including this report](https://github.com/Breten6/Breten6/pull/1/commits)
 
 <details>
-<summary>展开夜间开发提交链接</summary>
+<summary>Overnight commits</summary>
 
 - [1f5ed12](https://github.com/Breten6/Breten6/commit/1f5ed123e02397eaa319b11dd8db445d2234a29e) feat: explore eight verified engineering projects by domain and source
 - [5e91968](https://github.com/Breten6/Breten6/commit/5e91968475fee5ee28718b6cce3fcb33a52a12ca) docs: record project sources, performance experiment and overnight checkpoint
