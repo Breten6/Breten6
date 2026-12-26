@@ -6,6 +6,7 @@ module.exports = async function projects(page, width) {
   for (const [name, count] of [['Embedded',3],['Systems',3],['Applications',2],['All',8]]) {
     const button = filters.getByRole('button',{name,exact:true});
     await button.press('Enter');
+    await filters.getByRole("button", {name, exact:true, pressed:true}).waitFor({timeout:3000});
     await page.locator('.catalog [role=status]').getByText(count + ' projects').waitFor();
     assert.equal(await cards.count(),count);
     assert.equal(await button.getAttribute('aria-pressed'),'true');
