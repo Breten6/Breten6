@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "fs";
+import { readdirSync, readFileSync, statSync } from "fs";
 import { join } from "path";
 import { playlist } from "./tracks";
 import { milestones } from "./other";
@@ -39,4 +39,12 @@ test("gallery, project previews and install icons use exact published paths", ()
   for (const item of milestones) checkUrl(item.image);
   for (const project of work) checkAsset("projects/" + project.image);
   for (const icon of manifest.icons) checkAsset(icon.src);
+});
+
+test("the browser tab keeps the original Vault Boy favicon", () => {
+  const name = "icons8-fallout-vault-boy-16.png";
+  checkAsset(name);
+  const html = readFileSync(join(process.cwd(), "public", "index.html"), "utf8");
+  const document = new DOMParser().parseFromString(html, "text/html");
+  expect(document.querySelector('link[rel="icon"]').getAttribute("href")).toBe("%PUBLIC_URL%/" + name);
 });

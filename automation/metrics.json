@@ -818,6 +818,19 @@
           }
         }
       }
+    },
+    {
+      "base": "6902318",
+      "change": "Home agent note",
+      "productionBuild": "passed",
+      "routeViewportChecksPassed": 20,
+      "lighthouse": {
+        "time": "2026-12-26T17:14:28.929Z",
+        "scope": "home, mobile, local",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      }
     }
   ]
 }

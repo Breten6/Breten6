@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import "./Home.css";
 
-export default function Home() {
+function Introduction() {
   return (
     <section className="intro">
       <div>
@@ -28,5 +28,20 @@ export default function Home() {
         </Link>
       </div>
     </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Introduction />
+      <footer className="site-note">
+        <a href="https://github.com/Breten6/Breten6/blob/main/automation/REPORT.md">
+          Built with OpenAI Codex
+        </a>
+        <span><b>Outer loop</b> Audit → Prioritize</span>
+        <span><b>Inner loop</b> Code → Test → Refine</span>
+      </footer>
+    </>
   );
 }
