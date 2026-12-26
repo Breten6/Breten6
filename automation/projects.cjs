@@ -23,6 +23,27 @@ module.exports = async function projects(page, width) {
     assert((await source.getAttribute('href')).startsWith(url + '/blob/'));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if (url.endsWith('/DesktopScreen')) {
+      const lab = page.locator('.lab');
+      const next = lab.getByRole('button',{name:'Next second'});
+      const reset = lab.getByRole('button',{name:'Reset'});
+      await page.keyboard.press('Tab');
+      assert(await next.evaluate(el => el === document.activeElement));
+      for (let step = 1; step <= 12; step++) {
+        if (step === 1) await page.keyboard.press('Enter');
+        else await next.click();
+        const label = step % 6 ? 'Partial refresh ' + step % 6 + ' of 5' : 'Full refresh';
+        assert.equal(await lab.locator('output').innerText(), '24:' + (60-step) + ' · ' + label);
+        assert.equal(await lab.locator('.boundary.full').count(), Number(step % 6 === 0));
+        if (step === 3 || step === 6) {
+          await lab.evaluate(el => el.scrollIntoView({block:'center'}));
+          await page.screenshot({path:'evidence/lab-' + step + '-' + width + '.png'});
+        }
+      }
+      assert(await next.isDisabled());
+      await reset.press('Enter');
+      assert.equal(await lab.locator('output').innerText(), '25:00 · Full refresh');
+      assert(await next.isEnabled());
+      await card.locator('summary').focus();
       await page.evaluate(() => window.scrollTo(0,0));
       await page.screenshot({path:'evidence/notes-' + width + '.png'});
     }

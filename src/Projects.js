@@ -1,3 +1,4 @@
+import RefreshLab from "./RefreshLab";
 import { useState } from "react";
 import { work } from "./work";
 import "./About.css";
@@ -16,6 +17,7 @@ function Project({ project, number }) {
         <details>
           <summary>Engineering notes</summary>
           <p>{note}</p>
+          {repo === "DesktopScreen" && <RefreshLab />}
           <img src={process.env.PUBLIC_URL + "/projects/" + image} alt="" loading="lazy" />
           <a href={url + "/blob/" + revision + "/" + file}>Source · {file}</a>
         </details>
