@@ -11,6 +11,20 @@ function Player({ song }) {
   const [duration, setDuration] = useState(0);
   const [failed, setFailed] = useState(false);
 
+  function dismiss() {
+    const target = document.querySelector('.track[aria-current="true"]')
+      || document.querySelector('.lookup input')
+      || document.getElementById("content");
+    close();
+    target?.focus();
+  }
+
+  useEffect(() => {
+    setTime(0);
+    setDuration(0);
+    setFailed(false);
+  }, [song.id]);
+
   useEffect(() => {
     const audio = audioRef.current;
     let active = true;
@@ -26,7 +40,7 @@ function Player({ song }) {
       audio.pause();
     }
     return () => { active = false; audio.pause(); };
-  }, [audioRef, playing, setPlaying]);
+  }, [audioRef, playing, setPlaying, song.id]);
 
   return (
     <section className="player" aria-label="Music player">
@@ -53,8 +67,8 @@ function Player({ song }) {
         <button aria-label="Next track" onClick={() => skip(1)}>⏭</button>
         <button aria-label={"Playback mode: " + mode} onClick={cycleMode}>{mode}</button>
       </div>
-      <button className="dismiss" aria-label="Close player" onClick={close}>×</button>
-      <audio ref={audioRef} src={song.audio} loop={mode === "Repeat one"}
+      <button className="dismiss" aria-label="Close player" onClick={dismiss}>×</button>
+      <audio key={song.id} ref={audioRef} src={song.audio} loop={mode === "Repeat one"}
         onLoadedMetadata={e => setDuration(e.target.duration)}
         onTimeUpdate={e => setTime(e.target.currentTime)}
         onEnded={() => skip(1)} />
@@ -64,5 +78,5 @@ function Player({ song }) {
 
 export default function MusicPlayer() {
   const { currentSong } = useContext(MusicPlayerContext);
-  return currentSong && <Player key={currentSong.id} song={currentSong} />;
+  return currentSong && <Player song={currentSong} />;
 }
