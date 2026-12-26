@@ -26,8 +26,16 @@ async function check(browser, width, height) {
       assert.equal(await current.count(), 1);
       assert.equal(await current.innerText(), { '': 'Home', projects: 'Projects', other: 'Life', playlist: 'Playlist' }[route]);
       assert.equal(await page.locator('.site-title').innerText().then(t => t.replace(/\s/g, '')), 'BOWENSHEN');
-      assert(await page.locator('.project-card, .playlist-card').evaluateAll(cards =>
-        cards.every(card => card.scrollHeight <= card.clientHeight && card.scrollWidth <= card.clientWidth)));
+      const selectors = {
+        '': ['.intro', 1], projects: ['.work', 8],
+        other: ['.life figure', 1], playlist: ['.track', 28]
+      };
+      const [selector, expected] = selectors[route];
+      const items = page.locator(selector);
+      assert.equal(await items.count(), expected, selector + ' coverage');
+      const clipped = await items.evaluateAll(nodes => nodes.flatMap((node, i) =>
+        node.scrollHeight > node.clientHeight || node.scrollWidth > node.clientWidth ? [i] : []));
+      assert.deepEqual(clipped, [], selector + ' overflow at ' + width);
     }
     const overflow = await page.evaluate(() => Math.max(...['html','.app','main'].map(s => {
       const el = document.querySelector(s);
