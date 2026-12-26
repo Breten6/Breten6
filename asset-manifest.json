@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.css": "/Breten6/static/css/main.e75666ac.css",
-    "main.js": "/Breten6/static/js/main.8faa1349.js",
+    "main.css": "/Breten6/static/css/main.d24a6903.css",
+    "main.js": "/Breten6/static/js/main.38fcb70a.js",
     "index.html": "/Breten6/index.html",
-    "main.e75666ac.css.map": "/Breten6/static/css/main.e75666ac.css.map",
-    "main.8faa1349.js.map": "/Breten6/static/js/main.8faa1349.js.map"
+    "main.d24a6903.css.map": "/Breten6/static/css/main.d24a6903.css.map",
+    "main.38fcb70a.js.map": "/Breten6/static/js/main.38fcb70a.js.map"
   },
   "entrypoints": [
-    "static/css/main.e75666ac.css",
-    "static/js/main.8faa1349.js"
+    "static/css/main.d24a6903.css",
+    "static/js/main.38fcb70a.js"
   ]
 }
