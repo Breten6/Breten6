@@ -36,7 +36,7 @@ body {
 .site-title { margin: 0; font-size: 1.2rem; letter-spacing: .06em; }
 .navbar { display: flex; gap: 28px; }
 .navbar a { padding: 12px 0; color: #cad6e4; text-decoration: none; }
-.navbar a:hover, .navbar a.active {
+.navbar a:hover, .navbar a[aria-current="page"] {
   color: #87e7cf;
   text-decoration: underline;
   text-underline-offset: 7px;
@@ -89,3 +89,16 @@ main:focus-visible { outline-offset: -3px; }
   background: #87e7cf;
 }
 .site-title a:hover { color: #87e7cf; }
+
+.missing {
+  width: min(86%, 1160px);
+  margin: 0 auto;
+  padding: clamp(48px, 16vh, 180px) 0;
+}
+.missing h2 {
+  margin: 16px 0;
+  font-size: clamp(2.3rem, 7vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+.missing h2 span { color: #87e7cf; }
