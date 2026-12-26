@@ -21,3 +21,5 @@ Project notes use repeated project parameters with public repo names and an opti
 The player deliberately keys the audio element alone. Changing the parent key discards keyboard focus. Only the selected entry in the visible results has aria-current.
 
 Chrome can emit playing while the media clock stays at zero on a sleeping or unavailable audio device. Headless checks disable hardware audio output while asserting real clock progression. They verify media behavior, not speaker quality.
+
+Source mark is public/bowen.svg. The app links to the new assets only. No imports found for axios, react-player, react-tsparticles, tsparticles, cra-template, legacy card components or About.css. Verify clean installation before removing unused packages.

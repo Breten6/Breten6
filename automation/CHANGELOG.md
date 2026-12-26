@@ -77,3 +77,11 @@ Before the fix, all six sizes retained a media error after pressing Play again. 
 The first two validation runs stalled on repeated entries. Serializing browser playback did not help. A focused probe confirmed the Chrome playback clock remained at zero despite playing events. Disabling hardware audio output for the headless test fixed the clock without changing the system volume. The production build, three Jest tests, 20 route checks, five direct-link suites and six recovery scenarios passed, with no unexpected console errors. Playlist mobile scored 99/100/100. No speaker or physical phone testing.
 
 [Desktop before](evidence/night/recovery-before-1440.png) · [after](evidence/night/recovery-after-1440.png) · [Phone before](evidence/night/recovery-before-390.png) · [after](evidence/night/recovery-after-390.png) · [Landscape before](evidence/night/recovery-before-640.png) · [after](evidence/night/recovery-after-640.png)
+
+## Dec 26 · Browser identity · be7424c
+
+Replaced the linked starter icons with an original B and mint period, matching the header and headline. The wordmark now links home with a stable accessible label and fixed-width letters during hover. An early 192px export had a broken middle stroke. Rendering each size in a new viewport and checking pixels resolved it. Inspected all three exports.
+
+CI, three Jest tests, 20 route checks, six player recovery checks and five direct link suites passed. Mobile Home 94/100/100. Chrome decoded all four icons and activated the wordmark by keyboard at each width. Physical home-screen installation remains untested.
+
+[Desktop before](evidence/night/brandbefore-1440-home.png) · [after](evidence/night/brandafter-1440-home.png) · [Phone before](evidence/night/brandbefore-390-home.png) · [after](evidence/night/brandafter-390-home.png)

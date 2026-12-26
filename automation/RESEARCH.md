@@ -17,3 +17,5 @@ Reviewed public README files, recent history and the implementation files pinned
 [React state preservation](https://react.dev/learn/preserving-and-resetting-state) explains how keys control component identity. Keep the player controls mounted and give the media element alone a per-entry key so the active button survives a track change.
 
 [MDN media loading](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/load) documents resetting a media element before selecting its source again. Use it only after a media error, preserving playback position for ordinary pause and resume.
+
+[Manifest icons on MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/icons) informed the PNG sizes and relative manifest paths. Preserve the Pages subdirectory.
