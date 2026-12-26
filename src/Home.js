@@ -35,27 +35,12 @@ export default function Home() {
   return (
     <>
       <Introduction />
-      <footer className="site-note" aria-labelledby="site-note-title">
-        <div>
-          <p className="discipline">Behind the build</p>
-          <h2 id="site-note-title">How I iterate with Codex</h2>
-        </div>
-        <div>
-          <p>
-            I use this portfolio to experiment with AI-assisted development.
-            I set the goals and keep a backlog in GitHub. On each scheduled run,
-            OpenAI’s Codex agent reads the previous results, picks one improvement
-            and tests the change in Chrome.
-          </p>
-          <p>
-            For example, loading project photos only when you open a note
-            raised the Projects page’s local Lighthouse performance score from 79 to 99.
-            Codex records the results for the next run. I decide what goes live.
-          </p>
-          <a href="https://github.com/Breten6/Breten6/blob/main/automation/REPORT.md">
-            Read the experiment report <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+      <footer className="site-note">
+        <a href="https://github.com/Breten6/Breten6/blob/main/automation/REPORT.md">
+          Built with OpenAI Codex
+        </a>
+        <span><b>Outer loop</b> Audit → Prioritize</span>
+        <span><b>Inner loop</b> Code → Test → Refine</span>
       </footer>
     </>
   );

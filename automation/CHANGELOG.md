@@ -138,9 +138,9 @@ Five Jest tests, production compilation, all standard Chrome scenarios and the a
 
 Repeated the production audit on an isolated archive of 8b79497 before handoff. All five tests and 20 Chrome route and viewport checks passed. All eight desktop and mobile review screenshots matched byte for byte. Local mobile performance stayed at 94 / 99 / 95 / 99 for Home, Projects, Life and Playlist. Accessibility and SEO stayed at 100. Pages still serves main.8faa1349.js. No deployment.
 
-## Home · How I iterate with Codex
+## Home · Codex development loops
 
-Added a first-person footer explaining the scheduled review cycle and owner approval. The Projects image-loading experiment links to the original measurements. PR #1 was merged and deployed before this change.
+Replaced the long draft with a compact footer. The outer loop selects work through an audit and prioritization. The inner loop implements, tests and refines each change. The Codex credit links to the experiment report. PR #1 was merged and deployed before this change.
 
 [Desktop before](evidence/agent-note/agent-before-1440.png) · [After](evidence/agent-note/agent-after-1440.png) · [Mobile before](evidence/agent-note/agent-before-390.png) · [After](evidence/agent-note/agent-after-390.png)
 

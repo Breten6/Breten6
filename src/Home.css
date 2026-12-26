@@ -5,7 +5,7 @@
   gap: 6vw;
   width: min(86%, 1160px);
   margin: auto;
-  min-height: calc(100svh - 90px);
+  min-height: calc(100svh - 142px);
   padding: 48px 0;
   box-sizing: border-box;
 }
@@ -79,7 +79,7 @@
     width: min(92%, 1160px);
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 4vw;
-    min-height: calc(100svh - 56px);
+    min-height: calc(100svh - 108px);
     padding: 16px 0;
   }
   .intro .discipline, .spotlight > span { font-size: .72rem; margin: 0; }
@@ -95,34 +95,27 @@
 }
 
 .site-note {
-  width: min(86%, 1160px);
-  margin: auto;
-  border-top: 1px solid #324055;
-  padding: clamp(32px, 5vw, 72px) 0 88px;
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: 6vw;
-  color: #c7d2df;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding: 10px 12px;
+  color: #adbdcf;
+  font-size: .8125rem;
+  line-height: 20px;
 }
-.site-note h2 {
-  margin: 0;
-  color: white;
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
-  line-height: 1.12;
-  letter-spacing: -.04em;
-  max-width: 13ch;
-}
-.site-note p { margin: 0 0 1em; max-width: 62ch; }
 .site-note a {
-  display: inline-block;
-  padding: 8px 0;
+  padding: 6px 0;
   color: #87e7cf;
-  text-underline-offset: 5px;
+  text-decoration: none;
 }
-.site-note a:hover { color: white; }
-@media (max-width: 768px) {
-  .site-note { grid-template-columns: 100%; gap: 24px; }
-  .site-note h2 { max-width: none; }
+.site-note a:hover, .site-note a:focus-visible { text-decoration: underline; }
+.site-note b {
+  margin-right: 6px;
+  color: #d7e1eb;
+  font: 500 .75rem ui-monospace, monospace;
+}
+@media (max-width: 700px) {
+  .site-note { flex-direction: column; padding-bottom: 20px; }
 }
