@@ -91,3 +91,16 @@ main:focus-visible { outline-offset: -3px; }
   letter-spacing: -.055em;
 }
 .missing h2 span { color: #87e7cf; }
+
+@media (min-width: 560px) and (max-height: 500px) {
+  .header {
+    flex-direction: row;
+    width: 92%;
+    padding: 4px 0;
+  }
+  .site-title { font-size: 1rem; }
+  .navbar { width: auto; gap: 18px; }
+  .skip { top: 6px; left: 4%; padding: 10px 14px; transform: translateY(-160%); }
+  .skip:focus { transform: none; }
+  .skip:focus + .header .site-title { opacity: 0; }
+}
