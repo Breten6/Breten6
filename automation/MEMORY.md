@@ -27,3 +27,5 @@ Source mark is public/bowen.svg. The app links to the new assets only. No import
 Removed unused packages and retired components in f1467c1. Avoid reusing a stale validation directory after this change. Start from the current lockfile and source tree. CRA and gh-pages remain for compatibility.
 
 App derives active links and title from the same normalized path. MissingPage adds noindex only while mounted. Keep the public 404 redirect intact and test both nested stale paths and the asset-backed projects directory.
+
+Home links to /projects?project=DesktopScreen#refresh-lab and separately to the public repository. The fragment targets a focusable section nested inside an open disclosure. Keep both destinations accessible.

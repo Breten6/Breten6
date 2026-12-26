@@ -21,3 +21,5 @@ Reviewed public README files, recent history and the implementation files pinned
 [Manifest icons on MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/icons) informed the PNG sizes and relative manifest paths. Preserve the Pages subdirectory.
 
 [Google Search Central’s JavaScript guidance](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) informed the missing-page noindex marker. The Pages fallback redirects to a client-rendered app, so the marker belongs only on the missing view and must be removed on successful navigation.
+
+[React Router navigation types](https://reactrouter.com/api/hooks/useNavigationType) distinguish browser history traversal from Home link clicks. Use that distinction to restore focus to the simulator shortcut on Back.

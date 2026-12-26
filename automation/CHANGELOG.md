@@ -101,3 +101,11 @@ An unknown nested URL rendered only the header and incorrectly marked Projects a
 CI, three Jest tests, 20 route checks, all five direct-link suites and five missing-page recovery scenarios passed. Checked query and fragment restoration, keyboard entry, browser Back, removal of noindex and zero overflow. Mobile Home scored 94/100/100. Hosting still returns the expected first 404 before the client redirect. Production remains unchanged.
 
 [Desktop before](evidence/night/lost-before-1440.png) · [after](evidence/night/lost-after-1440.png) · [Phone before](evidence/night/lost-before-390.png) · [after](evidence/night/lost-after-390.png)
+
+## Dec 26 · Home to interactive firmware · be92d6a
+
+The featured device previously linked only to GitHub. Added a direct route to the open simulator and retained the photo and repository link. Focus lands on the lab, then Tab reaches Next second. Back restores focus to the original shortcut. The initial 4:3 photo pushed the demo below the first viewport at 390 and 768px. A mobile 16:9 crop keeps the device display readable and makes the shortcut visible at all four larger test sizes. At 320×640 it requires scrolling.
+
+CI, three Jest tests, five keyboard round trips and all route, player and direct-entry checks passed with no page overflow or unexpected console errors. Mobile Home scored 94/100/100.
+
+[Desktop before](evidence/night/demobefore-1440-home.png) · [after](evidence/night/demoafter-1440-home.png) · [Phone before](evidence/night/demobefore-390-home.png) · [after](evidence/night/demoafter-390-home.png)

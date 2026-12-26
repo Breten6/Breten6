@@ -1,8 +1,10 @@
 # 作品集夜间开发记录
 
-截至多伦多时间 12 月 26 日 04:46，已把十一项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
+截至多伦多时间 12 月 26 日 05:26，已把十二项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
 
 ## 可以直接体验的改动
+
+- **首页直达演示** 点击 Try the e-paper demo 即可操作电子纸模型。按浏览器后退，焦点回到原入口。保留 GitHub 源码链接。见[之前](evidence/night/demobefore-390-home.png)与[之后](evidence/night/demoafter-390-home.png)。
 
 - **失效链接** 原本空白的页面提供了返回主页或项目列表的入口，已验证浏览器后退以及跳转后的索引设置。见[之前](evidence/night/lost-before-390.png)与[之后](evidence/night/lost-after-390.png)。
 
@@ -40,7 +42,7 @@
 
 ## 已知限制与下一步
 
-尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。六种尺寸均通过模拟加载失败及重试检查。测试环境曾出现播放时钟停滞，串行运行无效，改用无硬件音频输出的 Chrome 后恢复。未测试扬声器音质。首版精确匹配遗漏了末尾带斜杠的地址，统一路径后通过检查。下一步将电子纸演示入口放到首页。
+尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。六种尺寸均通过模拟加载失败及重试检查。测试环境曾出现播放时钟停滞，串行运行无效，改用无硬件音频输出的 Chrome 后恢复。未测试扬声器音质。首版精确匹配遗漏了末尾带斜杠的地址，统一路径后通过检查。在 320×640 屏幕上需要滚动至演示入口。下一步检查其他屏宽和动效。
 
 ## 提交记录
 
@@ -71,3 +73,5 @@
 - [9f8328d](https://github.com/Breten6/Breten6/commit/9f8328d406900ae4bf8ba390088aee0c257d906c) test: require current page elements in clipping checks
 - [a78a602](https://github.com/Breten6/Breten6/commit/a78a6024aa318e13c89f4182d62a9d58150582c0) docs: record clean-install results and visual comparison
 - [b3476d8](https://github.com/Breten6/Breten6/commit/b3476d8f58772df417c536f3d64a6a1e2c67308b) fix: recover stale portfolio links and normalize active navigation
+- [8553ad7](https://github.com/Breten6/Breten6/commit/8553ad7fd6f71e8aad99a0be228c179e433c9986) docs: save missing-page verification and recovery evidence
+- [be92d6a](https://github.com/Breten6/Breten6/commit/be92d6a0e34b73f8b178dce40a7cc479b8a01369) feat: open the interactive e-paper demo directly from Home
