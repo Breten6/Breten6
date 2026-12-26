@@ -109,3 +109,15 @@ The featured device previously linked only to GitHub. Added a direct route to th
 CI, three Jest tests, five keyboard round trips and all route, player and direct-entry checks passed with no page overflow or unexpected console errors. Mobile Home scored 94/100/100.
 
 [Desktop before](evidence/night/demobefore-1440-home.png) · [after](evidence/night/demoafter-1440-home.png) · [Phone before](evidence/night/demobefore-390-home.png) · [after](evidence/night/demoafter-390-home.png)
+
+## Dec 26 · Live motion preference · 4a52afd
+
+The baseline still showed scrambled letters 100ms after switching on reduced motion. Replaced eight intervals and delayed stops with one timer and a preference listener. The five Chrome sizes all kept the link's position and dimensions unchanged on hover, restored the real name within the 400ms test window and ignored subsequent hover in reduced mode. CI, three Jest tests and the full harness passed. Home measured 94/100/100. Still frames show the settled state only. The additional landscape audit found the contact link below the fold on short phones.
+
+[Desktop before](evidence/night/motion-before-1440.png) · [after](evidence/night/motion-after-1440.png) · [Phone before](evidence/night/motion-before-390.png) · [after](evidence/night/motion-after-390.png)
+
+## Dec 26 · Short landscape screens · ca5734d
+
+On 568×320 the initial email ended at y419 and the demo at y831. A two-column introduction, compact header and shorter crop now show work, contact and the experiment together. The first attempt lost a CSS cascade conflict with the mobile header. Moved the header rule into the shared stylesheet. Checked all nine additional screenshots, entry actions and overflow. CI, three Jest tests, five full browser scenarios and mobile Home 94/100/100 passed.
+
+[568 before](evidence/night/motion-before-568.png) · [after](evidence/night/size-568.png) · [844 before](evidence/night/motion-before-844.png) · [after](evidence/night/size-844.png)

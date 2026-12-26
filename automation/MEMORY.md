@@ -29,3 +29,5 @@ Removed unused packages and retired components in f1467c1. Avoid reusing a stale
 App derives active links and title from the same normalized path. MissingPage adds noindex only while mounted. Keep the public 404 redirect intact and test both nested stale paths and the asset-backed projects directory.
 
 Home links to /projects?project=DesktopScreen#refresh-lab and separately to the public repository. The fragment targets a focusable section nested inside an open disclosure. Keep both destinations accessible.
+
+Wordmark owns its timer and media query listener. Keep the accessible name stable and cancel in-progress animation on a preference change.

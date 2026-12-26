@@ -47,3 +47,7 @@ After dependency changes, verify from a fresh lockfile installation and compare 
 The deep-link suite also opens a stale nested project path. Require a nonempty recovery view, preserved URL, no highlighted route, a temporary noindex marker, keyboard navigation to Projects, Back restoration and a working link Home. Keep the trailing-slash assertion for the real projects asset directory.
 
 Check the home shortcut by keyboard, advance one tick, then use Back and assert focus restoration. At the four larger standard sizes both the demo and email fit above the fold. At 320×640 keep work and email visible and allow scrolling to the demo.
+
+Motion checks temporarily allow animation, trigger hover, measure the name link during the scramble, switch to reduced motion and verify the fixed label and geometry. Restore reduced motion before subsequent route checks.
+
+The 1440px scenario temporarily resizes to nine extra viewports before returning to standard route checks. Require work and email within the viewport, no overflow, and navigation separate from the wordmark on short screens.
