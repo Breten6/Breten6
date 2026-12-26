@@ -1,0 +1,35 @@
+# 作品集夜间开发记录
+
+截至多伦多时间 12 月 25 日 23:58，已把三个功能推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
+
+## 可以直接体验的改动
+
+- **Projects** 按嵌入式、系统和应用筛选八个项目。每条工程笔记都能打开对应版本的源码。纠正了 CPU 和 MapReduce 的课程描述，去掉了缺少实测依据的服务器并发数字。
+- **DesktopScreen** 展开第一条工程笔记，点击 Next second。虚线框标出更新区域，每五次局部刷新后出现一次全屏刷新。模型展示固件逻辑，未实测硬件耗时。
+- **Life** 用左右键或按钮切换三张运动照片，保留原始说明。只在切换时加载下一张照片。
+
+| 页面 | 桌面端 | 手机端 |
+| --- | --- | --- |
+| Projects | [之前](evidence/night/baseline-1440-projects.png) · [之后](evidence/night/after-1440-projects.png) | [之前](evidence/night/baseline-390-projects.png) · [之后](evidence/night/after-390-projects.png) |
+| 电子纸 | [局部](evidence/night/lab-3-1440.png) · [全屏](evidence/night/lab-6-1440.png) | [局部](evidence/night/lab-3-390.png) · [全屏](evidence/night/lab-6-390.png) |
+| Life | [之前](evidence/night/baseline-1440-other.png) · [之后](evidence/night/after-1440-other.png) | [之前](evidence/night/baseline-390-other.png) · [之后](evidence/night/after-390-other.png) |
+
+## 验证与取舍
+
+生产构建和两项单元测试通过。Chrome 在五种尺寸上检查了四个页面，未发现横向溢出或控制台错误。移动版 Lighthouse 本地测得 Projects 99/100/100、Life 95/100/100，依次为性能、无障碍和搜索优化。首版项目列表同时加载多张大图，性能只有 79 分。改为展开笔记时加载后达到 99 分。这个比较针对两个开发版本，线上站点未变。
+
+[调研笔记](RESEARCH.md) 记录了 Brittany Chiang 的直接导航、Josh Comeau 的分类阅读、Bruno Simon 的交互探索和 Explorable Explanations 的动手学习思路。保留了文字入口，没有引入三维渲染依赖。
+
+## 已知限制与下一步
+
+尚未做真机测试。音乐播放器的键盘操作、随机队列与窄屏布局需要专项验证。后续优先处理播放器，再检查全站焦点顺序和深链接。
+
+## 提交记录
+
+- [1f5ed12](https://github.com/Breten6/Breten6/commit/1f5ed123e02397eaa319b11dd8db445d2234a29e) feat: explore eight verified engineering projects by domain and source
+- [5e91968](https://github.com/Breten6/Breten6/commit/5e91968475fee5ee28718b6cce3fcb33a52a12ca) docs: record project sources, performance experiment and overnight checkpoint
+- [f063fc3](https://github.com/Breten6/Breten6/commit/f063fc30c2e92a7ca261ac1d3b6067ae85e6ae88) feat: let visitors step through DesktopScreen e-paper refresh cycles
+- [7aad5b0](https://github.com/Breten6/Breten6/commit/7aad5b02de15eb0bb05fd977c3b5054b6ab4eba9) docs: capture refresh cycle checks and visual comparisons
+- [d320db6](https://github.com/Breten6/Breten6/commit/d320db6d113b8442cf3641571d4f3dedc6f857af) feat: present sports milestones in a keyboard-controlled Life gallery
+- [189a90a](https://github.com/Breten6/Breten6/commit/189a90a1bb9fb5464544ac6db87941cd3067b78a) docs: save Life gallery review and remaining accessibility work
+- [820bbec](https://github.com/Breten6/Breten6/commit/820bbec423b7b2537d3736a6594e2c67c3992e27) test: automate production checks and enforce mobile Lighthouse thresholds

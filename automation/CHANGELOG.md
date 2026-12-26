@@ -33,3 +33,7 @@ Added manual countdown steps to the first project's notes so readers can try the
 Replaced cropped thumbnails with one photo at a time and a readable profile. The first photo is 132 KB on disk and the 1.3 MB intramural image loads on selection. Tested both wrap directions, arrow keys, Enter, image decoding, and the playlist link at all five sizes. CI, two Jest tests and 20 route checks passed without overflow or console errors. Local mobile Life scored 95/100/100. No failed experiments. Original framing retained, including the partial face in the first photo. The next priority is the player.
 
 [Desktop before](evidence/night/baseline-1440-other.png) · [after](evidence/night/after-1440-other.png) · [Phone before](evidence/night/baseline-390-other.png) · [after](evidence/night/after-390-other.png)
+
+## Dec 25 · Reusable evaluation · 820bbec
+
+Combined build, Jest, five-width Chrome checks and a chosen Lighthouse route into one command. Isolated install passed home 94/100/100 with 20 route checks and two tests. Local workspace dependency reads were slow, so use a fresh lockfile install for repeatability. Next work remains player accessibility.
