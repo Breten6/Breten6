@@ -1,0 +1,823 @@
+{
+  "iterations": [
+    {
+      "date": "2026-12-25",
+      "base": "25a5fbe",
+      "bundle": "main.a94781e8.js",
+      "productionBuild": "passed",
+      "jestPassed": 1,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "routes": [
+        "/",
+        "/projects",
+        "/other",
+        "/playlist"
+      ],
+      "routeViewportChecksPassed": 12,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "Local production Home, mobile, one final run",
+        "version": "12.8.2",
+        "performance": 95,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "evidence": "evidence/2026-12-25/"
+    },
+    {
+      "date": "2026-12-25",
+      "commit": "1f5ed12",
+      "route": "projects",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 1,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Projects",
+        "prototypePerformance": 79,
+        "performance": 99,
+        "accessibility": 100,
+        "seo": 100
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "commit": "f063fc3",
+      "route": "projects",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 2,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Projects",
+        "performance": 99,
+        "accessibility": 100,
+        "seo": 100
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "commit": "d320db6",
+      "route": "other",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 2,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Life",
+        "performance": 95,
+        "accessibility": 100,
+        "seo": 100
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "commit": "820bbec",
+      "route": "home",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 2,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Home",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "df54e2b",
+      "route": "playlist",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Playlist",
+        "performance": 99,
+        "accessibility": 100,
+        "seo": 100
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "7ae3c7d",
+      "route": "home",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Home",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "738bc47",
+      "route": "projects",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Projects",
+        "performance": 98,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "46a2d42",
+      "route": "playlist",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Playlist",
+        "performance": 99,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5,
+      "playbackFocusChecksPassed": 5
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "bb91225",
+      "route": "playlist",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Playlist",
+        "performance": 99,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5,
+      "playbackFocusChecksPassed": 5,
+      "mediaRecoverySizesPassed": 6,
+      "extraViewport": [
+        640,
+        320
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "be7424c",
+      "route": "home",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Home",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5,
+      "playbackFocusChecksPassed": 5,
+      "mediaRecoverySizesPassed": 6,
+      "extraViewport": [
+        640,
+        320
+      ],
+      "iconsDecoded": 4
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "9f8328d",
+      "route": "home",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Home",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5,
+      "playbackFocusChecksPassed": 5,
+      "mediaRecoverySizesPassed": 6,
+      "extraViewport": [
+        640,
+        320
+      ],
+      "iconsDecoded": 4,
+      "cleanInstallPackages": 1338,
+      "previousPackages": 1391,
+      "unchangedProductionJsCss": true,
+      "clippingElementsChecked": 190
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "b3476d8",
+      "route": "home",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Home",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5,
+      "playbackFocusChecksPassed": 5,
+      "mediaRecoverySizesPassed": 6,
+      "extraViewport": [
+        640,
+        320
+      ],
+      "iconsDecoded": 4,
+      "cleanInstallPackages": 1338,
+      "clippingElementsChecked": 190,
+      "missingPageChecksPassed": 5
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "be92d6a",
+      "route": "home",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Home",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5,
+      "playbackFocusChecksPassed": 5,
+      "mediaRecoverySizesPassed": 6,
+      "extraViewport": [
+        640,
+        320
+      ],
+      "iconsDecoded": 4,
+      "cleanInstallPackages": 1338,
+      "clippingElementsChecked": 190,
+      "missingPageChecksPassed": 5,
+      "demoKeyboardRoundTrips": 5
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "4a52afd",
+      "route": "home",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Home",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5,
+      "playbackFocusChecksPassed": 5,
+      "mediaRecoverySizesPassed": 6,
+      "extraViewport": [
+        640,
+        320
+      ],
+      "iconsDecoded": 4,
+      "cleanInstallPackages": 1338,
+      "clippingElementsChecked": 190,
+      "missingPageChecksPassed": 5,
+      "demoKeyboardRoundTrips": 5,
+      "motionChecksPassed": 5
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "ca5734d",
+      "route": "home",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Home",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5,
+      "playbackFocusChecksPassed": 5,
+      "mediaRecoverySizesPassed": 6,
+      "extraViewport": [
+        640,
+        320
+      ],
+      "iconsDecoded": 4,
+      "cleanInstallPackages": 1338,
+      "clippingElementsChecked": 190,
+      "missingPageChecksPassed": 5,
+      "demoKeyboardRoundTrips": 5,
+      "motionChecksPassed": 5,
+      "additionalHomeScreensPassed": 9
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "ffcacb9",
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "identicalScreenshots": 20,
+      "additionalHomeScreensPassed": 9,
+      "consoleErrors": 0,
+      "maxOverflowPx": 0,
+      "lighthouse": {
+        "scope": "one local mobile audit per route on the same build",
+        "reports": {
+          "home": {
+            "time": "2026-12-26T11:44:15.801Z",
+            "performance": 94,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "projects": {
+            "time": "2026-12-26T11:44:26.613Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "other": {
+            "time": "2026-12-26T11:44:37.255Z",
+            "performance": 95,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "playlist": {
+            "time": "2026-12-26T11:44:48.145Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "3693529",
+      "productionBuild": "passed",
+      "jestPassed": 5,
+      "assetReferencesChecked": 69,
+      "publicSourceFilesChecked": 8,
+      "routeViewportChecksPassed": 20,
+      "additionalHomeScreensPassed": 9,
+      "consoleErrors": 0,
+      "maxOverflowPx": 0,
+      "lighthouse": {
+        "scope": "same build, mobile, local",
+        "reports": {
+          "home": {
+            "time": "2026-12-26T12:20:19.464Z",
+            "performance": 94,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "projects": {
+            "time": "2026-12-26T12:20:30.197Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "other": {
+            "time": "2026-12-26T12:20:40.868Z",
+            "performance": 95,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "playlist": {
+            "time": "2026-12-26T12:20:51.539Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "8b79497",
+      "productionBuild": "passed",
+      "jestPassed": 5,
+      "routeViewportChecksPassed": 20,
+      "matchingScreenshots": 8,
+      "consoleErrors": 0,
+      "maxOverflowPx": 0,
+      "lighthouse": {
+        "scope": "same build, mobile, local",
+        "reports": {
+          "home": {
+            "time": "2026-12-26T13:46:54.298Z",
+            "performance": 94,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "projects": {
+            "time": "2026-12-26T13:47:05.195Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "other": {
+            "time": "2026-12-26T13:47:15.812Z",
+            "performance": 95,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "playlist": {
+            "time": "2026-12-26T13:47:26.518Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          }
+        }
+      }
+    }
+  ]
+}

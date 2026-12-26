@@ -1,42 +1,32 @@
-import React, { useEffect } from 'react';
-import './Home.css';
+import { Link } from "react-router-dom";
+import "./Home.css";
 
-function Home() {
-  useEffect(() => {
-    const handleMouseMove = (event) => {
-      const { innerWidth, innerHeight } = window;
-      const { clientX, clientY } = event;
-
-      const offsetX = clientX - innerWidth / 2;
-      const offsetY = clientY - innerHeight / 2;
-
-      const sensitivity = 0.03;
-
-      const bgPosX = 50 + (offsetX * sensitivity);
-      const bgPosY = 50 + (offsetY * sensitivity);
-
-      const homeElement = document.querySelector('.home-container');
-      if (homeElement) {
-        homeElement.style.backgroundPosition = `${bgPosX}% ${bgPosY}%`;
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, []);
-
+export default function Home() {
   return (
-    <div className="home-container">
-      <div className="hero-content">
-        <h2 className="home-title">Hello, I am Bowen Shen</h2>
-        <p>A software developer, guitar player, athlete</p>
-        <p><strong>Email:</strong> b8shen@uwaterloo.ca</p>
+    <section className="intro">
+      <div>
+        <p className="discipline">Computer Engineering · Waterloo</p>
+        <h2>Bowen Shen<span>.</span></h2>
+        <p className="summary">
+          I’m a software developer working on embedded systems and web applications.
+          Away from the keyboard, I play guitar and lift weights.
+        </p>
+        <div className="actions">
+          <Link to="/projects">View projects <span aria-hidden="true">→</span></Link>
+          <a href="mailto:b8shen@uwaterloo.ca">b8shen@uwaterloo.ca</a>
+        </div>
       </div>
-    </div>
+      <div className="spotlight">
+        <a className="feature" href="https://github.com/Breten6/DesktopScreen">
+          <img src={process.env.PUBLIC_URL + "/projects/desktopscreen.jpg"}
+            alt="DesktopScreen showing the time and weather on its e-paper display" />
+          <strong>DesktopScreen <span>GitHub ↗</span></strong>
+        </a>
+        <span>ESP32 · E-paper · Firmware</span>
+        <Link className="demo-link" to="/projects?project=DesktopScreen#refresh-lab">
+          Try the e-paper demo <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </section>
   );
 }
-
-export default Home;

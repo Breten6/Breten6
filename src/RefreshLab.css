@@ -1,0 +1,41 @@
+.lab {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  background: #192a3e;
+  border-radius: 10px;
+  padding: clamp(12px, 2vw, 24px);
+  margin: 18px 0;
+}
+.panel {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  grid-template-rows: 30% 40% 30%;
+  background: #ecebdd;
+  color: #141c20;
+  border-radius: 5px;
+  font: bold .8rem ui-monospace, monospace;
+  container-type: inline-size;
+}
+.panel strong { font-size: 25cqw; letter-spacing: -.04em; }
+.boundary { position: absolute; border: 2px dashed #006252; border-radius: 3px; }
+.boundary.full { inset: 3%; }
+.boundary.digits { inset: 31% 9%; }
+.lab h4 { font-size: 1.2rem; color: white; margin: 0 0 8px; }
+.lab output { display: block; margin: 12px 0; color: #87e7cf; font: .875rem/1.5 ui-monospace, monospace; }
+.steps { display: flex; justify-content: space-between; max-width: 290px; margin-bottom: 16px; }
+.steps span { text-align: center; width: 7%; font: 1rem/1.5 ui-monospace, monospace; }
+.steps .current { color: #101b29; background: #87e7cf; border-radius: 3px; }
+.lab button { background: none; border: 0; color: white; font: inherit; cursor: pointer; padding: 12px; min-height: 44px; }
+.lab button:first-of-type { background: #87e7cf; color: #101b29; border-radius: 5px; margin-right: 4px; }
+.lab button:hover { text-decoration: underline; }
+.lab button:disabled { background: #aab7c7; cursor: default; }
+@media (max-width: 720px) {
+  .lab { grid-template-columns: 100%; gap: 16px; }
+  .panel { margin: auto; max-width: 156px; }
+}

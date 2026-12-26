@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Routes, Route, Link } from "react-router-dom";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Routes, Route, Link, useLocation, useNavigationType } from "react-router-dom";
 import Home from "./Home";
 import Projects from "./Projects";
 import Other from "./other";
@@ -7,86 +7,123 @@ import Playlist from "./Playlist";
 import MusicPlayer from "./MusicPlayer";
 import "./App.css";
 
-function App() {
-  const [animating, setAnimating] = useState(false);
-  const targetTitle = "Bowen Shen";
-  const targetTitleNoSpaces = targetTitle.slice(1).replace(/ /g, "");
 
-  const getRandomUppercaseLetter = () => {
-    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    return letters.charAt(Math.floor(Math.random() * letters.length));
-  };
+const pages = { "/": "Home", "/projects": "Projects", "/other": "Life", "/playlist": "Playlist" };
+const targetTitle = "Bowen Shen";
+const wordmark = targetTitle.toUpperCase();
+const motionQuery = "(prefers-reduced-motion: reduce)";
 
-  const animateTitle = () => {
-    if (animating) return; 
-    setAnimating(true);
+function Wordmark() {
+  const [text, setText] = useState(wordmark);
+  const timer = useRef(null);
 
-    const title = document.querySelector(".animated-title");
-    const letters = title.querySelectorAll("span.letter");
-    const totalLetters = letters.length;
-    const durationPerLetter = 100;
-    const interval = 50; 
-
-    letters.forEach((letter, index) => {
-      const intervalId = setInterval(() => {
-        letter.textContent = getRandomUppercaseLetter();
-      }, interval);
-
-      const stopDelay = durationPerLetter * (index + 1);
-
-      setTimeout(() => {
-        clearInterval(intervalId);
-        letter.textContent = targetTitleNoSpaces.charAt(index).toUpperCase();
-        if (index === totalLetters - 1) {
-          setAnimating(false);
-        }
-      }, stopDelay);
-    });
-  };
+  const animate = useCallback(() => {
+    if (timer.current !== null || window.matchMedia(motionQuery).matches) return;
+    const started = performance.now();
+    timer.current = setInterval(() => {
+      const settled = Math.floor((performance.now() - started) / 100);
+      let position = 0;
+      const next = wordmark.replace(/[A-Z]/g, letter =>
+        position++ <= settled ? letter : String.fromCharCode(65 + Math.floor(Math.random() * 26))
+      );
+      setText(next);
+      if (settled >= position - 1) {
+        clearInterval(timer.current);
+        timer.current = null;
+      }
+    }, 50);
+  }, []);
 
   useEffect(() => {
-    animateTitle();
+    const preference = window.matchMedia(motionQuery);
+    function stop() {
+      clearInterval(timer.current);
+      timer.current = null;
+      setText(wordmark);
+    }
+    preference.addEventListener("change", stop);
+    animate();
+    return () => {
+      preference.removeEventListener("change", stop);
+      clearInterval(timer.current);
+      timer.current = null;
+    };
+  }, [animate]);
+
+  return (
+    <h1 className="site-title" aria-label={targetTitle}>
+      <Link to="/" aria-label="Bowen Shen home" onMouseEnter={animate}>{text}</Link>
+    </h1>
+  );
+}
+
+function MissingPage() {
+  useEffect(() => {
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.appendChild(robots);
+    return () => robots.remove();
   }, []);
 
   return (
+    <section className="missing">
+      <p className="discipline">404 / Bowen Shen</p>
+      <h2>Page not found<span>.</span></h2>
+      <p className="summary">This link may be out of date. Explore my engineering projects or return to the homepage.</p>
+      <div className="actions">
+        <Link to="/projects">View projects <span aria-hidden="true">→</span></Link>
+        <Link to="/">Back home</Link>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  const { pathname, hash } = useLocation();
+  const navigation = useNavigationType();
+  const path = pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  const previous = useRef({ pathname, hash: "" });
+  const main = useRef(null);
+  useEffect(() => {
+    const page = pages[path] || "Page not found";
+    document.title = path === "/" ? "Bowen Shen | Software Developer" : page + " | Bowen Shen";
+    const from = previous.current;
+    previous.current = { pathname, hash };
+    const enteringLab = hash === "#refresh-lab" && from.hash !== hash;
+    const returningHome = navigation === "POP" && path === "/" && from.hash === "#refresh-lab";
+    const target = enteringLab
+      ? main.current.querySelector("details[open] #refresh-lab")
+      : returningHome && main.current.querySelector(".demo-link");
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center" });
+    } else if (from.pathname !== pathname) {
+      main.current.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, path, hash, navigation]);
+
+  return (
     <div className="app">
+      <a className="skip" href="#content">Skip to content</a>
       <header className="header">
-        <h1 className="site-title">
-          <span className="fixed-letter">B</span>
-          <span className="animated-title" onMouseEnter={animateTitle}>
-            {targetTitle
-              .slice(1) 
-              .split("")
-              .map((char, index) => {
-                if (char === " ") {
-                  return (
-                    <span key={index} className="space">
-                      &nbsp;
-                    </span>
-                  );
-                } else {
-                  return (
-                    <span key={index} className="letter">
-                      {char.toUpperCase()}
-                    </span>
-                  );
-                }
-              })}
-          </span>
-        </h1>
+        <Wordmark />
         <nav className="navbar">
-          <Link to="/">Home</Link>
-          <Link to="/projects">Projects</Link>
-          <Link to="/other">Life</Link>
-          <Link to="/playlist">Playlist</Link>
+          {Object.entries(pages).map(([url, label]) => (
+            <Link key={url} to={url} aria-current={url === path ? "page" : undefined}>
+              {label}
+            </Link>
+          ))}
         </nav>
       </header>
-      <main>
+      <main id="content" ref={main} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/other" element={<Other />} />
           <Route path="/playlist" element={<Playlist />} />
+          <Route path="*" element={<MissingPage />} />
         </Routes>
       </main>
       <MusicPlayer />

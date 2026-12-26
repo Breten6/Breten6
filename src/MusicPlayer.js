@@ -1,148 +1,90 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { MusicPlayerContext } from "./MusicPlayerContext";
 
-function MusicPlayer() {
-  const {
-    currentSong,
-    isPlaying,
-    setIsPlaying,
-    playNext,
-    playPrevious,
-    playMode,
-    setPlayMode,
-    isPlayerVisible,
-    resetPlayer,
-    audioRef,
-  } = useContext(MusicPlayerContext);
+function clock(value) {
+  return Math.floor(value / 60) + ":" + String(Math.floor(value % 60)).padStart(2,"0");
+}
 
-  // const audioRef = useRef(null);
-  const [progress, setProgress] = useState(0);
+function Player({ song }) {
+  const { playing, setPlaying, mode, cycleMode, audioRef, skip, close } = useContext(MusicPlayerContext);
+  const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  function dismiss() {
+    const target = document.querySelector('.track[aria-current="true"]')
+      || document.querySelector('.lookup input')
+      || document.getElementById("content");
+    close();
+    target?.focus();
+  }
 
   useEffect(() => {
-    if (currentSong && audioRef.current) {
-      if (isPlaying) {
-        audioRef.current.play();
-      } else {
-        audioRef.current.pause();
-      }
-    }
-  }, [currentSong, isPlaying]);
+    setTime(0);
+    setDuration(0);
+    setFailed(false);
+  }, [song.id]);
 
-  const togglePlayPause = () => {
-    setIsPlaying(!isPlaying);
-  };
-
-  const handleTimeUpdate = () => {
-    if (audioRef.current && !isDragging) {
-      const currentTime = audioRef.current.currentTime;
-      const totalDuration = audioRef.current.duration;
-      setProgress(currentTime / totalDuration);
-      setDuration(totalDuration);
-    }
-  };
-
-  const handleSeek = (e) => {
-    const newProgress = parseFloat(e.target.value);
-    setProgress(newProgress);
-  };
-
-  const handleSeekStart = () => {
-    setIsDragging(true);
-    if (isPlaying) {
-      audioRef.current.pause();
-    }
-  };
-
-  const handleSeekEnd = () => {
-    setIsDragging(false);
-    audioRef.current.currentTime = progress * duration;
-    if (isPlaying) {
-      audioRef.current.play();
-    }
-  };
-
-  const formatTime = (time) => {
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60).toString().padStart(2, "0");
-    return `${minutes}:${seconds}`;
-  };
-
-  const togglePlayMode = () => {
-    if (playMode === "normal") {
-      setPlayMode("shuffle");
-    } else if (playMode === "shuffle") {
-      setPlayMode("repeat-one");
+  useEffect(() => {
+    const audio = audioRef.current;
+    let active = true;
+    if (playing) {
+      setFailed(false);
+      // A failed media element retains its error until the source is reloaded.
+      if (audio.error) audio.load();
+      audio.play().catch(() => {
+        if (active) {
+          setPlaying(false);
+          setFailed(true);
+        }
+      });
     } else {
-      setPlayMode("normal");
+      audio.pause();
     }
-  };  
+    return () => { active = false; audio.pause(); };
+  }, [audioRef, playing, setPlaying, song.id]);
 
-  const handleNext = () => {
-    if (playMode === "repeat-one") {
-      if (audioRef.current) {
-        audioRef.current.currentTime = 0;
-        audioRef.current.play();
-      }
-    } else {
-      playNext();
-    }
-  };
-  
-  if (!isPlayerVisible) return null; 
   return (
-    <div className="music-player">
-      <button onClick={resetPlayer} className="close-button">
-        ✖
-      </button>
-      {currentSong ? (
-        <>
-          <div className="song-info">
-            <img src={currentSong.cover} alt="Album Cover" />
-            <div>
-              <h4>{currentSong.title}</h4>
-              <p>{currentSong.artist}</p>
-            </div>
-          </div>
-          <div className="progress-container">
-            <span>{formatTime(progress * duration)}</span>
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.01"
-              value={progress}
-              onChange={handleSeek}
-              onMouseDown={handleSeekStart}
-              onMouseUp={handleSeekEnd}
-            />
-            <span>{formatTime(duration)}</span>
-          </div>
-          <div className="controls">
-            <button onClick={playPrevious} className="control-button">⏮</button>
-            <button onClick={togglePlayPause} className="control-button">
-              {isPlaying ? "⏸" : "▶"}
-            </button>
-            <button onClick={handleNext} className="control-button">⏭</button>
-            <button onClick={togglePlayMode} className="control-button">
-              {playMode === "normal" && "🔁"}
-              {playMode === "repeat-one" && "🔂"}
-              {playMode === "shuffle" && "🔀"}
-            </button>
-          </div>
-          <audio
-            ref={audioRef}
-            src={currentSong.audio}
-            onTimeUpdate={handleTimeUpdate}
-            onEnded={playNext}
-          />
-        </>
-      ) : (
-        <p>No song selected</p>
-      )}
-    </div>
+    <section className="player" aria-label="Music player">
+      <div className="now">
+        <img src={song.cover} alt="" width="44" height="44" />
+        <div aria-live="polite">
+          <strong>{song.title}</strong>
+          <span>{failed ? "Audio unavailable" : song.artist}</span>
+        </div>
+      </div>
+      <div className="scrub">
+        {clock(time)}
+        <input aria-label="Seek" type="range" min="0" max={duration} step="1" disabled={failed || !duration}
+          value={time} aria-valuetext={clock(time) + " of " + clock(duration)}
+          onChange={event => {
+            audioRef.current.currentTime = Number(event.target.value);
+            setTime(Number(event.target.value));
+          }} />
+        {clock(duration)}
+      </div>
+      <div className="transport">
+        <button aria-label="Previous track" onClick={() => skip(-1)}>⏮</button>
+        <button onClick={() => setPlaying(!playing)}>{failed ? "Retry" : playing ? "Pause" : "Play"}</button>
+        <button aria-label="Next track" onClick={() => skip(1)}>⏭</button>
+        <button aria-label={"Playback mode: " + mode} onClick={cycleMode}>{mode}</button>
+      </div>
+      <button className="dismiss" aria-label="Close player" onClick={dismiss}>×</button>
+      <audio key={song.id} ref={audioRef} src={song.audio} loop={mode === "Repeat one"}
+        onError={() => {
+          setPlaying(false);
+          setFailed(true);
+          setTime(0);
+          setDuration(0);
+        }}
+        onLoadedMetadata={e => setDuration(e.target.duration)}
+        onTimeUpdate={e => setTime(e.target.currentTime)}
+        onEnded={() => skip(1)} />
+    </section>
   );
 }
 
-export default MusicPlayer;
+export default function MusicPlayer() {
+  const { currentSong } = useContext(MusicPlayerContext);
+  return currentSong && <Player song={currentSong} />;
+}
