@@ -47,3 +47,5 @@ Check the home shortcut by keyboard, advance one tick, then use Back and assert 
 Motion checks temporarily allow animation, trigger hover, measure the name link during the scramble, switch to reduced motion and verify the fixed label and geometry. Restore reduced motion before subsequent route checks.
 
 The 1440px scenario temporarily resizes to nine extra viewports before returning to standard route checks. Require work and email within the viewport, no overflow, and navigation separate from the wordmark on short screens.
+
+The Jest asset suite checks directory entries with exact case and nonzero file sizes for every track, cover, milestone, project preview and manifest icon. A local filesystem may resolve incorrectly cased paths. Compare against git ls-files before publishing new assets. The Chrome test also checks track 17's encoded media URL and media clock at each standard viewport.

@@ -2,7 +2,7 @@
 
 Hard stop Dec 26 09:00 America/Toronto or earlier on usage exhaustion. Reserve final time for Chinese report. Work on PR #1 only. No merge or deployment. Follow the Dec 25 attachment and original brief. The overnight heartbeat is separate from the weekly review.
 
-Last verified change ffcacb9 at 06:45 Toronto. Next audit exact asset paths and public project links. Use automation/CHANGELOG.md for evidence. Never publish local logs.
+Last verified change 3693529 at 07:21 Toronto. All eight project sources and all local asset paths reviewed. Next verify report links and prepare the final handoff. Use the corrected all-route audit and update PR #1 before completion. Use automation/CHANGELOG.md for evidence. Never publish local logs.
 
 Harness 820bbec passed in an isolated install. Run bash automation/verify.sh with the page name after setting NODE_PATH per EVALUATION.md. Avoid waiting on slow workspace node_modules if an isolated lockfile install works. Update REPORT.zh.md with all subsequent work and commit links. Start point for the night is 79f75c4.
 

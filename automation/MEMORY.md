@@ -33,3 +33,5 @@ Home links to /projects?project=DesktopScreen#refresh-lab and separately to the 
 Wordmark owns its timer and media query listener. Keep the accessible name stable and cancel in-progress animation on a preference change.
 
 Use bash automation/verify.sh all to generate fresh mobile reports for every route with one build. Raw reports in evidence are ignored. The README doubles as GitHub profile content, so keep the first paragraphs useful to a first-time visitor.
+
+Case matters on Pages. Keep src/Assets.test.js independent of case-insensitive file lookup. The gallery data export supports the same path checks as projects and tracks. Track display names can differ from filename case.

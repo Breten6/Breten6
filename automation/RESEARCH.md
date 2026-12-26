@@ -25,3 +25,5 @@ Reviewed public README files, recent history and the implementation files pinned
 [React Router navigation types](https://reactrouter.com/api/hooks/useNavigationType) distinguish browser history traversal from Home link clicks. Use that distinction to restore focus to the simulator shortcut on Back.
 
 [MediaQueryList change events](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/change_event) allow the wordmark to react while an animation is in progress. Checking the preference only at startup left an active scramble running.
+
+Dec 26 recheck: the eight public GitHub repository HEAD revisions matched the citations in src/work.js and each referenced file was present in its pinned Git tree. The old track 17 URL used lowercase “little” while both source and Pages Git trees store “Little”. This was verified through file metadata only, with no remote music requests.

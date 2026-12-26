@@ -1,5 +1,5 @@
 # Priorities
 
-1. Verify local cover, audio, photo and manifest references, including exact case and encoded names on Linux Pages. Add a repeatable asset integrity check if useful.
-2. Review public repository links and revision-specific source paths against the current code. Verify project metadata has not drifted. Never download additional music.
-3. Recheck the release report, screenshot links and PR summary. Reserve the last half hour for final verification.
+1. Check all local report and evidence links and review PR scope against the complete overnight history. Prepare the concise Chinese handoff. Repeat all-route validation in the final window.
+2. Future owner review: physical phone and Safari checks, plus actual installed icons and published deep links after authorized deployment.
+3. Plan a separate build-tool migration to address legacy CRA warnings without mixing it into the tested portfolio changes.

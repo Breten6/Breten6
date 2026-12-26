@@ -125,3 +125,11 @@ On 568×320 the initial email ended at y419 and the demo at y831. A two-column i
 ## Dec 26 · Reproducible release check · 030018f and ffcacb9
 
 Added a single-build audit of Home, Projects, Life and Playlist with explicit missing-score and route checks. Replaced the placeholder README with a public introduction, interactive example and verified setup instructions. A fresh offline lockfile installation, production build, three Jest tests and full Chrome checks passed. All 20 route screenshots matched the baseline byte for byte, so no duplicate images were committed. Local mobile performance was 94, 99, 95 and 99 respectively. All accessibility and SEO scores were 100. Synthetic report tests accepted the boundary and rejected low, missing and misrouted scores. No failed experiment. Legacy CRA warnings remain. Next check asset paths and public links.
+
+## Dec 26 · Exact asset paths · 3693529
+
+A fresh case-sensitive filename test failed on track 17. The URL now uses “My Little Wish.mp3” exactly as stored in both Git trees. No media files changed. The new tests check all 56 playlist references, eight project previews, three gallery images and two manifest icons. The original and fixed track look the same on a case-insensitive volume, so the failing and passing path checks are the evidence of the fix.
+
+Five Jest tests, production compilation, all standard Chrome scenarios and the additional screen sizes passed. Track 17 played locally at each standard width with the correctly encoded URL. All eight public source links matched the corresponding repository HEAD and file. No unexpected console errors or overflow. Mobile performance scores were 94, 99, 95 and 99 for Home, Projects, Life and Playlist. Accessibility and SEO were 100 throughout. The remote audio was not requested.
+
+[Desktop playback](evidence/night/local-track-1440.png) · [Phone playback](evidence/night/local-track-390.png)
