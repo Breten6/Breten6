@@ -73,3 +73,19 @@ main:focus-visible { outline-offset: -3px; }
   .skip:focus { transform: translate(-50%, 0); }
   .skip:focus + .header .site-title { opacity: 0; }
 }
+
+.site-title a {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: ui-monospace, monospace;
+  color: white;
+  text-decoration: none;
+}
+.site-title a::after {
+  content: "";
+  width: .23em;
+  height: .23em;
+  margin-left: .08em;
+  background: #87e7cf;
+}
+.site-title a:hover { color: #87e7cf; }

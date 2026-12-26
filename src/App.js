@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from "react";
-import { Routes, Route, NavLink, useLocation } from "react-router-dom";
+import { Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
 import Home from "./Home";
 import Projects from "./Projects";
 import Other from "./other";
@@ -66,27 +66,29 @@ function App() {
       <a className="skip" href="#content">Skip to content</a>
       <header className="header">
         <h1 className="site-title" aria-label={targetTitle}>
-          <span className="fixed-letter">B</span>
-          <span className="animated-title" onMouseEnter={animateTitle}>
-            {targetTitle
-              .slice(1) 
-              .split("")
-              .map((char, index) => {
-                if (char === " ") {
-                  return (
-                    <span key={index} className="space">
-                      &nbsp;
-                    </span>
-                  );
-                } else {
-                  return (
-                    <span key={index} className="letter">
-                      {char.toUpperCase()}
-                    </span>
-                  );
-                }
-              })}
-          </span>
+          <Link to="/" aria-label="Bowen Shen home" onMouseEnter={animateTitle}>
+            <span className="fixed-letter">B</span>
+            <span className="animated-title">
+              {targetTitle
+                .slice(1)
+                .split("")
+                .map((char, index) => {
+                  if (char === " ") {
+                    return (
+                      <span key={index} className="space">
+                        &nbsp;
+                      </span>
+                    );
+                  } else {
+                    return (
+                      <span key={index} className="letter">
+                        {char.toUpperCase()}
+                      </span>
+                    );
+                  }
+                })}
+            </span>
+          </Link>
         </h1>
         <nav className="navbar">
           <NavLink to="/">Home</NavLink>
