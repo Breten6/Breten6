@@ -15,3 +15,5 @@ Reviewed public README files, recent history and the implementation files pinned
 [React Router search parameters](https://reactrouter.com/api/hooks/useSearchParams) provide navigation history for URL state. Sharing one project's URL omits unrelated filters, other open notes and tracking parameters. A selected read-only field avoids overwriting a visitor's clipboard.
 
 [React state preservation](https://react.dev/learn/preserving-and-resetting-state) explains how keys control component identity. Keep the player controls mounted and give the media element alone a per-entry key so the active button survives a track change.
+
+[MDN media loading](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/load) documents resetting a media element before selecting its source again. Use it only after a media error, preserving playback position for ordinary pause and resume.

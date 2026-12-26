@@ -1,8 +1,10 @@
 # 作品集夜间开发记录
 
-截至多伦多时间 12 月 26 日 01:23，已把七项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
+截至多伦多时间 12 月 26 日 02:12，已把八项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
 
 ## 可以直接体验的改动
+
+- **音频重试** 播放失败后可重新加载。横屏播放器从三行压缩到两行，见[之前](evidence/night/recovery-before-640.png)与[之后](evidence/night/recovery-after-640.png)。
 
 - **播放焦点** 切歌后可连续使用键盘控制，关闭播放器时焦点返回当前曲目、搜索框或正文。对比手机端[修复前](evidence/night/transport-before-390.png)与[修复后](evidence/night/transport-after-390.png)。
 
@@ -32,7 +34,7 @@
 
 ## 已知限制与下一步
 
-尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。下一步检查音频加载失败后的恢复操作。
+尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。六种尺寸均通过模拟加载失败及重试检查。测试环境曾出现播放时钟停滞，串行运行无效，改用无硬件音频输出的 Chrome 后恢复。未测试扬声器音质。下一步检查网站图标与冗余依赖。
 
 ## 提交记录
 
@@ -54,3 +56,5 @@
 - [5cd4708](https://github.com/Breten6/Breten6/commit/5cd4708d6d63bef03ea12a446399d7c81eda1acf) docs: checkpoint project sharing and history checks
 - [1ab42cc](https://github.com/Breten6/Breten6/commit/1ab42ccc99d518cb964aef0f671e6878c2b3f8da) test: wait for selected filter when adjacent groups have equal counts
 - [46a2d42](https://github.com/Breten6/Breten6/commit/46a2d4291a10383c103e442516a246640b27daf3) fix: preserve keyboard focus across track changes and player dismissal
+- [7cd1493](https://github.com/Breten6/Breten6/commit/7cd14930dd04ab59671e799f325d3ba232035e50) docs: record keyboard playback transitions and focus evidence
+- [bb91225](https://github.com/Breten6/Breten6/commit/bb912256d7e036efd81304416f349645edfe0653) fix: reload failed media on retry and compact the landscape player

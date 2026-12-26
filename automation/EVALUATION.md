@@ -37,3 +37,5 @@ Keyboard checks run before the main route pass. Direct entry is evaluated separa
 The direct-link suite opens a filtered MyReactor note, checks selection of the single-project share URL, hides the field, switches filters, goes back and forward, then loads that link through the Pages fallback. Wait for disclosure visibility changes after keyboard input because URL updates render asynchronously.
 
 Embedded and Systems each have three projects. Wait for the requested filter's pressed state as well as the count. In playback tests, seek just before the second entry ends and let Chrome fire ended. Require keyboard focus to survive both manual and automatic transitions. Closing should return to the active row, the search field when filtered out, or main on another route.
+
+The recovery check intercepts one local media request with invalid bytes. Verify a disabled slider, a keyboard-accessible retry, playback of the original local file on the next request and retained focus. Include 640×320 landscape as a sixth player size. Never include the audio in evidence.

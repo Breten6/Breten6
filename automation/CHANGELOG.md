@@ -69,3 +69,11 @@ The keyboard lost focus to the document body after Next at all five widths. Remo
 The first validation run hit a race between two three-item filters. Commit 1ab42cc waits for the intended pressed button before verifying count and state. CI build, three Jest tests, all 20 route checks, five playback scenarios and Pages direct links passed. Mobile Playlist scored 99/100/100. Ended was tested by seeking near the end of a local track, without listening through the entire library. No unexpected console errors or horizontal overflow.
 
 [Desktop before](evidence/night/transport-before-1440.png) · [after](evidence/night/transport-after-1440.png) · [Phone before](evidence/night/transport-before-390.png) · [after](evidence/night/transport-after-390.png)
+
+## Dec 26 · Player recovery · bb91225
+
+Before the fix, all six sizes retained a media error after pressing Play again. Retry now reloads failed media and keeps focus on the same control. The landscape player uses two rows instead of three, occupying less than 110px at 640×320 instead of 151px. Tested with a Chinese track title.
+
+The first two validation runs stalled on repeated entries. Serializing browser playback did not help. A focused probe confirmed the Chrome playback clock remained at zero despite playing events. Disabling hardware audio output for the headless test fixed the clock without changing the system volume. The production build, three Jest tests, 20 route checks, five direct-link suites and six recovery scenarios passed, with no unexpected console errors. Playlist mobile scored 99/100/100. No speaker or physical phone testing.
+
+[Desktop before](evidence/night/recovery-before-1440.png) · [after](evidence/night/recovery-after-1440.png) · [Phone before](evidence/night/recovery-before-390.png) · [after](evidence/night/recovery-after-390.png) · [Landscape before](evidence/night/recovery-before-640.png) · [after](evidence/night/recovery-after-640.png)

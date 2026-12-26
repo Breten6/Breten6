@@ -19,3 +19,5 @@ App handles pathname changes, with a stable main target and page-specific titles
 Project notes use repeated project parameters with public repo names and an optional group parameter. Share fields produce a clean single-project link for the current origin. No clipboard permissions required.
 
 The player deliberately keys the audio element alone. Changing the parent key discards keyboard focus. Only the selected entry in the visible results has aria-current.
+
+Chrome can emit playing while the media clock stays at zero on a sleeping or unavailable audio device. Headless checks disable hardware audio output while asserting real clock progression. They verify media behavior, not speaker quality.
