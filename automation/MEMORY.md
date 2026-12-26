@@ -17,3 +17,5 @@ Playlist data is in src/tracks.js. Keep duplicate entries by id, never fetch or 
 App handles pathname changes, with a stable main target and page-specific titles. Preserve query-only transitions without resetting scroll or focus. The projects static asset directory may add a trailing slash on direct entry.
 
 Project notes use repeated project parameters with public repo names and an optional group parameter. Share fields produce a clean single-project link for the current origin. No clipboard permissions required.
+
+The player deliberately keys the audio element alone. Changing the parent key discards keyboard focus. Only the selected entry in the visible results has aria-current.

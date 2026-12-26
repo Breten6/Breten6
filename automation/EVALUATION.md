@@ -35,3 +35,5 @@ The player test uses the repository’s existing local media in headless Chrome.
 Keyboard checks run before the main route pass. Direct entry is evaluated separately with automation/deep-links.cjs using the same preview URL. The static host's initial 404 document is intentional. Require the restored route, query string, hash, page title and current navigation item to match.
 
 The direct-link suite opens a filtered MyReactor note, checks selection of the single-project share URL, hides the field, switches filters, goes back and forward, then loads that link through the Pages fallback. Wait for disclosure visibility changes after keyboard input because URL updates render asynchronously.
+
+Embedded and Systems each have three projects. Wait for the requested filter's pressed state as well as the count. In playback tests, seek just before the second entry ends and let Chrome fire ended. Require keyboard focus to survive both manual and automatic transitions. Closing should return to the active row, the search field when filtered out, or main on another route.

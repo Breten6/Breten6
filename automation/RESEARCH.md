@@ -13,3 +13,5 @@ Reviewed public README files, recent history and the implementation files pinned
 [W3C G1](https://www.w3.org/WAI/WCAG22/Techniques/general/G1) describes a first-focus link to bypass repeated navigation. Verified that the next Tab reaches the first control inside main, including the project filters.
 
 [React Router search parameters](https://reactrouter.com/api/hooks/useSearchParams) provide navigation history for URL state. Sharing one project's URL omits unrelated filters, other open notes and tracking parameters. A selected read-only field avoids overwriting a visitor's clipboard.
+
+[React state preservation](https://react.dev/learn/preserving-and-resetting-state) explains how keys control component identity. Keep the player controls mounted and give the media element alone a per-entry key so the active button survives a track change.

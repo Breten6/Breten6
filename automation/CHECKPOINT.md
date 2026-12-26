@@ -2,7 +2,7 @@
 
 Hard stop Dec 26 09:00 America/Toronto or earlier on usage exhaustion. Reserve final time for Chinese report. Work on PR #1 only. No merge or deployment. Follow the Dec 25 attachment and original brief. The overnight heartbeat is separate from the weekly review.
 
-Last verified change 738bc47 at 00:53 Toronto. Next improve playback focus across track changes and close. Use automation/CHANGELOG.md for evidence. Never publish local logs.
+Last verified change 46a2d42 at 01:23 Toronto. Next check media failure recovery, narrow landscape playback and CJK titles. Use automation/CHANGELOG.md for evidence. Never publish local logs.
 
 Harness 820bbec passed in an isolated install. Run bash automation/verify.sh with the page name after setting NODE_PATH per EVALUATION.md. Avoid waiting on slow workspace node_modules if an isolated lockfile install works. Update REPORT.zh.md with all subsequent work and commit links. Start point for the night is 79f75c4.
 

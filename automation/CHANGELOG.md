@@ -61,3 +61,11 @@ Visitors can open several notes, share a single project via a preselected URL an
 Production build, three Jest tests, 20 route checks, 15 direct routes and all five share/history scenarios passed. Reviewed five screenshots, no page overflow or unexpected browser errors. Local mobile Projects 98/100/100, previously 99/100/100. The selected field scrolls internally on narrow phones. Copying is manual. No public deployment was tested.
 
 [Desktop list](evidence/night/linkbefore-1440-projects.png) · [sharing](evidence/night/share-1440.png) · [Phone list](evidence/night/linkbefore-390-projects.png) · [sharing](evidence/night/share-390.png)
+
+## Dec 26 · Player keyboard focus · 46a2d42
+
+The keyboard lost focus to the document body after Next at all five widths. Remount only the audio element on a track change. The transport stays focused through manual and automatic changes. On close, focus goes to the active track, search if filtered out, or the current main region on another page.
+
+The first validation run hit a race between two three-item filters. Commit 1ab42cc waits for the intended pressed button before verifying count and state. CI build, three Jest tests, all 20 route checks, five playback scenarios and Pages direct links passed. Mobile Playlist scored 99/100/100. Ended was tested by seeking near the end of a local track, without listening through the entire library. No unexpected console errors or horizontal overflow.
+
+[Desktop before](evidence/night/transport-before-1440.png) · [after](evidence/night/transport-after-1440.png) · [Phone before](evidence/night/transport-before-390.png) · [after](evidence/night/transport-after-390.png)

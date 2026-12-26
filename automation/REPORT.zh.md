@@ -1,8 +1,10 @@
 # 作品集夜间开发记录
 
-截至多伦多时间 12 月 26 日 00:53，已把六项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
+截至多伦多时间 12 月 26 日 01:23，已把七项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
 
 ## 可以直接体验的改动
+
+- **播放焦点** 切歌后可连续使用键盘控制，关闭播放器时焦点返回当前曲目、搜索框或正文。对比手机端[修复前](evidence/night/transport-before-390.png)与[修复后](evidence/night/transport-after-390.png)。
 
 - **项目分享** 展开工程笔记，点击 Share link 即可选中单个项目的网址。浏览器前进和后退可还原筛选条件。查看[桌面](evidence/night/share-1440.png)和[手机](evidence/night/share-390.png)截图。
 
@@ -30,7 +32,7 @@
 
 ## 已知限制与下一步
 
-尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。下一步检查切歌与关闭播放器时的焦点。
+尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。下一步检查音频加载失败后的恢复操作。
 
 ## 提交记录
 
@@ -49,3 +51,6 @@
 - [ec66f6e](https://github.com/Breten6/Breten6/commit/ec66f6e23f1df8de6cfad81748c6f3985e6de4a6) test: check Pages fallback links at all five viewport sizes
 - [f7cb228](https://github.com/Breten6/Breten6/commit/f7cb2280d0f75492cf1bc7bdce5604a00c0dcff0) docs: record keyboard and Pages navigation evidence
 - [738bc47](https://github.com/Breten6/Breten6/commit/738bc47aa27e4d67bac33c9231f8d1a32b9d8031) feat: share individual project notes and navigate filters with browser history
+- [5cd4708](https://github.com/Breten6/Breten6/commit/5cd4708d6d63bef03ea12a446399d7c81eda1acf) docs: checkpoint project sharing and history checks
+- [1ab42cc](https://github.com/Breten6/Breten6/commit/1ab42ccc99d518cb964aef0f671e6878c2b3f8da) test: wait for selected filter when adjacent groups have equal counts
+- [46a2d42](https://github.com/Breten6/Breten6/commit/46a2d4291a10383c103e442516a246640b27daf3) fix: preserve keyboard focus across track changes and player dismissal
