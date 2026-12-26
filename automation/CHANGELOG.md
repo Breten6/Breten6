@@ -85,3 +85,11 @@ Replaced the linked starter icons with an original B and mint period, matching t
 CI, three Jest tests, 20 route checks, six player recovery checks and five direct link suites passed. Mobile Home 94/100/100. Chrome decoded all four icons and activated the wordmark by keyboard at each width. Physical home-screen installation remains untested.
 
 [Desktop before](evidence/night/brandbefore-1440-home.png) · [after](evidence/night/brandafter-1440-home.png) · [Phone before](evidence/night/brandbefore-390-home.png) · [after](evidence/night/brandafter-390-home.png)
+
+## Dec 26 · Clean installation · f1467c1 and 9f8328d
+
+Removed five unused direct dependencies and six orphaned source files. A clean offline npm installation resolved 1,338 packages, down from 1,391, with no retained version changes. The generated JS and CSS matched the previous production build byte for byte. This reduces installation work without changing the delivered bundle size.
+
+The original element overflow test silently matched no retired cards. It now requires and measures one intro, eight projects, one gallery and 28 tracks at each of five widths. CI, three Jest tests, route, direct-link and playback checks passed. Home 94/100/100. Nineteen of twenty initial route screenshots matched exactly. The only pixel differences were inside the desktop Life photo at x584–1299 and y184–629. Same image bytes and layout. No unexpected console errors or horizontal overflow. Legacy build tooling warnings remain.
+
+[Desktop before](evidence/night/cleanbefore-1440-other.png) · [after](evidence/night/cleanafter-1440-other.png) · [Phone before](evidence/night/cleanbefore-390-other.png) · [after](evidence/night/cleanafter-390-other.png)

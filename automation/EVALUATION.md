@@ -41,3 +41,5 @@ Embedded and Systems each have three projects. Wait for the requested filter's p
 The recovery check intercepts one local media request with invalid bytes. Verify a disabled slider, a keyboard-accessible retry, playback of the original local file on the next request and retained focus. Include 640×320 landscape as a sixth player size. Never include the audio in evidence.
 
 Rebuild PNG monograms with node automation/icons.cjs after exporting NODE_PATH. Each size renders independently and samples the white letter, navy counter and mint period. Verify.sh checks decoded dimensions via the production manifest and HTML. Inspect output visually.
+
+After dependency changes, verify from a fresh lockfile installation and compare emitted JS and CSS with the previous build. Always check nonempty element counts before measuring overflow. The current unfiltered catalogue contains eight projects and 28 playlist entries. Keep test counts aligned with verified content.

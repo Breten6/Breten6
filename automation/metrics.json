@@ -441,6 +441,57 @@
         320
       ],
       "iconsDecoded": 4
+    },
+    {
+      "date": "2026-12-26",
+      "commit": "9f8328d",
+      "route": "home",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          1280,
+          800
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          320,
+          640
+        ]
+      ],
+      "productionBuild": "passed",
+      "jestPassed": 3,
+      "routeViewportChecksPassed": 20,
+      "maxOverflowPx": 0,
+      "consoleErrors": 0,
+      "lighthouse": {
+        "scope": "local mobile Home",
+        "performance": 94,
+        "accessibility": 100,
+        "seo": 100
+      },
+      "directLinksPassed": 15,
+      "shareHistoryChecksPassed": 5,
+      "playbackFocusChecksPassed": 5,
+      "mediaRecoverySizesPassed": 6,
+      "extraViewport": [
+        640,
+        320
+      ],
+      "iconsDecoded": 4,
+      "cleanInstallPackages": 1338,
+      "previousPackages": 1391,
+      "unchangedProductionJsCss": true,
+      "clippingElementsChecked": 190
     }
   ]
 }
