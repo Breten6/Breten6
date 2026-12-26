@@ -29,3 +29,5 @@ Compare evidence/ screenshots at 1440×900, 390×844 and 320×640. Review text r
 The local server tests client navigation only. Test real Pages redirects separately after routing changes. Jest 27 maps react-router-dom to react-router because the installed v7 DOM package uses exports that the older resolver cannot read. Browser checks exercise the production bundle.
 
 Overnight checks also cover 1280×800 and 768×1024. Use stage baseline on the PR build before changes, then stage after to include automation/projects.cjs. Serve /Breten6/?/projects for a cold Projects Lighthouse audit via the built-in Pages restoration script. Confirm finalDisplayedUrl. Compare the same route and device profile.
+
+For one-command verification, set NODE_PATH as above and run `bash automation/verify.sh projects` from the root. Use home, other or playlist as the argument for another mobile Lighthouse route. The script always checks all four views at five widths. It exits nonzero below 90/95/95 or on route mismatch. Keep raw evidence local. Review screenshots manually before committing.
