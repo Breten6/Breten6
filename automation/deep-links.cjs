@@ -29,6 +29,37 @@ async function check(browser, width, height) {
     assert.equal(await page.locator('nav [aria-current]').innerText(), title);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
+  const base = process.argv[2];
+  await page.goto(new URL('projects?group=Systems&project=MyReactor',base).href,{waitUntil:'commit'});
+  const card = page.locator('#MyReactor');
+  const note = card.locator('details[open]');
+  await note.waitFor({timeout:8000});
+  assert.equal(await page.locator('.work').count(),3);
+  await note.getByRole('button',{name:'Share link'}).press('Enter');
+  const input = note.getByRole('textbox');
+  await input.waitFor();
+  assert(await input.evaluate(el => document.activeElement === el &&
+    el.selectionStart === 0 && el.selectionEnd === el.value.length));
+  const link = await input.inputValue();
+  assert.equal(link, new URL('projects?project=MyReactor', base).href);
+  await input.evaluate(el => el.scrollIntoView({block:'center'}));
+  await page.screenshot({path:'evidence/share-' + width + '.png'});
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await note.getByRole('button',{name:'Hide link'}).click();
+  await input.waitFor({state:'detached'});
+  await page.getByRole('button',{name:'Embedded',exact:true}).click();
+  await card.waitFor({state:'detached'});
+  assert(!new URL(page.url()).searchParams.has('project'));
+  await page.goBack();
+  await note.waitFor();
+  assert.equal(await page.locator('.filters [aria-pressed=true]').innerText(),'Systems');
+  await page.goForward();
+  await card.waitFor({state:'detached'});
+  await page.goto(link,{waitUntil:'commit'});
+  await note.waitFor();
+  assert.equal(await page.locator('.work').count(),8);
+  await page.waitForLoadState('networkidle');
+  assert(await card.evaluate(el => el.getBoundingClientRect().top < innerHeight));
   assert.deepEqual(errors, []);
   await page.close();
   console.log(width, 'all direct routes passed');

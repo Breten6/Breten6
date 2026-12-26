@@ -48,6 +48,7 @@ module.exports = async function projects(page, width) {
       await page.screenshot({path:'evidence/notes-' + width + '.png'});
     }
     await page.keyboard.press('Space');
+    await source.waitFor({state:"hidden", timeout:3000});
     assert.equal(await source.isVisible(),false);
   }
   await page.evaluate(() => window.scrollTo(0,0));
