@@ -38,7 +38,10 @@ async function check(browser, width, height) {
     await page.screenshot({path: 'evidence/' + stage + '-' + width + '-' + (route || 'home') + '.png'});
     if (route === "projects" && stage === "after") await require("./projects.cjs")(page, width);
     if (route === "other" && stage === "after") await require("./life.cjs")(page, width);
-    if (route === "playlist" && stage === "after") await require("./player.cjs")(page, width);
+    if (route === "playlist" && stage === "after") {
+      await require("./player.cjs")(page, width);
+      await require("./recovery.cjs")(page, width);
+    }
   }
   await page.getByRole('link',{name:'Home', exact:true}).click();
   await page.waitForURL(url => url.pathname.replace(/\/$/, "") === new URL(base).pathname.slice(0,-1));
@@ -56,7 +59,8 @@ async function check(browser, width, height) {
 }
 
 (async () => {
-  const browser = await chromium.launch({channel:'chrome'});
+  // Keep the media clock independent of an unavailable system output device.
+  const browser = await chromium.launch({channel:'chrome', args:['--disable-audio-output']});
   try {
     await Promise.all([[1440,900],[1280,800],[768,1024],[390,844],[320,640]].map(size => check(browser,...size)));
   } finally {

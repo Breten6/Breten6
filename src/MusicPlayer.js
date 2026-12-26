@@ -30,6 +30,8 @@ function Player({ song }) {
     let active = true;
     if (playing) {
       setFailed(false);
+      // A failed media element retains its error until the source is reloaded.
+      if (audio.error) audio.load();
       audio.play().catch(() => {
         if (active) {
           setPlaying(false);
@@ -53,7 +55,7 @@ function Player({ song }) {
       </div>
       <div className="scrub">
         {clock(time)}
-        <input aria-label="Seek" type="range" min="0" max={duration} step="1" disabled={!duration}
+        <input aria-label="Seek" type="range" min="0" max={duration} step="1" disabled={failed || !duration}
           value={time} aria-valuetext={clock(time) + " of " + clock(duration)}
           onChange={event => {
             audioRef.current.currentTime = Number(event.target.value);
@@ -63,12 +65,18 @@ function Player({ song }) {
       </div>
       <div className="transport">
         <button aria-label="Previous track" onClick={() => skip(-1)}>⏮</button>
-        <button onClick={() => setPlaying(!playing)}>{playing ? "Pause" : "Play"}</button>
+        <button onClick={() => setPlaying(!playing)}>{failed ? "Retry" : playing ? "Pause" : "Play"}</button>
         <button aria-label="Next track" onClick={() => skip(1)}>⏭</button>
         <button aria-label={"Playback mode: " + mode} onClick={cycleMode}>{mode}</button>
       </div>
       <button className="dismiss" aria-label="Close player" onClick={dismiss}>×</button>
       <audio key={song.id} ref={audioRef} src={song.audio} loop={mode === "Repeat one"}
+        onError={() => {
+          setPlaying(false);
+          setFailed(true);
+          setTime(0);
+          setDuration(0);
+        }}
         onLoadedMetadata={e => setDuration(e.target.duration)}
         onTimeUpdate={e => setTime(e.target.currentTime)}
         onEnded={() => skip(1)} />
