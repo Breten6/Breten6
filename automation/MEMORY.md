@@ -1,0 +1,7 @@
+# Working context
+
+Breten6/Breten6 hosts Bowen Shen’s portfolio at https://breten6.github.io/Breten6/. React 18 and react-scripts use PUBLIC_URL and BrowserRouter. Keep public/404.html and the query restoration script in public/index.html together. The player provider wraps the router content and keeps listening state across views.
+
+2026-12-25 local audit of 25a5fbe and Pages bundle main.8faa1349.js covered Home, Projects, Life, Playlist, shared styles, player and context, cards, metadata, media inventory, package scripts, tests and README. No previous automation records. Public pushes on Dec 13 added DesktopScreen and two Life updates. DesktopScreen is public at https://github.com/Breten6/DesktopScreen. WAVE and myRTOS also showed Dec 3 activity. Review their actual changes before revising descriptions. Use src/other.js for published education and interests and src/Projects.js for the project index. Do not infer graduation or employment status.
+
+Public assets occupy about 206 MB on disk, mostly audio and cover art. This is distinct from initial network transfer. Never include new audio or personal documents in evidence.

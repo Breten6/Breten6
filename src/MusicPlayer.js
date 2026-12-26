@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { MusicPlayerContext } from "./MusicPlayerContext";
 
 function MusicPlayer() {
@@ -15,7 +15,6 @@ function MusicPlayer() {
     audioRef,
   } = useContext(MusicPlayerContext);
 
-  // const audioRef = useRef(null);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -28,7 +27,7 @@ function MusicPlayer() {
         audioRef.current.pause();
       }
     }
-  }, [currentSong, isPlaying]);
+  }, [currentSong, isPlaying, audioRef]);
 
   const togglePlayPause = () => {
     setIsPlaying(!isPlaying);

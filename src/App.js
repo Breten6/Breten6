@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Routes, Route, Link } from "react-router-dom";
+import React, { useCallback, useEffect, useRef } from "react";
+import { Routes, Route, NavLink } from "react-router-dom";
 import Home from "./Home";
 import Projects from "./Projects";
 import Other from "./other";
@@ -7,19 +7,19 @@ import Playlist from "./Playlist";
 import MusicPlayer from "./MusicPlayer";
 import "./App.css";
 
+
+const targetTitle = "Bowen Shen";
+const targetTitleNoSpaces = targetTitle.slice(1).replace(/ /g, "");
+
 function App() {
-  const [animating, setAnimating] = useState(false);
-  const targetTitle = "Bowen Shen";
-  const targetTitleNoSpaces = targetTitle.slice(1).replace(/ /g, "");
-
-  const getRandomUppercaseLetter = () => {
-    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    return letters.charAt(Math.floor(Math.random() * letters.length));
-  };
-
-  const animateTitle = () => {
-    if (animating) return; 
-    setAnimating(true);
+  const animating = useRef(false);
+  const animateTitle = useCallback(() => {
+    const getRandomUppercaseLetter = () => {
+      const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      return letters.charAt(Math.floor(Math.random() * letters.length));
+    };
+    if (animating.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    animating.current = true;
 
     const title = document.querySelector(".animated-title");
     const letters = title.querySelectorAll("span.letter");
@@ -38,20 +38,20 @@ function App() {
         clearInterval(intervalId);
         letter.textContent = targetTitleNoSpaces.charAt(index).toUpperCase();
         if (index === totalLetters - 1) {
-          setAnimating(false);
+          animating.current = false;
         }
       }, stopDelay);
     });
-  };
+  }, []);
 
   useEffect(() => {
     animateTitle();
-  }, []);
+  }, [animateTitle]);
 
   return (
     <div className="app">
       <header className="header">
-        <h1 className="site-title">
+        <h1 className="site-title" aria-label={targetTitle}>
           <span className="fixed-letter">B</span>
           <span className="animated-title" onMouseEnter={animateTitle}>
             {targetTitle
@@ -75,10 +75,10 @@ function App() {
           </span>
         </h1>
         <nav className="navbar">
-          <Link to="/">Home</Link>
-          <Link to="/projects">Projects</Link>
-          <Link to="/other">Life</Link>
-          <Link to="/playlist">Playlist</Link>
+          <NavLink to="/">Home</NavLink>
+          <NavLink to="/projects">Projects</NavLink>
+          <NavLink to="/other">Life</NavLink>
+          <NavLink to="/playlist">Playlist</NavLink>
         </nav>
       </header>
       <main>

@@ -1,0 +1,29 @@
+# Release checks
+
+Before editing, use Chrome and Node 22+ to capture the public baseline. Run from the repository root. Keep tools outside the portfolio dependencies.
+
+```sh
+tools=$(mktemp -d)
+npm install --prefix "$tools" --ignore-scripts playwright-core@1.55.0 lighthouse@12.8.2
+export NODE_PATH="$tools/node_modules"
+node automation/check.cjs https://breten6.github.io/Breten6/ before
+```
+
+Record baseline failures. Use a clean checkout with npm ci --legacy-peer-deps if dependencies are missing. After editing run the following.
+
+```sh
+CI=true npm test -- --watchman=false --watchAll=false --runInBand
+CI=true npm run build
+site=$(mktemp -d)
+ln -s "$PWD/build" "$site/Breten6"
+python3 -m http.server 4173 --bind 127.0.0.1 --directory "$site" &
+server=$!
+trap 'kill "$server"' EXIT
+sleep 1
+node automation/check.cjs
+"$tools/node_modules/.bin/lighthouse" http://127.0.0.1:4173/Breten6/ --chrome-flags=--headless --only-categories=performance,accessibility,seo --output=json --output-path="$PWD/evidence/lighthouse.json"
+```
+
+Compare evidence/ screenshots at 1440×900, 390×844 and 320×640. Review text readability, focus, image crops, navigation and clipping. Check modified interactions manually where the script lacks coverage. Require all views reachable, no overflow, no unexpected console errors, and contact visible without scrolling on Home. Aim above 90 performance and above 95 accessibility and SEO. Record measured scope and failures. Keep selected public comparisons under automation/evidence by date. Never publish raw reports or unrelated files.
+
+The local server tests client navigation only. Test real Pages redirects separately after routing changes. Jest 27 maps react-router-dom to react-router because the installed v7 DOM package uses exports that the older resolver cannot read. Browser checks exercise the production bundle.
