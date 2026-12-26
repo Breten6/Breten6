@@ -25,3 +25,5 @@ Chrome can emit playing while the media clock stays at zero on a sleeping or una
 Source mark is public/bowen.svg. The app links to the new assets only. No imports found for axios, react-player, react-tsparticles, tsparticles, cra-template, legacy card components or About.css. Verify clean installation before removing unused packages.
 
 Removed unused packages and retired components in f1467c1. Avoid reusing a stale validation directory after this change. Start from the current lockfile and source tree. CRA and gh-pages remain for compatibility.
+
+App derives active links and title from the same normalized path. MissingPage adds noindex only while mounted. Keep the public 404 redirect intact and test both nested stale paths and the asset-backed projects directory.

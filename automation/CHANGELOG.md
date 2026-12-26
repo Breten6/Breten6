@@ -93,3 +93,11 @@ Removed five unused direct dependencies and six orphaned source files. A clean o
 The original element overflow test silently matched no retired cards. It now requires and measures one intro, eight projects, one gallery and 28 tracks at each of five widths. CI, three Jest tests, route, direct-link and playback checks passed. Home 94/100/100. Nineteen of twenty initial route screenshots matched exactly. The only pixel differences were inside the desktop Life photo at x584–1299 and y184–629. Same image bytes and layout. No unexpected console errors or horizontal overflow. Legacy build tooling warnings remain.
 
 [Desktop before](evidence/night/cleanbefore-1440-other.png) · [after](evidence/night/cleanafter-1440-other.png) · [Phone before](evidence/night/cleanbefore-390-other.png) · [after](evidence/night/cleanafter-390-other.png)
+
+## Dec 26 · Stale link recovery · b3476d8
+
+An unknown nested URL rendered only the header and incorrectly marked Projects active. Added a clear explanation, links to Projects and Home, and temporary noindex metadata. The initial exact-match navigation lost the active state when Pages added a trailing slash. Matching normalized paths fixed this while preserving the public URL.
+
+CI, three Jest tests, 20 route checks, all five direct-link suites and five missing-page recovery scenarios passed. Checked query and fragment restoration, keyboard entry, browser Back, removal of noindex and zero overflow. Mobile Home scored 94/100/100. Hosting still returns the expected first 404 before the client redirect. Production remains unchanged.
+
+[Desktop before](evidence/night/lost-before-1440.png) · [after](evidence/night/lost-after-1440.png) · [Phone before](evidence/night/lost-before-390.png) · [after](evidence/night/lost-after-390.png)

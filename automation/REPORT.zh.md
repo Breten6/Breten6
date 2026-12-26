@@ -1,8 +1,10 @@
 # 作品集夜间开发记录
 
-截至多伦多时间 12 月 26 日 03:48，已把十项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
+截至多伦多时间 12 月 26 日 04:46，已把十一项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
 
 ## 可以直接体验的改动
+
+- **失效链接** 原本空白的页面提供了返回主页或项目列表的入口，已验证浏览器后退以及跳转后的索引设置。见[之前](evidence/night/lost-before-390.png)与[之后](evidence/night/lost-after-390.png)。
 
 - **工程维护** 移除五项未使用的依赖，干净安装的包数从 1,391 降至 1,338。构建后的 JS 和 CSS 文件字节完全一致。修正失效的旧选择器，在五种尺寸下共检查 190 个页面元素。
 
@@ -38,7 +40,7 @@
 
 ## 已知限制与下一步
 
-尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。六种尺寸均通过模拟加载失败及重试检查。测试环境曾出现播放时钟停滞，串行运行无效，改用无硬件音频输出的 Chrome 后恢复。未测试扬声器音质。下一步为失效网址提供返回入口。
+尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。五组分享和历史导航检查通过。已跳至第二首歌结束前，验证浏览器自动切到下一首并保持键盘焦点。六种尺寸均通过模拟加载失败及重试检查。测试环境曾出现播放时钟停滞，串行运行无效，改用无硬件音频输出的 Chrome 后恢复。未测试扬声器音质。首版精确匹配遗漏了末尾带斜杠的地址，统一路径后通过检查。下一步将电子纸演示入口放到首页。
 
 ## 提交记录
 
@@ -67,3 +69,5 @@
 - [8c7c7f2](https://github.com/Breten6/Breten6/commit/8c7c7f233ce160d7ad437184e3eb9c6d84e07dd5) docs: save icon rendering checks and header comparisons
 - [f1467c1](https://github.com/Breten6/Breten6/commit/f1467c1cf6d8dcb28587fb69b8a87f2c17f622d4) chore: remove five unused dependencies and retired portfolio components
 - [9f8328d](https://github.com/Breten6/Breten6/commit/9f8328d406900ae4bf8ba390088aee0c257d906c) test: require current page elements in clipping checks
+- [a78a602](https://github.com/Breten6/Breten6/commit/a78a6024aa318e13c89f4182d62a9d58150582c0) docs: record clean-install results and visual comparison
+- [b3476d8](https://github.com/Breten6/Breten6/commit/b3476d8f58772df417c536f3d64a6a1e2c67308b) fix: recover stale portfolio links and normalize active navigation
