@@ -31,3 +31,5 @@ Overnight checks also cover 1280×800 and 768×1024. Use stage baseline on the P
 For one-command verification, set NODE_PATH as above and run `bash automation/verify.sh projects` from the root. Use home, other or playlist as the argument for another mobile Lighthouse route. The script always checks all four views at five widths. It exits nonzero below 90/95/95 or on route mismatch. Keep raw evidence local. Review screenshots manually before committing.
 
 The player test uses the repository’s existing local media in headless Chrome. Use automation/serve.cjs for byte range support via Express bundled with react-scripts. A simple Python server timed out on repeated media access. Playback checks include search, repeated entries, seek, mode transitions, track navigation and closing after a route change. Inspect the playing screenshots for clipped controls.
+
+Keyboard checks run before the main route pass. Direct entry is evaluated separately with automation/deep-links.cjs using the same preview URL. The static host's initial 404 document is intentional. Require the restored route, query string, hash, page title and current navigation item to match.

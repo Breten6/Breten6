@@ -1,8 +1,10 @@
 # 作品集夜间开发记录
 
-截至多伦多时间 12 月 26 日 00:02，已把四项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
+截至多伦多时间 12 月 26 日 00:23，已把五项改进推送到 [PR #1](https://github.com/Breten6/Breten6/pull/1)，尚未合并或发布。以下对比以 PR 原有版本 79f75c4 为起点。
 
 ## 可以直接体验的改动
+
+- **键盘导航** 首次按 Tab 即可跳至正文。切换页面后自动更新标题和焦点。对比[桌面端](evidence/night/skip-1440.png)与[手机端](evidence/night/skip-390.png)。
 
 - **Playlist** 按曲名或歌手查找歌曲。保留全部 28 条记录，重复曲目可独立选择。播放时可跨页面浏览。
 
@@ -26,7 +28,7 @@
 
 ## 已知限制与下一步
 
-尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。下一步检查全站焦点顺序和深链接。
+尚未做真机测试。播放器切换同名歌曲时曾在 Python 预览服务器上超时。改用支持分段请求的服务器后，键盘播放、暂停、快进、模式切换和跨页面播放通过。尚未逐首试听或等待整曲自然结束。首次设计的跳转链接遮住姓名，已调整位置。15 项本地深链接检查通过，查询参数和锚点均保留。下一步为项目笔记增加可分享链接。
 
 ## 提交记录
 
@@ -40,3 +42,6 @@
 - [607497b](https://github.com/Breten6/Breten6/commit/607497bb878e44d676f37d6ca8c0b4c6a137c26f) docs: checkpoint browser results and Chinese overnight report
 - [53e7df5](https://github.com/Breten6/Breten6/commit/53e7df539f16242612249936ca3d23dfa8aae9bd) test: serve local media with byte ranges during browser checks
 - [df54e2b](https://github.com/Breten6/Breten6/commit/df54e2b9f91d3bde6446922052f49c808653cbae) feat: search the playlist and control playback with keyboard and touch
+- [ec54111](https://github.com/Breten6/Breten6/commit/ec54111cf03194d9d4fbc7af5319fecdd4ec6765) docs: record playlist checks, performance and recovery steps
+- [7ae3c7d](https://github.com/Breten6/Breten6/commit/7ae3c7d14f918ab14ada157aace676c1a3a1389e) feat: add skip navigation, route titles and predictable keyboard focus
+- [ec66f6e](https://github.com/Breten6/Breten6/commit/ec66f6e23f1df8de6cfad81748c6f3985e6de4a6) test: check Pages fallback links at all five viewport sizes

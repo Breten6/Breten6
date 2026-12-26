@@ -13,3 +13,5 @@ DesktopScreen experiment matches the README refresh cadence at 2a392bc. Manual i
 Life retains the three public sports photos and original captions. The gallery never auto-advances. Preserve the existing degree wording without adding dates. The old ProjectCard component now has no callers.
 
 Playlist data is in src/tracks.js. Keep duplicate entries by id, never fetch or publish additional music. Player visibility follows currentSong. Use the range-aware local server for testing. The former About.css and card components are no longer imported.
+
+App handles pathname changes, with a stable main target and page-specific titles. Preserve query-only transitions without resetting scroll or focus. The projects static asset directory may add a trailing slash on direct entry.

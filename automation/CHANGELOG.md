@@ -45,3 +45,11 @@ Retained 28 entries and 25 distinct audio files. Search by artist or title filte
 CI, three Jest tests, all four views at five sizes and playlist interactions passed twice with Chrome. Tested search, clearing, switching identical titles, play and pause, seeking, mode changes, next, previous, navigation during playback and close. No overflow or console errors. Mobile Lighthouse Playlist 99/100/100. Actual end-of-track transition, physical touch input, all audio durations and Safari remain untested.
 
 [Desktop before](evidence/night/baseline-1440-playlist.png) · [after](evidence/night/after-1440-playlist.png) · [Phone before](evidence/night/baseline-390-playlist.png) · [after](evidence/night/after-390-playlist.png) · [320px player](evidence/night/playing-320.png)
+
+## Dec 26 · Keyboard navigation · 7ae3c7d and ec66f6e
+
+Added first-Tab skip access, route-specific document titles and focus on main after navigation. Mobile Life tab order now follows the visible gallery then contact links. First skip placement overlapped the name. Centered the focused link in the header and temporarily hid the mobile wordmark while focused. Visually reviewed all five widths.
+
+CI build, three Jest tests, 20 route checks and 15 local direct links passed. The latter preserved two query parameters and a fragment through the Pages fallback. No unexpected browser errors. Mobile Lighthouse on Home measured 94/100/100 and Life 95/100/100 in separate runs. The expected initial 404 on direct entry is handled by the existing Pages script. No deployed branch or physical screen reader test.
+
+[Desktop idle](evidence/night/focusbefore-1440-home.png) · [first Tab](evidence/night/skip-1440.png) · [Phone idle](evidence/night/focusbefore-390-home.png) · [first Tab](evidence/night/skip-390.png)

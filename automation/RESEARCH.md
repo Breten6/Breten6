@@ -9,3 +9,5 @@
 Reviewed public README files, recent history and the implementation files pinned in src/work.js for all eight projects. MapReduce covers the coordinator only. No assertion of benchmark results, production deployment, authorship of every lab component or physical hardware validation.
 
 [Linear search](https://linear.app/docs/search) separates finding items from the rest of the workspace. The playlist filters by artist or track without changing the playback queue. Awwwards gallery access failed during this review, so no award attribution was inferred.
+
+[W3C G1](https://www.w3.org/WAI/WCAG22/Techniques/general/G1) describes a first-focus link to bypass repeated navigation. Verified that the next Tab reaches the first control inside main, including the project filters.
