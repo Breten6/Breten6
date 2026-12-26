@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from "react";
-import { Routes, Route, Link, useLocation } from "react-router-dom";
+import { Routes, Route, Link, useLocation, useNavigationType } from "react-router-dom";
 import Home from "./Home";
 import Projects from "./Projects";
 import Other from "./other";
@@ -35,19 +35,29 @@ function MissingPage() {
 }
 
 function App() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const navigation = useNavigationType();
   const path = pathname.toLowerCase().replace(/\/+$/, "") || "/";
-  const previousPath = useRef(pathname);
+  const previous = useRef({ pathname, hash: "" });
   const main = useRef(null);
   useEffect(() => {
     const page = pages[path] || "Page not found";
     document.title = path === "/" ? "Bowen Shen | Software Developer" : page + " | Bowen Shen";
-    if (previousPath.current !== pathname) {
-      previousPath.current = pathname;
+    const from = previous.current;
+    previous.current = { pathname, hash };
+    const enteringLab = hash === "#refresh-lab" && from.hash !== hash;
+    const returningHome = navigation === "POP" && path === "/" && from.hash === "#refresh-lab";
+    const target = enteringLab
+      ? main.current.querySelector("details[open] #refresh-lab")
+      : returningHome && main.current.querySelector(".demo-link");
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center" });
+    } else if (from.pathname !== pathname) {
       main.current.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     }
-  }, [pathname, path]);
+  }, [pathname, path, hash, navigation]);
 
   const animating = useRef(false);
   const animateTitle = useCallback(() => {

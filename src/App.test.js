@@ -15,6 +15,7 @@ test("home links to work and contact under the Pages basename", () => {
   const links = Array.from(container.querySelectorAll("a"), a => a.getAttribute("href"));
   act(() => root.unmount());
   expect(links).toEqual(expect.arrayContaining([
+    "/Breten6/projects?project=DesktopScreen#refresh-lab",
     "/Breten6/projects", "mailto:b8shen@uwaterloo.ca", "https://github.com/Breten6/DesktopScreen"
   ]));
 });

@@ -9,7 +9,7 @@
   padding: 48px 0;
   box-sizing: border-box;
 }
-.discipline, .feature > span {
+.discipline, .spotlight > span {
   font: 500 .85rem/1.6 ui-monospace, monospace;
   color: #87e7cf;
 }
@@ -44,7 +44,7 @@
 }
 .actions span { margin-left: 10px; }
 .actions a:first-child:hover { background: #bcf8e9; }
-.feature { color: white; text-decoration: none; }
+.feature { display: block; color: white; text-decoration: none; }
 .feature img { width: 100%; display: block; border-radius: 10px; aspect-ratio: 4/3; object-fit: cover; }
 .feature strong { display: flex; justify-content: space-between; font-size: 1.35rem; margin: 18px 0 4px; }
 .feature:hover strong, .actions a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -53,4 +53,22 @@
   .discipline { font-size: .75rem; }
   .intro h2 { font-size: 13vw; }
   .actions { margin-top: 20px; }
+}
+
+.feature strong { align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.feature strong span { font-size: .95rem; font-weight: 500; }
+.demo-link {
+  display: block;
+  width: fit-content;
+  padding: 12px 0;
+  margin-top: 4px;
+  color: white;
+  text-underline-offset: 5px;
+}
+.demo-link span { margin-left: 6px; }
+.demo-link:hover { color: #87e7cf; }
+@media (max-width: 768px) {
+  .intro { gap: 24px; }
+  .feature img { aspect-ratio: 16/9; object-position: 50% 44%; }
+  .feature strong { margin-top: 12px; }
 }

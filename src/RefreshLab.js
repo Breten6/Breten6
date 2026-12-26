@@ -13,7 +13,7 @@ export default function RefreshLab() {
   const { time, full } = frame(step);
   const status = full ? "Full refresh" : "Partial refresh " + step % 6 + " of 5";
   return (
-    <section className="lab" aria-label="E-paper simulator">
+    <section id="refresh-lab" tabIndex={-1} className="lab" aria-label="E-paper simulator">
       <div className="panel" aria-hidden="true">
         <span>FOCUS</span>
         <strong>{time}</strong>
