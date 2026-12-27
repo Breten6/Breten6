@@ -1,3 +1,4 @@
+import Parleo from "./Parleo";
 import RefreshLab from "./RefreshLab";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -45,7 +46,8 @@ function Project({ project, number, expanded, toggle }) {
           }}>Engineering notes</summary>
           <p>{note}</p>
           {repo === "DesktopScreen" && <RefreshLab />}
-          <img src={process.env.PUBLIC_URL + "/projects/" + image} alt="" loading="lazy" />
+          {repo === "Parleo" && expanded && <Parleo />}
+          {image && <img src={process.env.PUBLIC_URL + "/projects/" + image} alt="" loading="lazy" />}
           <a href={url + "/blob/" + revision + "/" + file}>Source · {file}</a>
           {expanded && <ShareLink repo={repo} title={title} />}
         </details>

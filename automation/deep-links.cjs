@@ -57,7 +57,7 @@ async function check(browser, width, height) {
   await card.waitFor({state:'detached'});
   await page.goto(link,{waitUntil:'commit'});
   await note.waitFor();
-  assert.equal(await page.locator('.work').count(),8);
+  assert.equal(await page.locator('.work').count(),9);
   await page.waitForLoadState('networkidle');
   assert(await card.evaluate(el => el.getBoundingClientRect().top < innerHeight));
   const missing = new URL('projects/archive?from=old#note',base);

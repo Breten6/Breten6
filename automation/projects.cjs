@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 module.exports = async function projects(page, width) {
   const filters = page.getByRole('group',{name:'Filter projects'});
   const cards = page.locator('.work');
-  for (const [name, count] of [['Embedded',3],['Systems',3],['Applications',2],['All',8]]) {
+  for (const [name, count] of [['Embedded',3],['Systems',3],['Applications',3],['All',9]]) {
     const button = filters.getByRole('button',{name,exact:true});
     await button.press('Enter');
     await filters.getByRole("button", {name, exact:true, pressed:true}).waitFor({timeout:3000});
@@ -23,6 +23,26 @@ module.exports = async function projects(page, width) {
     await source.waitFor();
     assert((await source.getAttribute('href')).startsWith(url + '/blob/'));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (url.endsWith('/Parleo')) {
+      const demo = card.locator('.reading');
+      const words = demo.locator('.word-bank button');
+      const result = demo.locator('output');
+      await page.keyboard.press('Tab');
+      assert(await words.first().evaluate(el => el === document.activeElement));
+      for (let i = 0; i < 3; i++) {
+        await words.nth(i).press('Space');
+        await result.filter({hasText: (90 + i * 5) + '%'}).waitFor();
+        assert.equal(await demo.locator('mark').count(), 2-i);
+        assert.equal(await result.locator('b').innerText(), i ? 'Pass' : 'Retry');
+        if (i === 1) {
+          await demo.evaluate(el => el.scrollIntoView({block:'center'}));
+          await page.screenshot({path:'evidence/parleo-' + width + '.png'});
+        }
+      }
+      await demo.getByText('Reset sample').press('Enter');
+      await result.filter({hasText:'85%'}).waitFor();
+      await card.locator('summary').focus();
+    }
     if (url.endsWith('/DesktopScreen')) {
       const lab = page.locator('.lab');
       const next = lab.getByRole('button',{name:'Next second'});

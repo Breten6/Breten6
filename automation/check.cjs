@@ -29,7 +29,7 @@ async function check(browser, width, height) {
       assert.equal(await current.innerText(), { '': 'Home', projects: 'Projects', other: 'Life', playlist: 'Playlist' }[route]);
       assert.equal(await page.locator('.site-title').innerText().then(t => t.replace(/\s/g, '')), 'BOWENSHEN');
       const selectors = {
-        '': ['.intro', 1], projects: ['.work', 8],
+        '': ['.intro', 1], projects: ['.work', 9],
         other: ['.life figure', 1], playlist: ['.track', 28]
       };
       const [selector, expected] = selectors[route];

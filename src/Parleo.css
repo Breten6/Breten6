@@ -1,0 +1,31 @@
+.reading, .parleo-preview {
+  background: #faf4e6;
+  color: #192d35;
+  padding: clamp(16px, 2.3vw, 32px);
+  border-radius: 10px;
+}
+.reading { max-width: 620px; margin: 16px 0 4px; }
+.reading-label, .reading output {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.reading-label { justify-content: space-between; font: bold 1.55rem Georgia, serif; }
+.reading-label span { font: .78rem ui-monospace, monospace; letter-spacing: .08em; }
+.reading .passage, .parleo-preview .passage {
+  display: block;
+  font: clamp(1.35rem, 2.2vw, 2rem)/1.35 Georgia, serif;
+  margin: 18px 0;
+}
+.passage mark { background: #ffdb87; color: inherit; }
+.word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.reading button { color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.word-bank button { border: 1px solid #867e70; border-radius: 6px; min-height: 44px; padding: 6px 10px; }
+.word-bank button[aria-pressed=true] { background: #145a50; color: white; border-color: transparent; }
+.reading button:focus-visible { outline: 3px solid #115d83; }
+.reading output strong { font-size: 1.6rem; }
+.reading output b { margin-left: auto; }
+.reading progress { display: block; width: 100%; accent-color: #145a50; margin: 6px 0; }
+.reading .restart { border: 0; text-decoration: underline; padding: 10px 0; }
+.reading .restart:disabled { color: #696353; cursor: default; }

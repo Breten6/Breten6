@@ -9,7 +9,7 @@
   padding: 48px 0;
   box-sizing: border-box;
 }
-.discipline, .spotlight > span {
+.discipline {
   font: 500 .85rem/1.6 ui-monospace, monospace;
   color: #87e7cf;
 }
@@ -44,12 +44,22 @@
 }
 .actions span { margin-left: 10px; }
 .actions a:first-child:hover { background: #bcf8e9; }
+.parleo-preview { display: block; text-decoration: none; margin-bottom: 22px; }
+.try-reading { font-weight: 600; color: #145a50; }
+.parleo-preview:hover .try-reading { text-decoration: underline; text-underline-offset: 4px; }
 .feature { display: block; color: white; text-decoration: none; }
-.feature img { width: 100%; display: block; border-radius: 10px; aspect-ratio: 4/3; object-fit: cover; }
-.feature strong { display: flex; justify-content: space-between; font-size: 1.35rem; margin: 18px 0 4px; }
+.feature img {
+  float: left;
+  width: 26%;
+  margin-right: 5%;
+  border-radius: 6px;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.feature strong { display: flex; justify-content: space-between; font-size: 1.15rem; }
 .feature:hover strong, .actions a:hover { text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 768px) {
-  .intro { grid-template-columns: 100%; gap: 36px; padding: 28px 0 48px; }
+  .intro { grid-template-columns: 100%; gap: 24px; padding: 28px 0 48px; }
   .discipline { font-size: .75rem; }
   .intro h2 { font-size: 13vw; }
   .actions { margin-top: 20px; }
@@ -60,6 +70,7 @@
 .demo-link {
   display: block;
   width: fit-content;
+  margin-left: 31%;
   padding: 12px 0;
   margin-top: 4px;
   color: white;
@@ -67,10 +78,9 @@
 }
 .demo-link span { margin-left: 6px; }
 .demo-link:hover { color: #87e7cf; }
-@media (max-width: 768px) {
-  .intro { gap: 24px; }
-  .feature img { aspect-ratio: 16/9; object-position: 50% 44%; }
-  .feature strong { margin-top: 12px; }
+@media (max-width: 960px) {
+  .feature strong, .demo-link { font-size: .94rem; }
+  .feature strong span { font-size: .8rem; }
 }
 
 /* Short landscape screens need room for the contact actions beside the photo. */
@@ -82,15 +92,15 @@
     min-height: calc(100svh - 108px);
     padding: 16px 0;
   }
-  .intro .discipline, .spotlight > span { font-size: .72rem; margin: 0; }
+  .intro .discipline { font-size: .72rem; margin: 0; }
   .intro h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 10px 0; }
   .intro .summary { font-size: 1rem; line-height: 1.4; margin: 10px 0; }
   .intro .actions { margin-top: 12px; gap: 4px 12px; font-size: .875rem; }
   .intro .actions a:first-child { padding: 13px 12px; }
   .intro .actions span { margin-left: 3px; }
-  .feature img { aspect-ratio: 16/9; max-height: 44svh; }
-  .feature strong { font-size: 1.1rem; margin-top: 10px; }
-  .feature strong span { font-size: .875rem; }
+  .intro { align-items: start; }
+  .parleo-preview { margin-bottom: 12px; padding: 12px; }
+  .parleo-preview .passage { font-size: 1.1rem; margin: 8px 0; }
   .demo-link { font-size: .94rem; margin-top: 0; }
 }
 

@@ -13,7 +13,7 @@ module.exports = async function keyboard(page, width) {
       return [img.naturalWidth, img.naturalHeight];
     }));
   });
-  assert.deepEqual(sizes, [[64,64],[180,180],[192,192],[512,512]]);
+  assert.deepEqual(sizes, [[16,16],[180,180],[192,192],[512,512]]);
   await page.keyboard.press("Tab");
   await focused(".skip");
   await page.screenshot({path:"evidence/skip-" + width + ".png"});
