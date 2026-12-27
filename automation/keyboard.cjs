@@ -51,6 +51,9 @@ module.exports = async function keyboard(page, width) {
   assert.equal(await page.title(),"Bowen Shen | Software Developer");
   await page.locator(".parleo-preview").press("Enter");
   await focused("#vocabulary");
+  const activity = await page.locator("#vocabulary").boundingBox();
+  assert(activity.y >= -1 && activity.y < page.viewportSize().height);
+  await page.screenshot({path:"evidence/entry-" + width + ".png"});
   assert.equal(new URL(page.url()).search, "?project=Parleo");
   await page.keyboard.press("Tab");
   await focused(".drafts button:first-child");

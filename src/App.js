@@ -102,7 +102,7 @@ function App() {
       : returningHome && main.current.querySelector(demoLinks.get(from.hash));
     if (target) {
       target.focus({ preventScroll: true });
-      target.scrollIntoView({ block: "center" });
+      target.scrollIntoView({ block: target.offsetHeight > window.innerHeight ? "start" : "center" });
     } else if (from.pathname !== pathname) {
       main.current.focus({ preventScroll: true });
       window.scrollTo(0, 0);
