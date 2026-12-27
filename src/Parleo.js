@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./Parleo.css";
 
 const vocabulary = [
@@ -35,17 +35,30 @@ export function coverage(known) {
 export default function Parleo() {
   const [known, setKnown] = useState([]);
   const [limit, setLimit] = useState(1);
-  const [changes, setChanges] = useState([]);
+  const [history, setHistory] = useState([]);
+  const [step, setStep] = useState(0);
+  const passage = useRef(null);
+  const changes = history.slice(0, step);
+  function startOver() {
+    setHistory([]);
+    setStep(0);
+  }
+  function rewrite(word) {
+    setHistory([...changes, word]);
+    setStep(step + 1);
+    passage.current.focus({ preventScroll: true });
+    passage.current.scrollIntoView({ block: "nearest" });
+  }
   const [translated, setTranslated] = useState(false);
   const current = evaluateDraft(known, limit, changes);
   const { text, missing, percent, pass, hits, total } = current;
   const last = changes.length === 2;
-  const next = missing[0];
+
   const status = pass ? "Ready" : last ? "Needs revision" : "Retry";
   const reset = () => {
     setKnown([]);
     setLimit(1);
-    setChanges([]);
+    startOver();
     setTranslated(false);
   };
 
@@ -54,14 +67,14 @@ export default function Parleo() {
       <div className="reading-label">Parléo <span>Story simulator · FR</span></div>
       <div className="drafts" aria-label="Draft history" role="group">
         {[0, 1, 2].map(i => (
-          <button key={i} disabled={i > changes.length} aria-current={i === changes.length ? "step" : undefined}
-            onClick={() => setChanges(changes.slice(0, i))}>
+          <button key={i} disabled={i > history.length} aria-current={i === step ? "step" : undefined}
+            onClick={() => setStep(i)}>
             Draft {i+1}
-            {i <= changes.length && <strong>{evaluateDraft(known, limit, changes.slice(0,i)).percent}%</strong>}
+            {i <= history.length && <strong>{evaluateDraft(known, limit, history.slice(0,i)).percent}%</strong>}
           </button>
         ))}
       </div>
-      <p className="passage" lang="fr">
+      <p ref={passage} tabIndex={-1} className="passage" lang="fr">
         {text.split(/(\p{L}+)/gu).map((part, index) => {
           if (missing.some(item => item.word === part)) return <mark key={index}>{part}</mark>;
           const old = vocabulary.find(item => item.alternative === part && changes.includes(item.word));
@@ -76,13 +89,18 @@ export default function Parleo() {
         <output>
           <b>{status}</b> {hits}/{total} known · {missing.length} new
         </output>
-        <p>{pass ? "Both checks passed. This draft fits your vocabulary."
-          : last ? "Three drafts used. Allow one new word or mark a word you know."
-          : <>Replace <strong lang="fr">{next.word}</strong> with <strong lang="fr">{next.alternative}</strong>
-            {percent < 95 ? " to reach at least 95% known words." : " to meet your new-word limit."}</>}</p>
-        <button className="rewrite" onClick={() => pass || last ? setChanges([]) : setChanges([...changes, next.word])}>
-          {pass || last ? "Back to first draft" : "Rewrite draft →"}
-        </button>
+        <p>{pass ? "The story meets both limits. Compare the drafts above."
+          : last && percent < 95 ? "One word appears twice. Go back and replace both occurrences in a single edit."
+          : last ? "Coverage passed, but one word is still new. Try allowing one new word."
+          : <>Choose a swap. Reach 95% with {limit ? "at most one new word" : "no new words"}. <strong>{2-step} {step ? "edit" : "edits"} left.</strong></>}</p>
+        <div className="swaps">
+          {pass || last
+            ? <button className="rewrite" onClick={() => setStep(0)}>Back to first draft</button>
+            : missing.map(({word, alternative}) =>
+              <button className="rewrite" lang="fr" key={word} onClick={() => rewrite(word)}>
+                {word} → {alternative}
+              </button>)}
+        </div>
       </div>
       <fieldset>
         <legend>Words you already know</legend>
@@ -92,7 +110,7 @@ export default function Parleo() {
             return (
               <button key={word} aria-pressed={selected} onClick={() => {
                 setKnown(selected ? known.filter(item => item !== word) : [...known, word]);
-                setChanges([]);
+                startOver();
               }}>
                 <span aria-hidden="true">{selected ? "✓" : "+"}</span>{" "}
                 <span lang="fr">{word}</span> · {meaning}
@@ -102,7 +120,7 @@ export default function Parleo() {
         </div>
         <label><input type="checkbox" checked={!limit} onChange={event => {
           setLimit(event.target.checked ? 0 : 1);
-          setChanges([]);
+          startOver();
         }} /> Allow no new words</label>
         <button className="restart" onClick={reset}>Reset sample</button>
       </fieldset>

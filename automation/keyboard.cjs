@@ -54,7 +54,10 @@ module.exports = async function keyboard(page, width) {
   assert.equal(new URL(page.url()).search, "?project=Parleo");
   await page.keyboard.press("Tab");
   await focused(".drafts button:first-child");
-  await page.locator(".rewrite").focus();
+  await page.keyboard.press("Tab");
+  await focused(".translate");
+  await page.keyboard.press("Tab");
+  await focused(".rewrite:first-child");
   await page.keyboard.press("Enter");
   await page.locator(".drafts [aria-current]").filter({hasText:"90%"}).waitFor();
   await page.goBack();

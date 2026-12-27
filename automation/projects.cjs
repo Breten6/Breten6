@@ -29,7 +29,7 @@ module.exports = async function projects(page, width) {
       const result = demo.locator('output');
       await page.keyboard.press('Tab');
       assert(await demo.locator('.drafts button:first-child').evaluate(el => el === document.activeElement));
-      const rewrite = demo.locator('.rewrite');
+      const rewrite = demo.locator('.rewrite').first();
       const score = demo.locator('.drafts [aria-current]');
       await demo.locator('.translate').press('Enter');
       await demo.locator('.english').filter({hasText:'subway'}).waitFor();
@@ -42,6 +42,14 @@ module.exports = async function projects(page, width) {
       assert.equal(await result.locator('b').innerText(),'Ready');
       await demo.locator('.drafts button').nth(1).press('Enter');
       await score.filter({hasText:'90%'}).waitFor();
+      await demo.locator('.drafts button').last().press('Enter');
+      await score.filter({hasText:'95%'}).waitFor();
+      await rewrite.press('Enter');
+      await demo.locator('.rewrite').filter({hasText:'musée'}).press('Enter');
+      await score.filter({hasText:'85%'}).waitFor();
+      await demo.locator('.rewrite').filter({hasText:'fleuve'}).press('Enter');
+      await result.filter({hasText:'Needs revision'}).waitFor();
+      assert.equal(await demo.locator('mark').count(),2);
       await demo.getByRole('checkbox').press('Space');
       await rewrite.press('Enter');
       await rewrite.press('Enter');
