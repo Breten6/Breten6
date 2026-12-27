@@ -40,7 +40,12 @@ module.exports = async function projects(page, width) {
         }
       }
       await demo.getByText('Reset sample').press('Enter');
-      await result.filter({hasText:'85%'}).waitFor();
+      await result.filter({hasText:'80%'}).waitFor();
+      await words.nth(1).press('Enter');
+      await words.nth(2).press('Enter');
+      await result.filter({hasText:'90%'}).waitFor();
+      assert.equal(await result.locator('b').innerText(), 'Retry');
+      assert.equal(await demo.locator('mark').count(), 2);
       await card.locator('summary').focus();
     }
     if (url.endsWith('/DesktopScreen')) {

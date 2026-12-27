@@ -79,6 +79,11 @@ function MissingPage() {
   );
 }
 
+const demoLinks = new Map([
+  ["#refresh-lab", ".demo-link"],
+  ["#vocabulary", ".parleo-preview"]
+]);
+
 function App() {
   const { pathname, hash } = useLocation();
   const navigation = useNavigationType();
@@ -90,11 +95,11 @@ function App() {
     document.title = path === "/" ? "Bowen Shen | Software Developer" : page + " | Bowen Shen";
     const from = previous.current;
     previous.current = { pathname, hash };
-    const enteringLab = hash === "#refresh-lab" && from.hash !== hash;
-    const returningHome = navigation === "POP" && path === "/" && from.hash === "#refresh-lab";
+    const enteringLab = demoLinks.has(hash) && from.hash !== hash;
+    const returningHome = navigation === "POP" && path === "/" && demoLinks.has(from.hash);
     const target = enteringLab
-      ? main.current.querySelector("details[open] #refresh-lab")
-      : returningHome && main.current.querySelector(".demo-link");
+      ? main.current.querySelector("details[open] " + hash)
+      : returningHome && main.current.querySelector(demoLinks.get(from.hash));
     if (target) {
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: "center" });

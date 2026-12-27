@@ -1,8 +1,8 @@
 import { useState } from "react";
 import "./Parleo.css";
 
-const sentence = "Ce matin, je prends le train pour Paris avec mon frère et nous allons visiter un musée près du fleuve.";
-const vocabulary = { train: "train", musée: "museum", fleuve: "river" };
+const sentence = "Ce matin, je prends le métro avec mon frère. Le métro nous dépose près du musée au bord du fleuve.";
+const vocabulary = { métro: "subway", musée: "museum", fleuve: "river" };
 const tokens = sentence.split(" ");
 
 export function coverage(known) {
@@ -18,7 +18,7 @@ export default function Parleo() {
   const [known, setKnown] = useState([]);
   const { hits, percent, count, pass } = coverage(known);
   return (
-    <section className="reading" aria-label="Parléo vocabulary demo">
+    <section id="vocabulary" tabIndex={-1} className="reading" aria-label="Parléo vocabulary demo">
       <div className="reading-label">Parléo <span>FR / 01</span></div>
       <p className="passage" lang="fr">
         {tokens.map((token, index) => {
@@ -27,7 +27,7 @@ export default function Parleo() {
           return <span key={index}>{index > 0 && " "}{marked ? <mark>{token}</mark> : token}</span>;
         })}
       </p>
-      <p>Mark words you know. Aim for 95% coverage with at most one new word.</p>
+      <p>Select words you know. Each occurrence counts toward the 95% target. Only one distinct word can be new.</p>
       <div className="word-bank">
         {Object.entries(vocabulary).map(([word, translation]) => {
           const selected = known.includes(word);
@@ -41,7 +41,7 @@ export default function Parleo() {
         })}
       </div>
       <output>
-        <strong>{percent}%</strong> {hits}/{tokens.length} known · {count} new
+        <strong>{percent}%</strong> {hits}/{tokens.length} known · {count} distinct new
         <b>{pass ? "Pass" : "Retry"}</b>
       </output>
       <progress aria-label="Vocabulary coverage" max="100" value={percent} />

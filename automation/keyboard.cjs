@@ -49,6 +49,15 @@ module.exports = async function keyboard(page, width) {
   await page.getByRole("link",{name:"Home",exact:true}).click();
   await focused("main");
   assert.equal(await page.title(),"Bowen Shen | Software Developer");
+  await page.locator(".parleo-preview").press("Enter");
+  await focused("#vocabulary");
+  assert.equal(new URL(page.url()).search, "?project=Parleo");
+  await page.keyboard.press("Tab");
+  await focused(".word-bank button:first-child");
+  await page.keyboard.press("Enter");
+  await page.locator(".reading output").filter({hasText:"90%"}).waitFor();
+  await page.goBack();
+  await focused(".parleo-preview");
   const demo = page.getByRole("link",{name:"Try the e-paper demo"});
   await demo.press("Enter");
   await focused("#refresh-lab");

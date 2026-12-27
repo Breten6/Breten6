@@ -16,7 +16,7 @@ test("home links to work and contact under the Pages basename", () => {
   act(() => root.unmount());
   expect(links).toEqual(expect.arrayContaining([
     "https://github.com/Breten6/Breten6/blob/main/automation/REPORT.md",
-    "/Breten6/projects?project=Parleo",
+    "/Breten6/projects?project=Parleo#vocabulary",
     "/Breten6/projects?project=DesktopScreen#refresh-lab",
     "/Breten6/projects", "mailto:b8shen@uwaterloo.ca", "https://github.com/Breten6/DesktopScreen"
   ]));
