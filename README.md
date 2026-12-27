@@ -6,7 +6,7 @@ I’m a software developer interested in embedded systems and web applications. 
 
 ## Two projects to try
 
-[Parléo](https://github.com/Breten6/Parleo) connects French reading, vocabulary and listening practice on macOS. Its story agent checks how much of a draft the learner knows before accepting it. Can you reach 95% coverage in two edits? Try replacing **musée** and **fleuve**. Then return to Draft 1 and replace **métro** first. Compare the full sentences and their English translations. This browser puzzle uses authored alternatives to demonstrate the agent’s validation rules.
+[Parléo](https://github.com/Breten6/Parleo) is a French study app for macOS that connects Chat with coursework, vocabulary and listening practice. Try the portfolio’s guided café dialogue. Select **Je voudrais**, ask for another example in Side Chat and save the phrase. Switch to the train station, add **la voie** and practice both phrases together. The sample replies are scripted and the word bank lasts only for this demo session.
 
 [DesktopScreen](https://github.com/Breten6/DesktopScreen) is an ESP32 desk display with a clock, weather, French flashcards and a focus timer. How often should it redraw all 200 × 200 pixels?
 

@@ -883,6 +883,20 @@
         "accessibility": 100,
         "seo": 100
       }
+    },
+    {
+      "date": "2026-12-27",
+      "change": "Parléo guided Chat and recall",
+      "productionBuild": "passed",
+      "jestPassed": 7,
+      "routeViewportChecksPassed": 20,
+      "lighthouse": {
+        "time": "2026-12-27T20:08:11.836Z",
+        "scope": "projects, mobile, local",
+        "performance": 99,
+        "accessibility": 100,
+        "seo": 100
+      }
     }
   ]
 }

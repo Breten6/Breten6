@@ -170,3 +170,9 @@ The first version only asked visitors to mark known words. A sequential rewrite 
 The demo follows two of the public validator’s rules. The browser uses prepared word swaps and translations. No live model, native audio or user data is involved.
 
 Final production build, eight Jest tests, 20 route checks, five keyboard and deep link suites passed. The entry scroll now aligns tall activities with the top on small phones. Local mobile Projects Lighthouse was 99 performance, 100 accessibility and 100 SEO. Physical devices remain untested.
+
+## 2026-12-27 · Chat and study tools
+
+Owner feedback identified Chat as the core of Parléo. Replaced the rewriting puzzle with two scripted conversations, contextual Side Chat, a shared word bank and recall practice. The first test caught a lost selection on return. Restoring focus after rendering now preserves the quote. Seven Jest tests, production build, 20 Chrome route checks and five direct-link suites passed. Local mobile Projects Lighthouse was 99 / 100 / 100. No live inference, private lessons, native playback or persistent learning history in this preview.
+
+[Previous desktop](evidence/chat/prechat-1440.png) · [Side Chat](evidence/chat/side-1440.png) · [Previous phone](evidence/chat/prechat-390.png) · [Chat](evidence/chat/chat-390.png) · [Recall](evidence/chat/recall-390.png)

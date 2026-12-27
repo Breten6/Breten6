@@ -39,3 +39,5 @@ Case matters on Pages. Keep src/Assets.test.js independent of case-insensitive f
 2026-12-27 · PRs 1 and 2 are now merged and deployed. Baseline 577b4c5 has the Vault Boy 16px favicon and compact Codex footer. Parléo is spelled Parleo in repository paths and query parameters. Keep the vocabulary and e-paper demos keyboard accessible, including focus restoration on Back. A local fixed example illustrates two checks only. No private lessons, provider keys or model calls.
 
 2026-12-27 · The owner found the original word counter too basic. Favor meaningful decisions with different outcomes. Parléo’s two-edit challenge allows visitors to revisit a draft, branch from it and compare the translated text. It uses fixed substitutions and illustrates vocabulary checks without running the full app.
+
+Dec 27 · Owner correction supersedes the earlier story demo. Present Parléo as a Chat-centered French learning workspace. Prioritize the relationship between lesson context, quoted questions, vocabulary, recall and listening. Story coverage is a secondary implementation detail. Keep the original #vocabulary fragment working.
