@@ -49,3 +49,5 @@ Motion checks temporarily allow animation, trigger hover, measure the name link 
 The 1440px scenario temporarily resizes to nine extra viewports before returning to standard route checks. Require work and email within the viewport, no overflow, and navigation separate from the wordmark on short screens.
 
 The Jest asset suite checks directory entries with exact case and nonzero file sizes for every track, cover, milestone, project preview and manifest icon. A local filesystem may resolve incorrectly cased paths. Compare against git ls-files before publishing new assets. The Chrome test also checks track 17's encoded media URL and media clock at each standard viewport.
+
+The current tab icon measures 16×16. Expect nine projects including three Applications. On Home, use the vocabulary link and Tab into the word bank. Selecting métro covers two occurrences. Selecting musée too raises coverage to 95%. Reset, then select only musée and fleuve. The remaining unfamiliar word occurs twice, so coverage stays at 90% and the sample needs a retry. Check Back restores focus to the correct demo link.

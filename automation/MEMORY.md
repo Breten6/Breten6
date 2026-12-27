@@ -35,3 +35,5 @@ Wordmark owns its timer and media query listener. Keep the accessible name stabl
 Use bash automation/verify.sh all to generate fresh mobile reports for every route with one build. Raw reports in evidence are ignored. The README doubles as GitHub profile content, so keep the first paragraphs useful to a first-time visitor.
 
 Case matters on Pages. Keep src/Assets.test.js independent of case-insensitive file lookup. The gallery data export supports the same path checks as projects and tracks. Track display names can differ from filename case.
+
+2026-12-27 · PRs 1 and 2 are now merged and deployed. Baseline 577b4c5 has the Vault Boy 16px favicon and compact Codex footer. Parléo is spelled Parleo in repository paths and query parameters. Keep the vocabulary and e-paper demos keyboard accessible, including focus restoration on Back. A local fixed example illustrates two checks only. No private lessons, provider keys or model calls.

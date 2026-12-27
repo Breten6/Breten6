@@ -4,7 +4,9 @@ I’m a software developer interested in embedded systems and web applications. 
 
 [Visit my portfolio](https://breten6.github.io/Breten6/) · [Browse my public projects](https://github.com/Breten6?tab=repositories)
 
-## A project to try
+## Two projects to try
+
+[Parléo](https://github.com/Breten6/Parleo) connects French reading, vocabulary and listening practice on macOS. Its story agent checks how much of a draft the learner knows before accepting it. In the portfolio demo, select **métro** and then **musée**. The first selection covers two occurrences, the second just one. Together they move the sample from 80% to 95% coverage.
 
 [DesktopScreen](https://github.com/Breten6/DesktopScreen) is an ESP32 desk display with a clock, weather, French flashcards and a focus timer. How often should it redraw all 200 × 200 pixels?
 

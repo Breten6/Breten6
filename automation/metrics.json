@@ -831,6 +831,44 @@
         "accessibility": 100,
         "seo": 100
       }
+    },
+    {
+      "date": "2026-12-27",
+      "base": "577b4c5",
+      "change": "Parléo vocabulary demo",
+      "productionBuild": "passed",
+      "jestPassed": 7,
+      "routeViewportChecksPassed": 20,
+      "directVocabularyChecks": 5,
+      "lighthouse": {
+        "scope": "local mobile",
+        "reports": {
+          "home": {
+            "time": "2026-12-27T19:54:30.591Z",
+            "performance": 94,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "projects": {
+            "time": "2026-12-27T19:54:41.422Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "other": {
+            "time": "2026-12-27T19:54:52.117Z",
+            "performance": 95,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "playlist": {
+            "time": "2026-12-27T19:55:02.901Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          }
+        }
+      }
     }
   ]
 }

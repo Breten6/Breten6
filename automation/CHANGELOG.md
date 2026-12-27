@@ -149,3 +149,14 @@ The build, Jest and five Chrome sizes passed. Tab reached the report after the d
 ## Browser tab icon
 
 Restored the original Vault Boy PNG at the owner’s request. The file matches 25a5fbe. The production build and six tests passed. All four routes in local Chrome referenced the same byte-identical icon. Install icons remain unchanged.
+
+## 2026-12-27 · Parléo
+
+The live site at 577b4c5 omitted a newly public application. Added Parléo first in Projects and a Home link, keeping the existing e-paper project, compact footer and original favicon. The initial example used three single occurrences. The revision repeats métro so a visitor can distinguish one unknown form from two unknown occurrences. It also moves focus directly to the activity and restores it on Back.
+
+| View | Live baseline | Local build | Activity |
+| --- | --- | --- | --- |
+| Desktop | [Home](evidence/parleo/before-1440-home.png) · [Projects](evidence/parleo/before-1440-projects.png) | [Home](evidence/parleo/after-1440-home.png) · [Projects](evidence/parleo/after-1440-projects.png) | [95%](evidence/parleo/parleo-1440.png) |
+| Phone | [Home](evidence/parleo/before-390-home.png) · [Projects](evidence/parleo/before-390-projects.png) | [Home](evidence/parleo/after-390-home.png) · [Projects](evidence/parleo/after-390-projects.png) | [95%](evidence/parleo/parleo-390.png) |
+
+Both builds passed seven tests. Five Chrome sizes passed across four routes, including filtering, keyboard controls and history. Direct vocabulary links landed with the first control visible at all five sizes. Final local mobile Lighthouse performance was 94, 99, 95 and 99 for Home, Projects, Life and Playlist. All accessibility and SEO scores were 100. No physical device or native Parléo run. Legacy CRA warnings remain.
