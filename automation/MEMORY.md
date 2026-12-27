@@ -37,3 +37,5 @@ Use bash automation/verify.sh all to generate fresh mobile reports for every rou
 Case matters on Pages. Keep src/Assets.test.js independent of case-insensitive file lookup. The gallery data export supports the same path checks as projects and tracks. Track display names can differ from filename case.
 
 2026-12-27 · PRs 1 and 2 are now merged and deployed. Baseline 577b4c5 has the Vault Boy 16px favicon and compact Codex footer. Parléo is spelled Parleo in repository paths and query parameters. Keep the vocabulary and e-paper demos keyboard accessible, including focus restoration on Back. A local fixed example illustrates two checks only. No private lessons, provider keys or model calls.
+
+2026-12-27 · The owner found the original word counter too basic. Favor meaningful decisions with different outcomes. Parléo’s two-edit challenge allows visitors to revisit a draft, branch from it and compare the translated text. It uses fixed substitutions and illustrates vocabulary checks without running the full app.

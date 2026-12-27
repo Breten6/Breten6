@@ -31,3 +31,5 @@ Dec 26 recheck: the eight public GitHub repository HEAD revisions matched the ci
 ## 2026-12-27 · Parléo
 
 The public [README](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/README.md) documents macOS, Swift OCR, the vocabulary bank and listening practice. [measure](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/coverage_demo.py) counts token hits separately from unique unknown forms. [validate](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/story.py) checks those metrics alongside other constraints in a LangGraph loop capped at three attempts. The portfolio uses an original fixed French sentence and the README example thresholds. It runs no generator and accepts no personal data.
+
+The story validator at the pinned Parléo revision returns needs_revision on the third unsuccessful attempt. The browser activity uses that same limit and distinguishes token frequency from distinct unknown forms. The choice of substitutions is an interaction designed for this portfolio.

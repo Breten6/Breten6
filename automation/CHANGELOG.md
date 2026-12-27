@@ -160,3 +160,13 @@ The live site at 577b4c5 omitted a newly public application. Added Parléo first
 | Phone | [Home](evidence/parleo/before-390-home.png) · [Projects](evidence/parleo/before-390-projects.png) | [Home](evidence/parleo/after-390-home.png) · [Projects](evidence/parleo/after-390-projects.png) | [95%](evidence/parleo/parleo-390.png) |
 
 Both builds passed seven tests. Five Chrome sizes passed across four routes, including filtering, keyboard controls and history. Direct vocabulary links landed with the first control visible at all five sizes. Final local mobile Lighthouse performance was 94, 99, 95 and 99 for Home, Projects, Life and Playlist. All accessibility and SEO scores were 100. No physical device or native Parléo run. Legacy CRA warnings remain.
+
+## 2026-12-27 · Two edits to 95%
+
+The first version only asked visitors to mark known words. A sequential rewrite prototype revealed the retry loop but still gave every reader the same result. The revised challenge asks the reader to choose two edits. Substituting two single occurrences leaves the repeated word unfamiliar and stops at 90%. Replacing the repeated word and one other reaches 95%. A stricter budget can reject that same draft. Draft navigation allows comparison and branching. English follows the selected draft.
+
+[Previous demo](evidence/parleo/initial-390.png) · [Desktop](evidence/parleo/draft0-1440.png) · [Phone](evidence/parleo/draft0-390.png) · [Final draft](evidence/parleo/draft2-390.png) · [Small phone](evidence/parleo/entry-320.png)
+
+The demo follows two of the public validator’s rules. The browser uses prepared word swaps and translations. No live model, native audio or user data is involved.
+
+Final production build, eight Jest tests, 20 route checks, five keyboard and deep link suites passed. The entry scroll now aligns tall activities with the top on small phones. Local mobile Projects Lighthouse was 99 performance, 100 accessibility and 100 SEO. Physical devices remain untested.
