@@ -56,13 +56,13 @@ module.exports = async function keyboard(page, width) {
   await page.screenshot({path:"evidence/entry-" + width + ".png"});
   assert.equal(new URL(page.url()).search, "?project=Parleo");
   await page.keyboard.press("Tab");
-  await focused(".drafts button:first-child");
+  await focused(".lesson-picker button:first-child");
   await page.keyboard.press("Tab");
-  await focused(".translate");
   await page.keyboard.press("Tab");
-  await focused(".rewrite:first-child");
+  await focused(".turn button");
   await page.keyboard.press("Enter");
-  await page.locator(".drafts [aria-current]").filter({hasText:"90%"}).waitFor();
+  await focused(".study-panel");
+  await page.locator(".study-panel h4").filter({hasText:"Vous prenez quoi"}).waitFor();
   await page.goBack();
   await focused(".parleo-preview");
   const demo = page.getByRole("link",{name:"Try the e-paper demo"});

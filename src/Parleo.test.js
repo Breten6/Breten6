@@ -1,17 +1,22 @@
-import { coverage, evaluateDraft } from "./Parleo";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
+import Parleo from "./Parleo";
 
-test("the 20-word sample passes at 95% with one new form", () => {
-  expect(coverage([])).toEqual({ hits: 16, percent: 80, count: 3, pass: false });
-  expect(coverage(["musée"])).toMatchObject({ percent: 85, pass: false });
-  expect(coverage(["métro"])).toMatchObject({ percent: 90, pass: false });
-  expect(coverage(["musée", "fleuve"])).toEqual({ hits: 18, percent: 90, count: 1, pass: false });
-  expect(coverage(["musée", "métro"])).toEqual({ hits: 19, percent: 95, count: 1, pass: true });
-  expect(coverage(["musée", "métro", "fleuve"])).toMatchObject({ percent: 100, pass: true });
-});
-
-test("a third draft can pass coverage but exceed the new-word limit", () => {
-  const edits = ["métro", "musée"];
-  expect(evaluateDraft([], 1, edits)).toMatchObject({ total: 20, percent: 95, pass: true });
-  expect(evaluateDraft([], 0, edits)).toMatchObject({ percent: 95, pass: false });
-  expect(evaluateDraft(["fleuve"], 0, edits)).toMatchObject({ percent: 100, pass: true });
+test("a quoted phrase stays linked to its lesson during recall", () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const host = document.createElement("div");
+  const root = createRoot(host);
+  const click = selector => act(() => host.querySelector(selector).click());
+  act(() => root.render(<Parleo />));
+  click(".turn button");
+  expect(host.querySelector(".study-panel h4").textContent).toContain("Vous prenez quoi");
+  click(".study-primary");
+  expect(host.querySelector(".study-primary").disabled).toBe(true);
+  click(".bank button");
+  expect(host.querySelector(".recall").textContent).not.toContain("Vous prenez quoi");
+  click(".recall button");
+  expect(host.querySelector(".recall").textContent).toContain("Vous prenez quoi");
+  click(".recall button");
+  expect(host.querySelector(".turn button").getAttribute("aria-pressed")).toBe("true");
+  act(() => root.unmount());
 });

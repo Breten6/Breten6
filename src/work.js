@@ -1,10 +1,10 @@
 // Public source snapshots reviewed against the README and commit history.
 export const work = [
   {
-    repo: "Parleo", title: "Parléo", group: "Applications", stack: "Python · LangGraph · Swift",
-    summary: "A local French study app for macOS. Read text from a photo, save vocabulary and practice listening with stories built around those words.",
-    note: "The story agent checks each draft against the learner’s vocabulary. Repeated words count toward coverage every time, but each unfamiliar form counts only once against the new-word limit. LangGraph sends failed checks back to the writer for up to three attempts in total. This simulator uses hand-written substitutions instead of a model. It checks for 95% coverage and at most one new word.",
-    revision: "79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53", file: "story.py"
+    repo: "Parleo", title: "Parléo", group: "Applications", stack: "Python · JavaScript · Ollama",
+    summary: "A local French tutor for macOS. Start with a lesson in Chat, ask about a phrase in Side Chat, then practice words from the conversation.",
+    note: "Parléo keeps a quoted passage and its follow-up questions separate from the main conversation. You can use course material in Chat, save vocabulary and return to earlier reading and listening exercises. Try the guided example below with original sample replies. Nothing is sent to a model or saved after you leave.",
+    revision: "79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53", file: "web/chat.js"
   },
   {
     repo: "DesktopScreen", title: "DesktopScreen", group: "Embedded", stack: "ESP32 · C",

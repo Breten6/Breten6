@@ -18,9 +18,9 @@ function Introduction() {
       </div>
       <div className="spotlight">
         <Link className="parleo-preview" to="/projects?project=Parleo#vocabulary">
-          <span className="reading-label">Parléo <span>FR / 01</span></span>
-          <span className="passage" lang="fr">Ce matin, je prends le <mark>métro</mark> avec mon frère…</span>
-          <span className="try-reading">Can you reach 95% in two edits? <span aria-hidden="true">→</span></span>
+          <span className="reading-label">Parléo <span>French · Chat</span></span>
+          <span className="passage" lang="fr"><mark>Je voudrais</mark> un café, s’il vous plaît.</span>
+          <span className="try-reading">Try a French lesson <span aria-hidden="true">→</span></span>
         </Link>
         <a className="feature" href="https://github.com/Breten6/DesktopScreen">
           <img src={process.env.PUBLIC_URL + "/projects/desktopscreen.jpg"}
