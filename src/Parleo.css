@@ -16,16 +16,46 @@
 .reading .passage, .parleo-preview .passage {
   display: block;
   font: clamp(1.35rem, 2.2vw, 2rem)/1.35 Georgia, serif;
-  margin: 18px 0;
+  margin: 16px 0 0;
 }
 .passage mark { background: #ffdb87; color: inherit; }
-.word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 2px; }
 .reading button { color: inherit; background: transparent; font: inherit; cursor: pointer; }
 .word-bank button { border: 1px solid #867e70; border-radius: 6px; min-height: 44px; padding: 6px 10px; }
 .word-bank button[aria-pressed=true] { background: #145a50; color: white; border-color: transparent; }
 .reading button:focus-visible { outline: 3px solid #115d83; }
-.reading output strong { font-size: 1.6rem; }
-.reading output b { margin-left: auto; }
-.reading progress { display: block; width: 100%; accent-color: #145a50; margin: 6px 0; }
-.reading .restart { border: 0; text-decoration: underline; padding: 10px 0; }
-.reading .restart:disabled { color: #696353; cursor: default; }
+.reading-label span { text-transform: uppercase; font-size: .7rem; }
+.reading .passage ins { background: #bce7cf; text-decoration: none; border-bottom: 2px solid #18624d; }
+.reading .drafts { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 16px; }
+.drafts button {
+  border: none;
+  border-top: 3px solid #bcb7a9;
+  text-align: left;
+  font: .8rem ui-monospace, monospace;
+  padding: 8px 0;
+}
+.drafts button[aria-current] { border-color: #146153; color: #145a50; }
+.drafts button:disabled { cursor: default; color: #746954; }
+.drafts strong { display: block; font: bold 1.35rem/1.2 Georgia, serif; }
+.reading .translate, .reading .restart {
+  font-size: .875rem; padding: 10px 0; min-height: 44px; border: none;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.reading .english { font-style: italic; margin-bottom: 12px; }
+.reading .review { background: #193e3d; color: white; padding: 16px; border-radius: 6px; }
+.review output { font: .86rem ui-monospace, monospace; }
+.review output b { color: #ffdb87; }
+.review p { margin: 8px 0 12px; font-size: .95rem; }
+.reading .rewrite {
+  border: none;
+  background: #98edd6;
+  color: #162d30;
+  font-weight: 650;
+  border-radius: 4px;
+  padding: 12px 16px;
+}
+.reading .rewrite:focus-visible { outline-color: white; }
+.reading fieldset { min-width: 0; border: none; margin: 18px 0 0; padding: 0; font-size: .9rem; }
+.reading legend { font-weight: 600; padding: 0; }
+.reading label { display: inline-block; cursor: pointer; margin-right: 20px; padding: 12px 0; }
+.reading input { accent-color: #145a50; }

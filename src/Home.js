@@ -20,7 +20,7 @@ function Introduction() {
         <Link className="parleo-preview" to="/projects?project=Parleo#vocabulary">
           <span className="reading-label">Parléo <span>FR / 01</span></span>
           <span className="passage" lang="fr">Ce matin, je prends le <mark>métro</mark> avec mon frère…</span>
-          <span className="try-reading">Try the vocabulary demo <span aria-hidden="true">→</span></span>
+          <span className="try-reading">Rewrite a French story <span aria-hidden="true">→</span></span>
         </Link>
         <a className="feature" href="https://github.com/Breten6/DesktopScreen">
           <img src={process.env.PUBLIC_URL + "/projects/desktopscreen.jpg"}

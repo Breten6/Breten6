@@ -53,9 +53,10 @@ module.exports = async function keyboard(page, width) {
   await focused("#vocabulary");
   assert.equal(new URL(page.url()).search, "?project=Parleo");
   await page.keyboard.press("Tab");
-  await focused(".word-bank button:first-child");
+  await focused(".drafts button:first-child");
+  await page.locator(".rewrite").focus();
   await page.keyboard.press("Enter");
-  await page.locator(".reading output").filter({hasText:"90%"}).waitFor();
+  await page.locator(".drafts [aria-current]").filter({hasText:"90%"}).waitFor();
   await page.goBack();
   await focused(".parleo-preview");
   const demo = page.getByRole("link",{name:"Try the e-paper demo"});

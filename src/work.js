@@ -3,7 +3,7 @@ export const work = [
   {
     repo: "Parleo", title: "Parléo", group: "Applications", stack: "Python · LangGraph · Swift",
     summary: "A local French study app for macOS. Read text from a photo, save vocabulary and practice listening with stories built around those words.",
-    note: "The story agent checks each draft against the learner’s vocabulary. Repeated words count toward coverage every time, but each unfamiliar form counts only once against the new-word limit. LangGraph sends failed checks back to the writer for up to three attempts in total. Try two checks below with a fixed sample. No model runs in your browser.",
+    note: "The story agent checks each draft against the learner’s vocabulary. Repeated words count toward coverage every time, but each unfamiliar form counts only once against the new-word limit. LangGraph sends failed checks back to the writer for up to three attempts in total. This simulator uses hand-written substitutions instead of a model. It checks for 95% coverage and at most one new word.",
     revision: "79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53", file: "story.py"
   },
   {

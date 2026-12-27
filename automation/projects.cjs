@@ -28,22 +28,40 @@ module.exports = async function projects(page, width) {
       const words = demo.locator('.word-bank button');
       const result = demo.locator('output');
       await page.keyboard.press('Tab');
-      assert(await words.first().evaluate(el => el === document.activeElement));
+      assert(await demo.locator('.drafts button:first-child').evaluate(el => el === document.activeElement));
+      const rewrite = demo.locator('.rewrite');
+      const score = demo.locator('.drafts [aria-current]');
+      await demo.locator('.translate').press('Enter');
+      await demo.locator('.english').filter({hasText:'subway'}).waitFor();
+      await rewrite.press('Enter');
+      await score.filter({hasText:'90%'}).waitFor();
+      assert.equal(await demo.locator('ins').count(),2);
+      await demo.locator('.english').filter({hasText:'bus'}).waitFor();
+      await rewrite.press('Enter');
+      await score.filter({hasText:'95%'}).waitFor();
+      assert.equal(await result.locator('b').innerText(),'Ready');
+      await demo.locator('.drafts button').nth(1).press('Enter');
+      await score.filter({hasText:'90%'}).waitFor();
+      await demo.getByRole('checkbox').press('Space');
+      await rewrite.press('Enter');
+      await rewrite.press('Enter');
+      await result.filter({hasText:'Needs revision'}).waitFor();
+      await demo.getByText('Reset sample').press('Enter');
       for (let i = 0; i < 3; i++) {
         await words.nth(i).press('Space');
-        await result.filter({hasText: (90 + i * 5) + '%'}).waitFor();
+        await score.filter({hasText: (90 + i * 5) + '%'}).waitFor();
         assert.equal(await demo.locator('mark').count(), 2-i);
-        assert.equal(await result.locator('b').innerText(), i ? 'Pass' : 'Retry');
+        assert.equal(await result.locator('b').innerText(), i ? 'Ready' : 'Retry');
         if (i === 1) {
           await demo.evaluate(el => el.scrollIntoView({block:'center'}));
           await page.screenshot({path:'evidence/parleo-' + width + '.png'});
         }
       }
       await demo.getByText('Reset sample').press('Enter');
-      await result.filter({hasText:'80%'}).waitFor();
+      await score.filter({hasText:'80%'}).waitFor();
       await words.nth(1).press('Enter');
       await words.nth(2).press('Enter');
-      await result.filter({hasText:'90%'}).waitFor();
+      await score.filter({hasText:'90%'}).waitFor();
       assert.equal(await result.locator('b').innerText(), 'Retry');
       assert.equal(await demo.locator('mark').count(), 2);
       await card.locator('summary').focus();
