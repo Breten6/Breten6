@@ -184,3 +184,16 @@ The portfolio linked only to the guided example and source. Prioritized direct a
 [Desktop before](evidence/practice/practice-before-1440.png) · [After](evidence/practice/after-1440-home.png) · [Phone before](evidence/practice/practice-before-390.png) · [After](evidence/practice/after-390-home.png) · [Projects before](evidence/practice/practice-before-projects-390.png) · [After](evidence/practice/after-390-projects.png)
 
 Clean production build, seven Jest tests, 20 Chrome checks and five direct-link suites passed. Local mobile performance was 94 / 99 / 95 / 99. Accessibility and SEO were 100 on all four routes.
+
+## 2026-12-28 · Playlist search
+
+The deployed build main.b899b063.js returned zero rows for “radiohead 15 step” on desktop and phone. Keyboard activation of Clear moved focus to the document body. These issues also applied to pending PR #3, whose playlist source was unchanged. The new search matches every term in any order across title and artist, retains the original queue IDs and returns focus to the search box.
+
+| View | Search before | Search after | Clear before | Clear after |
+| --- | --- | --- | --- | --- |
+| Desktop | [No results](evidence/search/query-before-1440.png) | [Two tracks](evidence/search/query-after-1440.png) | [Lost focus](evidence/search/reset-before-1440.png) | [Restored](evidence/search/reset-after-1440.png) |
+| Phone | [No results](evidence/search/query-before-390.png) | [Two tracks](evidence/search/query-after-390.png) | [Lost focus](evidence/search/reset-before-390.png) | [Restored](evidence/search/reset-after-390.png) |
+
+The Chrome suite at five sizes verified original IDs 06 and 26, reordered mixed-case terms, mixed Chinese and English, clearing by keyboard and click, playback controls, track transitions and recovery. No audio files or playback logic changed. Physical phones and Safari remain untested.
+
+Clean production build, seven Jest tests and all 20 route checks passed with no horizontal overflow or unexpected console errors. Local mobile Lighthouse performance was 94 / 99 / 95 / 99. Accessibility and SEO were 100 across all four routes.

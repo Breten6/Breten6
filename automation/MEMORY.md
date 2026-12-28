@@ -43,3 +43,5 @@ Case matters on Pages. Keep src/Assets.test.js independent of case-insensitive f
 Dec 27 · Owner correction supersedes the earlier story demo. Present Parléo as a Chat-centered French learning workspace. Prioritize the relationship between lesson context, quoted questions, vocabulary, recall and listening. Story coverage is a secondary implementation detail. Keep the original #vocabulary fragment working.
 
 2026-12-27 · The owner launched https://parleo-practice.parleo.workers.dev/. Use Open Parléo for the hosted app and Guided demo for the account-free portfolio example. At baseline, Pages served PR #3 at 268d733 while main was still 577b4c5.
+
+Dec 28 · Pages served the guided Chat build at 268d733. PR #3 at aa7bb05 contains additional hosted-app links and remains open. The playlist search work is based on that branch to keep its pending changes separate. No deployment in this run.
