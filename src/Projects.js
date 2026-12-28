@@ -39,11 +39,12 @@ function Project({ project, number, expanded, toggle }) {
         <small>{stack}</small>
         <h3><a href={url}>{title} <span aria-hidden="true">↗</span></a></h3>
         <p>{summary}</p>
+        {project.live && <a className="open-app" href={project.live}>Open {title} <span aria-hidden="true">↗</span></a>}
         <details open={expanded}>
           <summary onClick={event => {
             event.preventDefault();
             toggle(repo);
-          }}>Engineering notes</summary>
+          }}>{project.live ? "Guided demo & engineering notes" : "Engineering notes"}</summary>
           <p>{note}</p>
           {repo === "DesktopScreen" && <RefreshLab />}
           {repo === "Parleo" && expanded && <Parleo />}

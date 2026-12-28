@@ -176,3 +176,11 @@ Final production build, eight Jest tests, 20 route checks, five keyboard and dee
 Owner feedback identified Chat as the core of Parléo. Replaced the rewriting puzzle with two scripted conversations, contextual Side Chat, a shared word bank and recall practice. The first test caught a lost selection on return. Restoring focus after rendering now preserves the quote. Seven Jest tests, production build, 20 Chrome route checks and five direct-link suites passed. Local mobile Projects Lighthouse was 99 / 100 / 100. No live inference, private lessons, native playback or persistent learning history in this preview.
 
 [Previous desktop](evidence/chat/prechat-1440.png) · [Side Chat](evidence/chat/side-1440.png) · [Previous phone](evidence/chat/prechat-390.png) · [Chat](evidence/chat/chat-390.png) · [Recall](evidence/chat/recall-390.png)
+
+## 2026-12-27 · Hosted Parléo
+
+The portfolio linked only to the guided example and source. Prioritized direct access to the newly launched app. Both Home and Projects now offer Open Parléo with a separate account-free walkthrough. Keyboard activation reached the hosted sign-in page from both routes at 390 and 1440 pixels. No registration or authenticated actions were attempted.
+
+[Desktop before](evidence/practice/practice-before-1440.png) · [After](evidence/practice/after-1440-home.png) · [Phone before](evidence/practice/practice-before-390.png) · [After](evidence/practice/after-390-home.png) · [Projects before](evidence/practice/practice-before-projects-390.png) · [After](evidence/practice/after-390-projects.png)
+
+Clean production build, seven Jest tests, 20 Chrome checks and five direct-link suites passed. Local mobile performance was 94 / 99 / 95 / 99. Accessibility and SEO were 100 on all four routes.

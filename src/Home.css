@@ -45,8 +45,23 @@
 .actions span { margin-left: 10px; }
 .actions a:first-child:hover { background: #bcf8e9; }
 .parleo-preview { display: block; text-decoration: none; margin-bottom: 22px; }
-.try-reading { font-weight: 600; color: #145a50; }
-.parleo-preview:hover .try-reading { text-decoration: underline; text-underline-offset: 4px; }
+.parleo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+.parleo-actions a {
+  color: #145a50;
+  font-size: .9rem;
+  padding: 12px 0;
+  text-underline-offset: 4px;
+}
+.parleo-actions a:first-child {
+  background: #145a50;
+  border-radius: 6px;
+  color: white;
+  padding: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.parleo-actions a:first-child:hover { background: #103f39; }
+.parleo-actions a:focus-visible { outline: 3px solid #165e82; }
 .feature { display: block; color: white; text-decoration: none; }
 .feature img {
   float: left;

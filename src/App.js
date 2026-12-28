@@ -81,7 +81,7 @@ function MissingPage() {
 
 const demoLinks = new Map([
   ["#refresh-lab", ".demo-link"],
-  ["#vocabulary", ".parleo-preview"]
+  ["#vocabulary", ".try-reading"]
 ]);
 
 function App() {

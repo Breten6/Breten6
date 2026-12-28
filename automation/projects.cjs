@@ -17,6 +17,10 @@ module.exports = async function projects(page, width) {
     assert(url.startsWith('https://github.com/Breten6/'));
     await link.focus();
     await page.keyboard.press('Tab');
+    if (url.endsWith('/Parleo')) {
+      assert.equal(await card.locator('.open-app:focus').getAttribute('href'), 'https://parleo-practice.parleo.workers.dev/');
+      await page.keyboard.press('Tab');
+    }
     assert(await card.locator('summary').evaluate(el => el === document.activeElement));
     await page.keyboard.press('Enter');
     const source = card.locator('details a');

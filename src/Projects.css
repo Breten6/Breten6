@@ -35,6 +35,7 @@
 .work h3 a { color: white; text-decoration: none; }
 .work p { line-height: 1.6; max-width: 62ch; margin: 0 0 4px; }
 .work details a { display: inline-block; padding: 10px 0; }
+.open-app { display: inline-block; padding: 12px 0; color: #87e7cf; text-underline-offset: 4px; }
 .work summary { color: white; width: fit-content; }
 @media (max-width: 600px) {
   .catalog { padding-top: 2rem; }

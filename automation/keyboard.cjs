@@ -49,7 +49,7 @@ module.exports = async function keyboard(page, width) {
   await page.getByRole("link",{name:"Home",exact:true}).click();
   await focused("main");
   assert.equal(await page.title(),"Bowen Shen | Software Developer");
-  await page.locator(".parleo-preview").press("Enter");
+  await page.locator(".try-reading").press("Enter");
   await focused("#vocabulary");
   const activity = await page.locator("#vocabulary").boundingBox();
   assert(activity.y >= -1 && activity.y < page.viewportSize().height);
@@ -64,7 +64,7 @@ module.exports = async function keyboard(page, width) {
   await focused(".study-panel");
   await page.locator(".study-panel h4").filter({hasText:"Vous prenez quoi"}).waitFor();
   await page.goBack();
-  await focused(".parleo-preview");
+  await focused(".try-reading");
   const demo = page.getByRole("link",{name:"Try the e-paper demo"});
   await demo.press("Enter");
   await focused("#refresh-lab");

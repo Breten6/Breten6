@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { parleoUrl } from "./work";
 import "./Home.css";
 
 function Introduction() {
@@ -17,11 +18,14 @@ function Introduction() {
         </div>
       </div>
       <div className="spotlight">
-        <Link className="parleo-preview" to="/projects?project=Parleo#vocabulary">
+        <div className="parleo-preview">
           <span className="reading-label">Parléo <span>French · Chat</span></span>
           <span className="passage" lang="fr"><mark>Je voudrais</mark> un café, s’il vous plaît.</span>
-          <span className="try-reading">Try a French lesson <span aria-hidden="true">→</span></span>
-        </Link>
+          <div className="parleo-actions">
+            <a href={parleoUrl}>Open Parléo <span aria-hidden="true">↗</span></a>
+            <Link className="try-reading" to="/projects?project=Parleo#vocabulary">Guided demo</Link>
+          </div>
+        </div>
         <a className="feature" href="https://github.com/Breten6/DesktopScreen">
           <img src={process.env.PUBLIC_URL + "/projects/desktopscreen.jpg"}
             alt="DesktopScreen showing the time and weather on its e-paper display" />

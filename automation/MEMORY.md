@@ -41,3 +41,5 @@ Case matters on Pages. Keep src/Assets.test.js independent of case-insensitive f
 2026-12-27 · The owner found the original word counter too basic. Favor meaningful decisions with different outcomes. Parléo’s two-edit challenge allows visitors to revisit a draft, branch from it and compare the translated text. It uses fixed substitutions and illustrates vocabulary checks without running the full app.
 
 Dec 27 · Owner correction supersedes the earlier story demo. Present Parléo as a Chat-centered French learning workspace. Prioritize the relationship between lesson context, quoted questions, vocabulary, recall and listening. Story coverage is a secondary implementation detail. Keep the original #vocabulary fragment working.
+
+2026-12-27 · The owner launched https://parleo-practice.parleo.workers.dev/. Use Open Parléo for the hosted app and Guided demo for the account-free portfolio example. At baseline, Pages served PR #3 at 268d733 while main was still 577b4c5.

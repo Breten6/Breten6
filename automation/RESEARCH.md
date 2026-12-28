@@ -37,3 +37,5 @@ The story validator at the pinned Parléo revision returns needs_revision on the
 ## Parléo Chat · Dec 27
 
 The [product notes](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/docs/product.md) distinguish current lesson selection and history from proposed future voice features. The public [Chat implementation](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/web/chat.js) supports contextual replies, quote actions, a separate side thread, saved words, glossary recall and returning to Chat. The portfolio combines these ideas in an original guided exercise, without private course content or server calls.
+
+Dec 27 · The owner-supplied [Parléo web app](https://parleo-practice.parleo.workers.dev/) returned HTTP 200 and displayed Sign in and Register. The page describes syncing vocabulary, progress and history. No account was created or authenticated behavior verified.

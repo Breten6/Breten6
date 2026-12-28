@@ -897,6 +897,44 @@
         "accessibility": 100,
         "seo": 100
       }
+    },
+    {
+      "date": "2026-12-27",
+      "base": "268d733",
+      "change": "Parléo hosted app links",
+      "productionBuild": "passed",
+      "jestPassed": 7,
+      "routeViewportChecksPassed": 20,
+      "externalLinkChecks": 4,
+      "lighthouse": {
+        "scope": "local mobile",
+        "reports": {
+          "home": {
+            "time": "2026-12-28T01:54:13.442Z",
+            "performance": 94,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "projects": {
+            "time": "2026-12-28T01:54:24.235Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "other": {
+            "time": "2026-12-28T01:54:34.859Z",
+            "performance": 95,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "playlist": {
+            "time": "2026-12-28T01:54:45.509Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          }
+        }
+      }
     }
   ]
 }
