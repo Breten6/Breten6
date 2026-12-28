@@ -935,6 +935,43 @@
           }
         }
       }
+    },
+    {
+      "date": "2026-12-28",
+      "base": "aa7bb05",
+      "change": "Playlist search and Clear focus",
+      "productionBuild": "passed",
+      "jestPassed": 7,
+      "routeViewportChecksPassed": 20,
+      "lighthouse": {
+        "scope": "local mobile",
+        "reports": {
+          "home": {
+            "time": "2026-12-28T13:59:53.601Z",
+            "performance": 94,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "projects": {
+            "time": "2026-12-28T14:00:04.421Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "other": {
+            "time": "2026-12-28T14:00:15.026Z",
+            "performance": 95,
+            "accessibility": 100,
+            "seo": 100
+          },
+          "playlist": {
+            "time": "2026-12-28T14:00:25.640Z",
+            "performance": 99,
+            "accessibility": 100,
+            "seo": 100
+          }
+        }
+      }
     }
   ]
 }
