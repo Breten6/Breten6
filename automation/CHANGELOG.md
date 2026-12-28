@@ -149,3 +149,38 @@ The build, Jest and five Chrome sizes passed. Tab reached the report after the d
 ## Browser tab icon
 
 Restored the original Vault Boy PNG at the owner’s request. The file matches 25a5fbe. The production build and six tests passed. All four routes in local Chrome referenced the same byte-identical icon. Install icons remain unchanged.
+
+## 2026-12-27 · Parléo
+
+The live site at 577b4c5 omitted a newly public application. Added Parléo first in Projects and a Home link, keeping the existing e-paper project, compact footer and original favicon. The initial example used three single occurrences. The revision repeats métro so a visitor can distinguish one unknown form from two unknown occurrences. It also moves focus directly to the activity and restores it on Back.
+
+| View | Live baseline | Local build | Activity |
+| --- | --- | --- | --- |
+| Desktop | [Home](evidence/parleo/before-1440-home.png) · [Projects](evidence/parleo/before-1440-projects.png) | [Home](evidence/parleo/after-1440-home.png) · [Projects](evidence/parleo/after-1440-projects.png) | [95%](evidence/parleo/parleo-1440.png) |
+| Phone | [Home](evidence/parleo/before-390-home.png) · [Projects](evidence/parleo/before-390-projects.png) | [Home](evidence/parleo/after-390-home.png) · [Projects](evidence/parleo/after-390-projects.png) | [95%](evidence/parleo/parleo-390.png) |
+
+Both builds passed seven tests. Five Chrome sizes passed across four routes, including filtering, keyboard controls and history. Direct vocabulary links landed with the first control visible at all five sizes. Final local mobile Lighthouse performance was 94, 99, 95 and 99 for Home, Projects, Life and Playlist. All accessibility and SEO scores were 100. No physical device or native Parléo run. Legacy CRA warnings remain.
+
+## 2026-12-27 · Two edits to 95%
+
+The first version only asked visitors to mark known words. A sequential rewrite prototype revealed the retry loop but still gave every reader the same result. The revised challenge asks the reader to choose two edits. Substituting two single occurrences leaves the repeated word unfamiliar and stops at 90%. Replacing the repeated word and one other reaches 95%. A stricter budget can reject that same draft. Draft navigation allows comparison and branching. English follows the selected draft.
+
+[Previous demo](evidence/parleo/initial-390.png) · [Desktop](evidence/parleo/draft0-1440.png) · [Phone](evidence/parleo/draft0-390.png) · [Final draft](evidence/parleo/draft2-390.png) · [Small phone](evidence/parleo/entry-320.png)
+
+The demo follows two of the public validator’s rules. The browser uses prepared word swaps and translations. No live model, native audio or user data is involved.
+
+Final production build, eight Jest tests, 20 route checks, five keyboard and deep link suites passed. The entry scroll now aligns tall activities with the top on small phones. Local mobile Projects Lighthouse was 99 performance, 100 accessibility and 100 SEO. Physical devices remain untested.
+
+## 2026-12-27 · Chat and study tools
+
+Owner feedback identified Chat as the core of Parléo. Replaced the rewriting puzzle with two scripted conversations, contextual Side Chat, a shared word bank and recall practice. The first test caught a lost selection on return. Restoring focus after rendering now preserves the quote. Seven Jest tests, production build, 20 Chrome route checks and five direct-link suites passed. Local mobile Projects Lighthouse was 99 / 100 / 100. No live inference, private lessons, native playback or persistent learning history in this preview.
+
+[Previous desktop](evidence/chat/prechat-1440.png) · [Side Chat](evidence/chat/side-1440.png) · [Previous phone](evidence/chat/prechat-390.png) · [Chat](evidence/chat/chat-390.png) · [Recall](evidence/chat/recall-390.png)
+
+## 2026-12-27 · Hosted Parléo
+
+The portfolio linked only to the guided example and source. Prioritized direct access to the newly launched app. Both Home and Projects now offer Open Parléo with a separate account-free walkthrough. Keyboard activation reached the hosted sign-in page from both routes at 390 and 1440 pixels. No registration or authenticated actions were attempted.
+
+[Desktop before](evidence/practice/practice-before-1440.png) · [After](evidence/practice/after-1440-home.png) · [Phone before](evidence/practice/practice-before-390.png) · [After](evidence/practice/after-390-home.png) · [Projects before](evidence/practice/practice-before-projects-390.png) · [After](evidence/practice/after-390-projects.png)
+
+Clean production build, seven Jest tests, 20 Chrome checks and five direct-link suites passed. Local mobile performance was 94 / 99 / 95 / 99. Accessibility and SEO were 100 on all four routes.

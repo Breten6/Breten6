@@ -1,0 +1,58 @@
+.parleo-preview, .study {
+  background: #faf4e6;
+  color: #192d35;
+  border-radius: 10px;
+  --ink: #145a50;
+}
+.parleo-preview { padding: clamp(16px, 2.3vw, 32px); }
+.reading-label, .study-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 6px; font: bold 1.55rem Georgia, serif;
+}
+.reading-label span, .study-head span, .thread-title {
+  font: 600 .74rem/1.45 ui-monospace, monospace;
+  letter-spacing: .035em; color: var(--ink);
+}
+.parleo-preview .passage { display: block; font: clamp(1.35rem, 2.2vw, 2rem)/1.35 Georgia, serif; margin: 16px 0; }
+.passage mark { background: #ffdb87; color: inherit; }
+.study { margin: 16px 0 6px; font-size: .95rem; }
+.study-head { padding: 16px 22px; border-bottom: 1px solid #d6d4c6; }
+.study-layout { display: grid; grid-template-columns: 1.25fr 1fr; }
+.study button {
+  font: inherit; color: var(--ink); border: none; padding: 10px 0;
+  background: transparent; text-align: left; cursor: pointer; min-height: 42px;
+}
+.study button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.study button:focus-visible, .study .study-panel:focus-visible { outline: 3px solid #165e82; outline-offset: 2px; }
+.thread, .study-panel { padding: clamp(16px, 2vw, 26px); }
+.lesson-picker { display: flex; flex-wrap: wrap; gap: 4px; }
+.lesson-picker button { border-radius: 6px; padding: 8px 12px; }
+.lesson-picker button[aria-pressed=true], .study .study-primary {
+  background: var(--ink); color: white; border-radius: 6px;
+}
+.thread .request { background: #e8e3d5; border-radius: 12px 12px 0 12px; padding: 12px 16px; margin: 18px 0 24px auto; max-width: 28ch; }
+.thread .turn { margin: 16px 0 0; font: 1.24rem/1.55 Georgia, serif; }
+.turn span:first-child { display: block; font: 500 .78rem/1.5 ui-monospace, monospace; color: #56625f; }
+.turn button { color: inherit; background: #ffe09a; padding: 1px 2px; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }
+.turn button[aria-pressed=true] { background: #195e52; color: white; }
+.study-panel { background: #e0efe9; border-radius: 0 0 10px 0; }
+.study h4 { margin: 16px 0 10px; font: bold 1.45rem/1.25 Georgia, serif; }
+.study-panel p { margin: 6px 0; line-height: 1.45; }
+.study .study-primary { display: block; padding: 11px 14px; margin-top: 10px; }
+.study .study-primary:disabled { color: #145a50; background: transparent; padding-left: 0; cursor: default; }
+.study .example { padding-left: 12px; border-left: 2px solid #499483; margin: 16px 0; }
+.bank { margin-top: 20px; padding-top: 16px; border-top: 1px solid #aacbc0; }
+.thread[hidden] + .study-panel { grid-column: 1/-1; border-radius: 0 0 10px 10px; }
+.recall { max-width: 420px; margin: 16px auto; text-align: center; }
+.recall .study-primary { margin: 20px auto 6px; }
+@media (max-width: 850px) {
+  .study-layout { grid-template-columns: 100%; }
+  .study-panel { border-radius: 0 0 10px 10px; }
+  .study-head { padding: 14px 16px; }
+  .thread .turn { margin-top: 12px; }
+}
+
+.reply-options { margin-top: 18px; border-top: 1px solid #d6d4c6; padding-top: 12px; }
+.reply-options button { min-height: 40px; margin: 8px 6px 0 0; border: 1px solid var(--ink); padding: 8px 10px; border-radius: 16px; }
+.reply-options button[aria-pressed=true] { background: var(--ink); color: white; }
+.reply-options p { margin-top: 12px; font: 1.15rem/1.5 Georgia, serif; }

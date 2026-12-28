@@ -37,7 +37,7 @@ test("playlist URLs resolve to nonempty files with exact spelling", () => {
 
 test("gallery, project previews and install icons use exact published paths", () => {
   for (const item of milestones) checkUrl(item.image);
-  for (const project of work) checkAsset("projects/" + project.image);
+  for (const project of work) if (project.image) checkAsset("projects/" + project.image);
   for (const icon of manifest.icons) checkAsset(icon.src);
 });
 

@@ -1,5 +1,13 @@
 // Public source snapshots reviewed against the README and commit history.
+export const parleoUrl = "https://parleo-practice.parleo.workers.dev/";
+
 export const work = [
+  {
+    repo: "Parleo", live: parleoUrl, title: "Parléo", group: "Applications", stack: "Python · JavaScript · Ollama",
+    summary: "A French tutor built around Chat. Ask about a phrase in Side Chat, save it to your word bank and practice it later.",
+    note: "Parléo keeps a quoted passage and its follow-up questions separate from the main conversation. You can use course material in Chat, save vocabulary and return to earlier reading and listening exercises. Try the guided example below with original sample replies. Nothing is sent to a model or saved after you leave.",
+    revision: "79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53", file: "web/chat.js"
+  },
   {
     repo: "DesktopScreen", title: "DesktopScreen", group: "Embedded", stack: "ESP32 · C",
     image: "desktopscreen.jpg",

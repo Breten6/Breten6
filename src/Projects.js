@@ -1,3 +1,4 @@
+import Parleo from "./Parleo";
 import RefreshLab from "./RefreshLab";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -38,14 +39,16 @@ function Project({ project, number, expanded, toggle }) {
         <small>{stack}</small>
         <h3><a href={url}>{title} <span aria-hidden="true">↗</span></a></h3>
         <p>{summary}</p>
+        {project.live && <a className="open-app" href={project.live}>Open {title} <span aria-hidden="true">↗</span></a>}
         <details open={expanded}>
           <summary onClick={event => {
             event.preventDefault();
             toggle(repo);
-          }}>Engineering notes</summary>
+          }}>{project.live ? "Guided demo & engineering notes" : "Engineering notes"}</summary>
           <p>{note}</p>
           {repo === "DesktopScreen" && <RefreshLab />}
-          <img src={process.env.PUBLIC_URL + "/projects/" + image} alt="" loading="lazy" />
+          {repo === "Parleo" && expanded && <Parleo />}
+          {image && <img src={process.env.PUBLIC_URL + "/projects/" + image} alt="" loading="lazy" />}
           <a href={url + "/blob/" + revision + "/" + file}>Source · {file}</a>
           {expanded && <ShareLink repo={repo} title={title} />}
         </details>

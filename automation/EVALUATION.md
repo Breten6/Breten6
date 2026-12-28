@@ -49,3 +49,5 @@ Motion checks temporarily allow animation, trigger hover, measure the name link 
 The 1440px scenario temporarily resizes to nine extra viewports before returning to standard route checks. Require work and email within the viewport, no overflow, and navigation separate from the wordmark on short screens.
 
 The Jest asset suite checks directory entries with exact case and nonzero file sizes for every track, cover, milestone, project preview and manifest icon. A local filesystem may resolve incorrectly cased paths. Compare against git ls-files before publishing new assets. The Chrome test also checks track 17's encoded media URL and media clock at each standard viewport.
+
+The current tab icon measures 16×16. Expect nine projects including three Applications. Check Open Parléo leads to the hosted app, then follow Guided demo. Select a reply and a highlighted phrase. Ask for a usage example and save it once. Switch lessons, add a second phrase, practice both without visible answers, reveal and finish. Check focus returns to the quoted phrase and the café reply survives lesson changes. Back must restore the homepage link.

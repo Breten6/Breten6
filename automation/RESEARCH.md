@@ -27,3 +27,15 @@ Reviewed public README files, recent history and the implementation files pinned
 [MediaQueryList change events](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/change_event) allow the wordmark to react while an animation is in progress. Checking the preference only at startup left an active scramble running.
 
 Dec 26 recheck: the eight public GitHub repository HEAD revisions matched the citations in src/work.js and each referenced file was present in its pinned Git tree. The old track 17 URL used lowercase “little” while both source and Pages Git trees store “Little”. This was verified through file metadata only, with no remote music requests.
+
+## 2026-12-27 · Parléo
+
+The public [README](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/README.md) documents macOS, Swift OCR, the vocabulary bank and listening practice. [measure](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/coverage_demo.py) counts token hits separately from unique unknown forms. [validate](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/story.py) checks those metrics alongside other constraints in a LangGraph loop capped at three attempts. The portfolio uses an original fixed French sentence and the README example thresholds. It runs no generator and accepts no personal data.
+
+The story validator at the pinned Parléo revision returns needs_revision on the third unsuccessful attempt. The browser activity uses that same limit and distinguishes token frequency from distinct unknown forms. The choice of substitutions is an interaction designed for this portfolio.
+
+## Parléo Chat · Dec 27
+
+The [product notes](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/docs/product.md) distinguish current lesson selection and history from proposed future voice features. The public [Chat implementation](https://github.com/Breten6/Parleo/blob/79a7e8f0386f57c424c1d9b14cd9d9b6cb3aac53/web/chat.js) supports contextual replies, quote actions, a separate side thread, saved words, glossary recall and returning to Chat. The portfolio combines these ideas in an original guided exercise, without private course content or server calls.
+
+Dec 27 · The owner-supplied [Parléo web app](https://parleo-practice.parleo.workers.dev/) returned HTTP 200 and displayed Sign in and Register. The page describes syncing vocabulary, progress and history. No account was created or authenticated behavior verified.

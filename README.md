@@ -4,7 +4,9 @@ I’m a software developer interested in embedded systems and web applications. 
 
 [Visit my portfolio](https://breten6.github.io/Breten6/) · [Browse my public projects](https://github.com/Breten6?tab=repositories)
 
-## A project to try
+## Two projects to try
+
+[Parléo](https://parleo-practice.parleo.workers.dev/) is a French study app that connects Chat with coursework, vocabulary and listening practice. Sign in or register to use the app, or try the [guided café dialogue](https://breten6.github.io/Breten6/projects/?project=Parleo#vocabulary) without an account. [View the source](https://github.com/Breten6/Parleo). Select **Je voudrais**, ask for another example in Side Chat and save the phrase. Switch to the train station, add **la voie** and practice both phrases together. The sample replies are scripted and the word bank lasts only for this demo session.
 
 [DesktopScreen](https://github.com/Breten6/DesktopScreen) is an ESP32 desk display with a clock, weather, French flashcards and a focus timer. How often should it redraw all 200 × 200 pixels?
 
